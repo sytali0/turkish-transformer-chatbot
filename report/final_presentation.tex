@@ -17,4 +17,16 @@
 \item LoRA GPT-2 (\%1.29 param) Word-PPL: 401.22 | Gen Gap: -0.0196
 \end{itemize}
 \end{frame}
+\begin{frame}{Canlı Demo Ekran Görüntüleri (4 Model Yan Yana)}
+\begin{itemize}
+\item Müşteri Hizmetleri Sorgusu (\texttt{figures/14\_live\_demo\_customer\_service.png}): Full FT net ve aksiyon odaklı yanıt üretirken LoRA tekrar döngüsüne girmektedir.
+\item Tarihsel Bilgi Sorgusu (\texttt{figures/15\_live\_demo\_general\_knowledge.png}): Full FT GPT-2 (1718 Pasarofça $\to$ 1730) tam doğru yanıt vermiş, LoRA 1876/Abdülhamid halüsinasyonu üretmiş, Bi-LSTM tarih hatası yapmıştır.
+\end{itemize}
+\end{frame}
+\begin{frame}{Karar Matrisi: Hangi Model Seçilmeli?}
+\begin{itemize}
+\item Kalite, Türkçe akıcılık (4.00/5) ve olgusal tutarlılık için \textbf{Model 1: Full FT GPT-2} en iyi seçenektir.
+\item Kısıtlı VRAM (3.55 GB), çoklu adaptör ve sıfır aşırı öğrenme için \textbf{Model 2: LoRA GPT-2} önerilir.
+\end{itemize}
+\end{frame}
 \end{document}

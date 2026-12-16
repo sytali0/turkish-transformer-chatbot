@@ -516,8 +516,17 @@ def build_all_reports() -> None:
 </html>"""
 
     # -------------------------------------------------------------------------
-    # 2. NİHAİ SUNUM (15 SLAYT, 16:9 WIDESCREEN, HTML -> PDF)
+    # 2. NİHAİ SUNUM (16 SLAYT, 16:9 WIDESCREEN, CANLI DEMO EKRAN GÖRÜNTÜLÜ)
     # -------------------------------------------------------------------------
+    def _slide_ftr(idx: int, total: int = 16, left: str = "Deep Learning Nihai Savunma Sunumu") -> str:
+        pct = round(idx / total * 100, 1)
+        return (
+            f'<div class="ftr">'
+            f'<div class="prog"><span style="width:{pct}%;"></span></div>'
+            f'<div class="ftr-row"><span>{_esc(left)}</span><span>Seyit Ali Arslan (240711024) • Atatürk Üniversitesi</span></div>'
+            f'</div>'
+        )
+
     pres_html = f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -527,292 +536,530 @@ def build_all_reports() -> None:
   @page {{ size: 297mm 167mm; margin: 0; }}
   * {{ box-sizing: border-box; }}
   body {{ margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #fff; }}
-  .slide {{ width: 297mm; height: 167mm; padding: 13mm 16mm 11mm 16mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }}
+  .slide {{ width: 297mm; height: 166.4mm; padding: 9mm 14mm 11mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }}
   .slide:last-child {{ page-break-after: auto; }}
-  .cover {{ background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%); color: #fff; justify-content: center; }}
-  .cover h1 {{ font-size: 25pt; line-height: 1.22; margin: 0 0 12px 0; }}
-  .cover p {{ font-size: 13pt; color: #dbeafe; margin: 4px 0; }}
-  .hdr {{ border-bottom: 2.5px solid #1e3a8a; padding-bottom: 5px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; }}
-  .hdr h2 {{ font-size: 17pt; color: #1e3a8a; margin: 0; }}
-  .hdr span {{ font-size: 9.5pt; color: #64748b; }}
-  .ftr {{ position: absolute; bottom: 5mm; left: 16mm; right: 16mm; font-size: 8.5pt; color: #64748b; display: flex; justify-content: space-between; border-top: 1px solid #e2e8f0; padding-top: 3px; }}
-  .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; align-items: start; }}
-  .cols-46 {{ display: grid; grid-template-columns: 42% 56%; gap: 14px; flex: 1; align-items: center; }}
-  .card {{ background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3.5px solid #1e3a8a; border-radius: 6px; padding: 10px 13px; }}
-  .card h3 {{ margin: 0 0 6px 0; font-size: 12pt; color: #1e3a8a; }}
-  ul, ol {{ margin: 4px 0 0 18px; padding: 0; font-size: 10.5pt; line-height: 1.42; }}
-  li {{ margin-bottom: 4px; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 9.3pt; margin: 4px 0; }}
-  th {{ background: #1e3a8a; color: #fff; padding: 5px 6px; text-align: left; }}
-  td {{ border-bottom: 1px solid #cbd5e1; padding: 4.5px 6px; }}
+  .top-bar {{ position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #059669 100%); }}
+  .cover {{ background: linear-gradient(135deg, #091224 0%, #172554 55%, #1d4ed8 100%); color: #fff; justify-content: space-between; padding: 14mm 18mm 12mm 18mm; }}
+  .cover .kicker {{ display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #bfdbfe; padding: 4px 11px; border-radius: 999px; font-size: 9.5pt; letter-spacing: 0.7px; font-weight: 600; }}
+  .cover h1 {{ font-size: 23.5pt; line-height: 1.22; margin: 12px 0 10px 0; max-width: 92%; }}
+  .cover p {{ font-size: 11.5pt; color: #dbeafe; margin: 3px 0; }}
+  .cover-kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 8px; }}
+  .cover-kpi {{ background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 9px 12px; }}
+  .cover-kpi b {{ display: block; font-size: 16pt; color: #fff; }}
+  .cover-kpi span {{ font-size: 8.8pt; color: #cbd5e1; }}
+  .hdr {{ border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }}
+  .hdr h2 {{ font-size: 15.5pt; color: #1e3a8a; margin: 0; }}
+  .slide-pill {{ background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px; font-size: 8.8pt; font-weight: 700; }}
+  .ftr {{ position: absolute; bottom: 4mm; left: 14mm; right: 14mm; font-size: 8pt; color: #64748b; }}
+  .prog {{ width: 100%; height: 2.5px; background: #e2e8f0; border-radius: 2px; margin-bottom: 3px; overflow: hidden; }}
+  .prog span {{ display: block; height: 100%; background: linear-gradient(90deg, #1e3a8a, #2563eb); }}
+  .ftr-row {{ display: flex; justify-content: space-between; }}
+  .main {{ flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; }}
+  .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-items: stretch; }}
+  .cols-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }}
+  .cols-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: stretch; }}
+  .cols-46 {{ display: grid; grid-template-columns: 39% 59%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
+  .cols-62 {{ display: grid; grid-template-columns: 62% 36%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
+  .card {{ background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3.5px solid #1e3a8a; border-radius: 6px; padding: 8px 11px; display: flex; flex-direction: column; justify-content: flex-start; }}
+  .card.ok {{ border-top-color: #059669; background: #f0fdf4; }}
+  .card.blue {{ border-top-color: #2563eb; background: #eff6ff; }}
+  .card.warn {{ border-top-color: #d97706; background: #fffbeb; }}
+  .card.bad {{ border-top-color: #dc2626; background: #fef2f2; }}
+  .card h3 {{ margin: 0 0 5px 0; font-size: 11pt; color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
+  .badge {{ display: inline-block; padding: 1.5px 7px; border-radius: 999px; font-size: 7.8pt; font-weight: 700; color: #fff; white-space: nowrap; }}
+  .b-ok {{ background: #059669; }}
+  .b-blue {{ background: #2563eb; }}
+  .b-warn {{ background: #d97706; }}
+  .b-bad {{ background: #dc2626; }}
+  .b-slate {{ background: #475569; }}
+  ul, ol {{ margin: 2px 0 0 16px; padding: 0; font-size: 9.6pt; line-height: 1.38; }}
+  li {{ margin-bottom: 3px; }}
+  code {{ font-family: Consolas, monospace; font-size: 8.6pt; background: #e2e8f0; padding: 1px 4px; border-radius: 3px; color: #0f172a; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 8.7pt; margin: 0; }}
+  th {{ background: #1e3a8a; color: #fff; padding: 4.5px 6px; text-align: left; font-weight: 600; }}
+  td {{ border-bottom: 1px solid #cbd5e1; padding: 4px 6px; vertical-align: middle; }}
   tr:nth-child(even) td {{ background: #f8fafc; }}
-  .num {{ text-align: right; font-variant-numeric: tabular-nums; }}
-  .img-box {{ text-align: center; }}
-  .img-box img {{ max-width: 100%; max-height: 112mm; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 4px; }}
-  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }}
-  .kpi {{ background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 8px 10px; text-align: center; }}
-  .kpi b {{ font-size: 16pt; color: #1e3a8a; display: block; }}
-  .kpi span {{ font-size: 8.8pt; color: #334155; }}
+  .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
+  .img-box {{ background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+  .img-box img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; }}
+  .takeaway {{ background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1e3a8a; border-radius: 5px; padding: 6px 10px; font-size: 9.2pt; line-height: 1.35; flex-shrink: 0; }}
+  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; flex-shrink: 0; }}
+  .kpi {{ background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 7px 9px; text-align: center; }}
+  .kpi b {{ font-size: 15pt; color: #1e3a8a; display: block; }}
+  .kpi span {{ font-size: 8.3pt; color: #334155; }}
+  .demo-shot {{ background: #0b1220; border: 1.5px solid #334155; border-radius: 7px; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+  .demo-shot img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }}
+  .note-card {{ border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 5px; padding: 5.5px 8px; background: #f8fafc; font-size: 8.6pt; line-height: 1.32; }}
+  .note-card.ok {{ border-left-color: #059669; background: #f0fdf4; }}
+  .note-card.warn {{ border-left-color: #d97706; background: #fffbeb; }}
+  .note-card.bad {{ border-left-color: #dc2626; background: #fef2f2; }}
+  .note-card.slate {{ border-left-color: #475569; background: #f8fafc; }}
 </style>
 </head>
 <body>
 
 <div class="slide cover">
-  <p style="font-size:11pt;letter-spacing:1px;text-transform:uppercase;color:#93c5fd;">Atatürk Üniversitesi • Deep Learning Nihai Proje Sunumu</p>
-  <h1>Önceden Eğitilmiş Türkçe Modellerle İnce Ayar (Fine-Tuning) Tabanlı Chatbot Geliştirme ve Seq2Seq Karşılaştırmalı Başarım Analizi</h1>
-  <p><b>Seyit Ali Arslan</b> (Öğrenci No: 240711024) — Yapay Zeka ve Veri Mühendisliği Bölümü</p>
-  <p style="font-size:10.5pt;color:#cbd5e1;margin-top:14px;">Donanım: {_esc(env['gpu_name'])} | GitHub: https://github.com/sytali0/turkish-transformer-chatbot</p>
+  <div>
+    <span class="kicker">ATATÜRK ÜNİVERSİTESİ • YAPAY ZEKA VE VERİ MÜHENDİSLİĞİ • DEEP LEARNING</span>
+    <h1>Önceden Eğitilmiş Türkçe Modellerle İnce Ayar (Fine-Tuning) Tabanlı Chatbot Geliştirme ve Seq2Seq Karşılaştırmalı Başarım Analizi</h1>
+    <p><b>Öğrenci:</b> Seyit Ali Arslan (240711024)</p>
+    <p><b>Donanım:</b> RTX 4060 (8 GB) &amp; Google Colab NVIDIA L4 | <b>GitHub:</b> github.com/sytali0/turkish-transformer-chatbot</p>
+  </div>
+  <div class="cover-kpis">
+    <div class="cover-kpi"><b>50,000 Çift</b><span>7 Kaynaktan Sızıntısız Stratified Veri (40k / 5k / 5k)</span></div>
+    <div class="cover-kpi"><b>5 Karşılaştırma</b><span>TF-IDF, Bi-LSTM, Zero-Shot, Full FT &amp; LoRA GPT-2</span></div>
+    <div class="cover-kpi"><b>34.8x İyileşme</b><span>Full FT Word-PPL: 5,366 → 154.2 (BPC 1.61 → 0.94)</span></div>
+    <div class="cover-kpi"><b>%1.29 Parametre</b><span>LoRA ile 1.62M eğitim, %26.4 daha az VRAM &amp; 0 Overfit</span></div>
+  </div>
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>1. Problem Tanımı ve Temel Araştırma Sorusu</h2><span>Slayt 2 / 15</span></div>
-  <div class="cols">
-    <div class="card">
-      <h3>Neden Türkçe Chatbot Zor?</h3>
-      <ul>
-        <li><b>Sondan Eklemeli Morfoloji:</b> 40.000 eğitim diyaloğunda bile <b>{prep['word_level_train_vocab_size']:,}</b> tekil kelime; test kümesinde <b>%{prep['word_level_test_oov_rate_pct']}</b> OOV hatası (BPE ile <b>%0.0</b>).</li>
-        <li><b>Seq2Seq RNN/LSTM Darboğazı:</b> Sıralı gizli durum aktarımı uzun sorularda bağlamı kaybeder ve paralel eğitilemez.</li>
-        <li><b>Koşullu Metin Üretimi:</b> Girdi = Kullanıcı sorusu; Çıktı = Otoregresif yanıt dağılımı <i>P</i>(<i>y</i><sub><i>t</i></sub> | <i>y</i><sub>&lt;<i>t</i></sub>, <i>x</i>).</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>1. Problem Tanımı, Zorluklar ve Araştırma Sorusu</h2><span class="slide-pill">02 / 16</span></div>
+  <div class="main">
+    <div class="cols-3" style="flex:1;">
+      <div class="card bad">
+        <h3>Sondan Eklemeli Morfoloji <span class="badge b-bad">OOV Sorunu</span></h3>
+        <ul>
+          <li>Türkçede tek köke onlarca ek gelerek kelime çeşitliliğini büyütür.</li>
+          <li>40,000 eğitim diyaloğunda bile <b>{prep['word_level_train_vocab_size']:,}</b> tekil yüzey biçimi oluştu.</li>
+          <li>Kelime düzeyinde test OOV oranı <b>%{prep['word_level_test_oov_rate_pct']}</b>; BPE alt-kelime ile <b>%0.0</b>.</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h3>Seq2Seq RNN Darboğazı <span class="badge b-warn">Bağlam Kaybı</span></h3>
+        <ul>
+          <li>Sıralı gizli durum aktarımı nedeniyle uzun sorularda bilgi sıkışır.</li>
+          <li>Paralel eğitilemez; sıfırdan yalnızca 40k diyalogla dünya bilgisi öğrenemez.</li>
+          <li>17+ kelimelik test sorularında Bi-LSTM ROUGE-L'i <b>%9.45</b>'e düşer.</li>
+        </ul>
+      </div>
+      <div class="card blue">
+        <h3>Koşullu Üretim Hedefi <span class="badge b-blue">Transfer Öğrenme</span></h3>
+        <ul>
+          <li>Girdi <i>x</i> verildiğinde yanıt dağılımı <i>P</i>(<i>y</i><sub><i>t</i></sub> | <i>y</i><sub>&lt;<i>t</i></sub>, <i>x</i>) modellenir.</li>
+          <li>Önceden eğitilmiş <code>redrussianarmy/gpt2-turkish-cased</code> (124.44M) ile sözdizimi korunur.</li>
+          <li>Tam ince ayar vs. düşük dereceli LoRA (<i>r</i>=16, %1.29) ödünleşimi ölçülür.</li>
+        </ul>
+      </div>
     </div>
-    <div class="card">
-      <h3>Temel Araştırma Sorusu</h3>
-      <p style="font-size:10.5pt;line-height:1.45;"><i>"Önceden eğitilmiş Transformer transfer öğrenmesi (Full FT ve LoRA), klasik TF-IDF ve sıfırdan eğitilen Seq2Seq Bi-LSTM modellerine kıyasla ne ölçüde iyileşme sağlar ve başarımı hangi faktörler açıklar?"</i></p>
-      <ul>
-        <li><b>Klasik Baseline:</b> TF-IDF + Kosinüs Benzerliği (50k özellik)</li>
-        <li><b>DL Baseline:</b> 2-Katmanlı Seq2Seq Bi-LSTM + Bahdanau Attention (23.11M)</li>
-        <li><b>Model 1:</b> Full FT <code>Turkish-GPT-2</code> (124.44M, %100)</li>
-        <li><b>Model 2:</b> LoRA / PEFT <code>Turkish-GPT-2</code> (1.62M, %1.29)</li>
-      </ul>
+    <div class="takeaway">
+      <b>Temel Araştırma Sorusu:</b> <i>"Önceden eğitilmiş Transformer transfer öğrenmesi (Full FT ve LoRA/PEFT), klasik TF-IDF ve sıfırdan eğitilen Seq2Seq Bi-LSTM modellerine kıyasla Türkçe diyalog üretiminde ne ölçüde iyileşme sağlar ve başarımı hangi mimari/hiperparametre faktörleri belirler?"</i>
+    </div>
+    <div class="cols-4">
+      <div class="note-card slate"><b>1. TF-IDF Retrieval</b><br>50k n-gram indeks (4.56 ms)</div>
+      <div class="note-card warn"><b>2. Seq2Seq Bi-LSTM</b><br>Bahdanau Attn · 23.11M (%100)</div>
+      <div class="note-card bad"><b>3. Zero-Shot GPT-2</b><br>İnce ayarsız referans (0 param)</div>
+      <div class="note-card ok"><b>4. Full FT &amp; LoRA GPT-2</b><br>124.44M (%100) vs. 1.62M (%1.29)</div>
     </div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(2)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>2. Motivasyon ve Literatür Konumu</h2><span>Slayt 3 / 15</span></div>
-  <div class="kpi-row">
-    <div class="kpi"><b>111,481</b><span>Kelime Sözlüğü (40k Train)</span></div>
-    <div class="kpi"><b>%4.23 → %0.0</b><span>BPE ile Test OOV Düşüşü</span></div>
-    <div class="kpi"><b>%1.29</b><span>LoRA Eğitilebilir Parametre</span></div>
-    <div class="kpi"><b>{wppl_ratio_full_lstm}x</b><span>Full FT Word-PPL İyileşmesi</span></div>
-  </div>
-  <div class="cols">
-    <div class="card">
-      <h3>Bilimsel Motivasyon</h3>
-      <ul>
-        <li><b>Transfer Öğrenme:</b> Genel Türkçe metinlerden öğrenilen sözdizimi ve anlam bilgisini sıfırdan öğrenme maliyeti olmadan diyalog alanına aktarma.</li>
-        <li><b>Donanım Verimliliği:</b> 8 GB VRAM'li dizüstü GPU'sunda <code>bfloat16</code> + dinamik dolgu + LoRA ile ölçeklenebilir uyarlama.</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>2. Çok-Alanlı Veri Kümesi ve Sızıntısız Ön İşleme Hattı</h2><span class="slide-pill">03 / 16</span></div>
+  <div class="main">
+    <svg viewBox="0 0 960 72" width="100%" height="66" style="flex-shrink:0;">
+      <rect x="2" y="8" width="166" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+      <text x="85" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">100,000 Ham Çift</text>
+      <text x="85" y="48" text-anchor="middle" font-size="9.5" fill="#475569">7 Açık HuggingFace Kaynağı</text>
+      <path d="M170 35 L194 35" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="198" y="8" width="174" height="54" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="285" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">NFC &amp; Uzunluk Filtresi</text>
+      <text x="285" y="48" text-anchor="middle" font-size="9.5" fill="#334155">HTML Temizlik · 2-35 / 2-45 kel.</text>
+      <path d="M374 35 L398 35" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="402" y="8" width="166" height="54" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="485" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">78,268 Benzersiz</text>
+      <text x="485" y="48" text-anchor="middle" font-size="9.5" fill="#334155">Çapraz Tekilleştirme + Papağan</text>
+      <path d="M570 35 L594 35" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="598" y="8" width="172" height="54" rx="7" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+      <text x="684" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">50,000 Stratified</text>
+      <text x="684" y="48" text-anchor="middle" font-size="9.5" fill="#047857">40k Train / 5k Val / 5k Test</text>
+      <path d="M772 35 L796 35" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="800" y="8" width="158" height="54" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="879" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Sızıntısız Tokenizer</text>
+      <text x="879" y="48" text-anchor="middle" font-size="9.5" fill="#78350f">Train-Only 12k BPE &amp; -100 Mask</text>
+    </svg>
+    <div class="cols">
+      <div class="img-box"><img src="../figures/03_veri_kaynaklari_dagilimi.png" alt="Kaynak Dağılımı"></div>
+      <div class="img-box"><img src="../figures/02_kelime_uzunlugu_dagilimi.png" alt="Kelime Uzunluğu"></div>
     </div>
-    <div class="card">
-      <h3>Önceki Çalışmalardan Farkımız</h3>
-      <ul>
-        <li>Farklı tokenizer'lara (12k vs 50k BPE) rağmen <b>Word-PPL &amp; BPC</b> ile adil ölçüm.</li>
-        <li>Hem klasik (TF-IDF), hem sıfırdan derin ağ (Bi-LSTM), hem Zero-Shot, hem Full FT &amp; LoRA kıyaslaması.</li>
-        <li>4 kontrollü deney, 2 ablasyon grubu, XAI ve 500 test örneği üzerinde hata analizi.</li>
-      </ul>
+    <div class="takeaway">
+      <b>Veri Hijyeni:</b> <code>seed=42</code> ile <code>kaynak</code> sütununa göre tabakalı ayrım yapılmış; <code>data/test.csv</code> hiçbir eğitim, BPE sözlük çıkarımı veya hiperparametre kararında kullanılmamıştır. Ortalama uzunluklar: Girdi <b>{prep['avg_input_words']}</b> kelime, Yanıt <b>{prep['avg_target_words']}</b> kelime.
     </div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(3)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>3. Veri Kümesi ve Çok-Alanlı Yapı (50.000 Çift)</h2><span>Slayt 4 / 15</span></div>
-  <div class="cols-46">
-    <div class="card">
-      <h3>Veri Özeti (<code>seed=42</code>)</h3>
-      <ul>
-        <li><b>Ham → Temiz:</b> {prep['raw_pairs_before_cleaning']:,} → {prep['pairs_after_length_and_dedup_filter']:,} → <b>50,000</b></li>
-        <li><b>Stratified Split:</b> 40,000 Train (%80) / 5,000 Val (%10) / 5,000 Test (%10)</li>
-        <li><b>Alan Çeşitliliği:</b> Genel bilgi (<i>Ba2han</i> %55.6), sohbet (<i>cisimcik</i> %12.8), müşteri hizm. (%11.5), günlük (%9.0 + %5.5), çok turlu (%5.4).</li>
-        <li><code>test.csv</code> geliştirme boyunca tamamen izole tutuldu.</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>3. Metodoloji ve Karşılaştırılan Model Mimarileri</h2><span class="slide-pill">04 / 16</span></div>
+  <div class="main">
+    <svg viewBox="0 0 960 156" width="100%" height="148" style="flex-shrink:0;">
+      <rect x="4" y="50" width="142" height="56" rx="8" fill="#0f172a"/>
+      <text x="75" y="73" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Türkçe Girdi (x)</text>
+      <text x="75" y="91" text-anchor="middle" font-size="9" fill="#cbd5e1">Kullanıcı / Asistan Şablonu</text>
+      <path d="M148 78 L184 20 M148 78 L184 58 M148 78 L184 96 M148 78 L184 134" stroke="#64748b" stroke-width="1.6"/>
+      <rect x="184" y="4" width="576" height="32" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.4"/>
+      <text x="196" y="24" font-size="10.8" font-weight="700" fill="#1e293b">1. Klasik Baseline — TF-IDF Retrieval:</text>
+      <text x="434" y="24" font-size="9.8" fill="#334155">1–2 gram TF-IDF (50k) + Kosinüs Benzerliği · Eğitim Yanıtı Getirme</text>
+      <rect x="184" y="42" width="576" height="32" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.4"/>
+      <text x="196" y="62" font-size="10.8" font-weight="700" fill="#92400e">2. DL Baseline — Seq2Seq Bi-LSTM:</text>
+      <text x="418" y="62" font-size="9.8" fill="#78350f">12k BPE · 2-Katman Bi-LSTM + Bahdanau Attn + 2-Katman LSTM Dec</text>
+      <rect x="184" y="80" width="576" height="32" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="196" y="100" font-size="10.8" font-weight="700" fill="#1e3a8a">3. Model 1 — Full FT Turkish-GPT-2:</text>
+      <text x="426" y="100" font-size="9.8" fill="#1e40af">50,258 BPE · 12-Katman Causal Transformer · %100 Ağırlık Güncelleme</text>
+      <rect x="184" y="118" width="576" height="32" rx="6" fill="#f0fdf4" stroke="#059669" stroke-width="1.6"/>
+      <text x="196" y="138" font-size="10.8" font-weight="700" fill="#065f46">4. Model 2 — LoRA / PEFT GPT-2:</text>
+      <text x="418" y="138" font-size="9.8" fill="#047857">Dondurulmuş W₀ + (α/r)BAx (c_attn, c_proj) · Yalnızca %1.29 Parametre</text>
+      <path d="M760 20 L788 78 M760 58 L788 78 M760 96 L788 78 M760 134 L788 78" stroke="#64748b" stroke-width="1.6"/>
+      <rect x="786" y="42" width="170" height="72" rx="8" fill="#1e3a8a"/>
+      <text x="871" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">Adil Kıyaslama</text>
+      <text x="871" y="85" text-anchor="middle" font-size="9.3" fill="#dbeafe">Word-PPL, BPC, BLEU,</text>
+      <text x="871" y="101" text-anchor="middle" font-size="9.3" fill="#dbeafe">ROUGE-L, XAI &amp; Canlı Demo</text>
+    </svg>
+    <table>
+      <thead><tr><th>Model</th><th>Tokenizer / Özellik</th><th class="num">Toplam Parametre</th><th class="num">Eğitilen (%)</th><th>Eğitim Hiperparametreleri &amp; Teknik Düzeltmeler</th></tr></thead>
+      <tbody>
+        <tr><td><b>TF-IDF Retrieval</b></td><td>1–2 gram TF-IDF (50k)</td><td class="num">0 (Parametrik değil)</td><td class="num">—</td><td>Alt-doğrusal TF, 40k eğitim matrisi, 1.92 sn fit</td></tr>
+        <tr><td><b>Seq2Seq Bi-LSTM</b></td><td>Train-Only 12k BPE</td><td class="num">23,110,112</td><td class="num">%100.0</td><td>d=256, lr=1.5e-3, bs=128, max_len=48, FP16 safe mask (<code>finfo.min</code>), TF=1.0 test</td></tr>
+        <tr><td><b>Zero-Shot GPT-2</b></td><td>50,258 BPE (d=768)</td><td class="num">124,440,576</td><td class="num">%0.0</td><td><code>resize_token_embeddings(50258)</code>, ince ayarsız taban referans</td></tr>
+        <tr style="background:#eff6ff;"><td><b>Model 1: Full FT GPT-2</b></td><td>50,258 BPE (d=768)</td><td class="num">124,440,576</td><td class="num">%100.0</td><td>AdamW lr=5e-5, bs=16×2=32, max_len=112, <code>-100</code> prompt mask, bfloat16, 3 ep</td></tr>
+        <tr style="background:#f0fdf4;"><td><b>Model 2: LoRA GPT-2</b></td><td>50,258 BPE (d=768)</td><td class="num">126,062,592</td><td class="num"><b>1.62M (%1.29)</b></td><td>r=16, α=32, dropout=0.05, lr=2e-4, bs=16×2=32, <code>merge_and_unload</code>, 4 ep</td></tr>
+      </tbody>
+    </table>
+    <div class="takeaway">
+      <b>Ortak Değerlendirme Protokolü:</b> Tüm üretken modeller aynı istem şablonu, <code>num_beams=2</code>, <code>min_new_tokens=5</code>, <code>max_new_tokens=48</code>, <code>no_repeat_ngram=3</code> ve EOS izniyle test edilmiştir.
     </div>
-    <div class="img-box"><img src="../figures/03_veri_kaynaklari_dagilimi.png" alt="Kaynaklar"></div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(4)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>4. Veri Ön İşleme ve Uzunluk İstatistikleri</h2><span>Slayt 5 / 15</span></div>
-  <div class="cols-46">
-    <div class="card">
-      <h3>Ön İşleme Adımları ve Nedenleri</h3>
-      <ul>
-        <li><b>Unicode NFC:</b> Türkçe ek ve noktalı harfleri standartlaştırır.</li>
-        <li><b>HTML/Markdown Temizliği:</b> Gürültülü etiket üretimini önler.</li>
-        <li><b>Uzunluk Filtresi (2–35 / 2–45):</b> Aşırı kısa ve gürültülü dizileri eler.</li>
-        <li><b>Train-Only 12k BPE:</b> Val/Test sızıntısını engeller.</li>
-        <li><b><code>-100</code> Maskeleme:</b> GPT-2 kaybını yalnızca asistan yanıtında hesaplar.</li>
-        <li><b>Ortalama Uzunluk:</b> Girdi {prep['avg_input_words']} | Yanıt {prep['avg_target_words']} kelime.</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>4. Eğitim Analizi ve Aşırı Öğrenme (Overfitting) Teşhisi</h2><span class="slide-pill">05 / 16</span></div>
+  <div class="main">
+    <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/04_training_curves_all_models.png" alt="Eğitim Eğrileri"></div>
+    <div class="cols-3" style="flex-shrink:0;">
+      <div class="card warn" style="padding:6px 10px;">
+        <h3>Bi-LSTM <span class="badge b-warn">Early Stop Ep 5</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">Val Loss Ep 5'te <b>4.9608</b>'e indikten sonra Ep 6–7'de arttı (4.9922) ve erken durdurma devreye girdi. Gap ({bilstm_hist['generalization_gap']:+.4f}) eğitimdeki kademeli öğretmen zorlaması ve dropout etkisidir.</p>
+      </div>
+      <div class="card blue" style="padding:6px 10px;">
+        <h3>Full FT GPT-2 <span class="badge b-blue">gap = +{full_hist['generalization_gap']:.4f}</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">Train Loss 3.75→2.77'ye hızla inerken Val Loss Ep 2→3 arası platoya ulaştı (3.2794→<b>3.2648</b>). Hafif aşırı öğrenme sinyali nedeniyle 3. epoch ideal durma noktasıdır.</p>
+      </div>
+      <div class="card ok" style="padding:6px 10px;">
+        <h3>LoRA GPT-2 <span class="badge b-ok">Sıfır Overfit</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">4 epoch boyunca Train (4.23→3.91) ve Val Loss (3.99→<b>3.8898</b>) birlikte indi; genelleme boşluğu <b>{lora_hist['generalization_gap']:+.4f}</b> ile ağırlık dondurmanın güçlü düzenlileştirme etkisini kanıtladı.</p>
+      </div>
     </div>
-    <div class="img-box"><img src="../figures/02_kelime_uzunlugu_dagilimi.png" alt="Uzunluklar"></div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(5)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>5. Metodoloji ve Karşılaştırılan Mimariler</h2><span>Slayt 6 / 15</span></div>
-  <div class="cols">
-    <div class="card">
-      <h3>Temel Modeller (Baselines)</h3>
-      <ul>
-        <li><b>TF-IDF Retrieval:</b> 1–2 gram, 50k özellik; en yakın eğitim yanıtını 4.56 ms'de getirir.</li>
-        <li><b>Seq2Seq Bi-LSTM + Bahdanau Attention:</b> 2-katmanlı Bi-LSTM Enc (d=256) + toplamsal dikkat + 2-katmanlı LSTM Dec (23.11M).</li>
-        <li><b>Düzeltme:</b> FP16 güvenli dikkat maskesi (<code>finfo.min</code>) ve adil <code>teacher_forcing=1.0</code> NLL doğrulaması.</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>5. Ayrılmış Test Kümesi Sonuçları (5,000 NLL / 500 Üretim)</h2><span class="slide-pill">06 / 16</span></div>
+  <div class="main">
+    <table style="flex-shrink:0;">
+      <thead><tr><th>Model</th><th class="num">Eğitilen</th><th class="num">Loss↓</th><th class="num">Word-PPL↓</th><th class="num">BPC↓</th><th class="num">BLEU-1↑</th><th class="num">ROUGE-L↑</th><th class="num">Dist-2↑</th><th class="num">Test Latency↓</th></tr></thead>
+      <tbody>
+        <tr><td><b>TF-IDF Retrieval</b></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">13.89</td><td class="num">18.68*</td><td class="num">89.05</td><td class="num">4.56 ms</td></tr>
+        <tr><td><b>Seq2Seq Bi-LSTM</b></td><td class="num">23.11M (%100)</td><td class="num">4.9681</td><td class="num">5366.02</td><td class="num">1.6110</td><td class="num">8.61</td><td class="num">15.61</td><td class="num">56.97</td><td class="num">44.33 ms</td></tr>
+        <tr><td><b>Zero-Shot GPT-2</b></td><td class="num">0 (%0)</td><td class="num">4.6766</td><td class="num">1353.99</td><td class="num">1.3433</td><td class="num">4.32</td><td class="num">3.64</td><td class="num">54.13</td><td class="num">654.55 ms</td></tr>
+        <tr style="background:#eff6ff;"><td><b>Model 1: Full FT GPT-2</b></td><td class="num">124.44M (%100)</td><td class="num"><b>3.2675</b></td><td class="num"><b>154.19</b></td><td class="num"><b>0.9386</b></td><td class="num"><b>13.34</b></td><td class="num"><b>16.70</b></td><td class="num"><b>75.96</b></td><td class="num">436.25 ms</td></tr>
+        <tr style="background:#f0fdf4;"><td><b>Model 2: LoRA GPT-2</b></td><td class="num"><b>1.62M (%1.29)</b></td><td class="num">3.8877</td><td class="num">401.22</td><td class="num">1.1167</td><td class="num">10.55</td><td class="num">9.89</td><td class="num">59.82</td><td class="num">656.96 ms</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div class="img-box"><img src="../figures/05_test_perplexity_and_bpc.png" alt="Test PPL"></div>
+      <div class="img-box"><img src="../figures/06_test_bleu_rouge_distinct.png" alt="Test ROUGE"></div>
     </div>
-    <div class="card">
-      <h3>Transfer Öğrenme (<code>Turkish-GPT-2</code>)</h3>
-      <ul>
-        <li><b>Model 1 (Full FT):</b> 12 katman, 12 başlık, 124.44M parametrenin %100'ü <code>lr=5e-5</code> ile güncellenir.</li>
-        <li><b>Model 2 (LoRA / PEFT):</b> <code>c_attn</code> ve <code>c_proj</code> katmanlarına <i>h</i> = <i>W</i><sub>0</sub><i>x</i> + (<i>α</i> / <i>r</i>)<i>BAx</i> (<i>r</i>=16, <i>α</i>=32) eklenir; yalnızca <b>1.62M (%1.29)</b> parametre eğitilir.</li>
-        <li><b>Dinamik Dolgu:</b> Yığın içi 8'in katı kırpma + <code>grad_accum=2</code> (efektif BS=32).</li>
-      </ul>
+    <div class="takeaway">
+      <b>Adil Karşılaştırma:</b> Full FT GPT-2, Word-PPL'de Bi-LSTM'den <b>{wppl_ratio_full_lstm}x</b>, Zero-Shot'tan <b>{wppl_ratio_full_zs}x</b> daha iyidir. <i>(*TF-IDF ROUGE-L'i <code>3nesdeniz</code> şablon tekrarlarından beslenir; diğer tüm alanlarda Full FT liderdir.)</i>
     </div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(6)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>6. Eğitim Analizi ve Aşırı Öğrenme (Overfitting) Teşhisi</h2><span>Slayt 7 / 15</span></div>
-  <div class="img-box"><img src="../figures/04_training_curves_all_models.png" style="max-height:92mm;" alt="Eğitim Eğrileri"></div>
-  <div class="card" style="margin-top:6px;padding:7px 12px;">
-    <p style="margin:0;font-size:9.8pt;"><b>Overfitting Yanıtı:</b> Bi-LSTM Epoch 5 sonrası doğrulama kaybı artınca (4.9608→4.9922) <b>erken durdurma</b> devreye girdi. Full FT Epoch 2→3 arası platoya ulaşıp hafif aşırı öğrenme sinyali verdi (<code>gap=+0.4968</code>). LoRA ise %98.71 dondurulmuş ağırlıkla <b>sıfır aşırı öğrenme</b> (<code>gap=-0.0196</code>) gösterdi.</p>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
-</div>
-
-<div class="slide">
-  <div class="hdr"><h2>7. Ayrılmış Test Kümesi Sonuçları (5.000 Test / 500 Üretim)</h2><span>Slayt 8 / 15</span></div>
-  <table>
-    <thead><tr><th>Model</th><th class="num">Eğitilen</th><th class="num">Loss↓</th><th class="num">Word-PPL↓</th><th class="num">BPC↓</th><th class="num">BLEU-1↑</th><th class="num">ROUGE-L↑</th><th class="num">Dist-2↑</th><th class="num">Latency↓</th></tr></thead>
-    <tbody>
-      <tr><td><b>TF-IDF Retrieval</b></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">13.89</td><td class="num">18.68</td><td class="num">89.05</td><td class="num">4.56 ms</td></tr>
-      <tr><td><b>Seq2Seq Bi-LSTM</b></td><td class="num">23.11M (%100)</td><td class="num">4.9681</td><td class="num">5366.02</td><td class="num">1.6110</td><td class="num">8.61</td><td class="num">15.61</td><td class="num">56.97</td><td class="num">44.33 ms</td></tr>
-      <tr><td><b>Zero-Shot GPT-2</b></td><td class="num">0 (%0)</td><td class="num">4.6766</td><td class="num">1353.99</td><td class="num">1.3433</td><td class="num">4.32</td><td class="num">3.64</td><td class="num">54.13</td><td class="num">654.55 ms</td></tr>
-      <tr style="background:#eff6ff;"><td><b>Model 1: Full FT GPT-2</b></td><td class="num">124.44M (%100)</td><td class="num"><b>3.2675</b></td><td class="num"><b>154.19</b></td><td class="num"><b>0.9386</b></td><td class="num"><b>13.34</b></td><td class="num"><b>16.70</b></td><td class="num"><b>75.96</b></td><td class="num">436.25 ms</td></tr>
-      <tr><td><b>Model 2: LoRA GPT-2</b></td><td class="num"><b>1.62M (%1.29)</b></td><td class="num">3.8877</td><td class="num">401.22</td><td class="num">1.1167</td><td class="num">10.55</td><td class="num">9.89</td><td class="num">59.82</td><td class="num">656.96 ms</td></tr>
-    </tbody>
-  </table>
-  <div class="cols" style="margin-top:6px;">
-    <div class="img-box"><img src="../figures/05_test_perplexity_and_bpc.png" style="max-height:66mm;" alt="Test PPL"></div>
-    <div class="img-box"><img src="../figures/06_test_bleu_rouge_distinct.png" style="max-height:66mm;" alt="Test ROUGE"></div>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
-</div>
-
-<div class="slide">
-  <div class="hdr"><h2>8. Donanım Verimliliği: Parametre, Bellek ve Hız</h2><span>Slayt 9 / 15</span></div>
-  <div class="img-box"><img src="../figures/07_efficiency_params_vram_latency.png" style="max-height:92mm;" alt="Verimlilik"></div>
-  <div class="card" style="margin-top:6px;padding:7px 12px;">
-    <p style="margin:0;font-size:10pt;">LoRA / PEFT yalnızca <b>1.62M (%1.29)</b> eğitilebilir parametre ile Full FT'ye kıyasla tepe VRAM kullanımını <b>4818 MB → 3545 MB</b> (%26.4 düşüş) seviyesine indirir. Çıkarım öncesi ağırlıklar birleştirildiği (<code>merge_and_unload</code>) için ek katman gecikmesi oluşmaz (~0.4–0.6 sn gerçek zamanlı yanıt).</p>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
-</div>
-
-<div class="slide">
-  <div class="hdr"><h2>9. Kontrollü Deneyler: 4 Hiperparametre Faktörü (OFAT)</h2><span>Slayt 10 / 15</span></div>
-  <div class="cols-46">
-    <div class="card">
-      <h3>Neden Etkiledi? (10k Train / 5k Val)</h3>
-      <ul>
-        <li><b>Learning Rate:</b> <code>5e-5</code> yavaş yakınsadı ({ce_runs['Exp1a_LR_5e-5']['best_val_word_ppl']:.1f}); baz <code>2e-4</code> ({ce_runs['Exp0_Base']['best_val_word_ppl']:.1f}); 2 ep'te <code>1e-3</code> en hızlı yakınsadı ({ce_runs['Exp1b_LR_1e-3']['best_val_word_ppl']:.1f}).</li>
-        <li><b>LoRA Rank:</b> <i>r</i>=4→16 kapasiteyi artırdı ({ce_runs['Exp2a_Rank_4']['best_val_word_ppl']:.1f}→{ce_runs['Exp0_Base']['best_val_word_ppl']:.1f}); <i>r</i>=32 Word-PPL'i düşürdü ({ce_runs['Exp2b_Rank_32']['best_val_word_ppl']:.1f}).</li>
-        <li><b>Dropout:</b> <code>0.3</code> kapasiteyi fazla kıstı ({ce_runs['Exp3b_Drop_0.3']['best_val_word_ppl']:.1f}).</li>
-        <li><b>Dizi Uzunluğu:</b> <code>64</code> yanıtları kestiği için PPL arttı ({ce_runs['Exp4a_Len_64']['best_val_word_ppl']:.1f}).</li>
-      </ul>
-    </div>
-    <div class="img-box"><img src="../figures/08_controlled_experiments.png" style="max-height:112mm;" alt="Kontrollü Deneyler"></div>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
-</div>
-
-<div class="slide">
-  <div class="hdr"><h2>10. Ablasyon Çalışması (Tek Bileşen Çıkarma)</h2><span>Slayt 11 / 15</span></div>
-  <div class="img-box"><img src="../figures/09_ablation_study.png" style="max-height:86mm;" alt="Ablasyon"></div>
-  <div class="cols" style="margin-top:6px;">
-    <div class="card" style="padding:7px 11px;">
-      <h3>Grup A (Bi-LSTM)</h3>
-      <p style="margin:0;font-size:9.5pt;">Bahdanau Attention kaldırılınca Word-PPL <b>{ga['BiLSTM_Full']['best_val_word_ppl']:.1f} → {ga['BiLSTM_NoAttn']['best_val_word_ppl']:.1f}</b> sıçradı; çift yönlülük ve dropout kaldırıldığında tutarlılık daha da düştü.</p>
-    </div>
-    <div class="card" style="padding:7px 11px;">
-      <h3>Grup B (GPT-2 / LoRA)</h3>
-      <p style="margin:0;font-size:9.5pt;">Zero-Shot ({gb['GPT2_ZeroShot']['best_val_word_ppl']:.1f}) diyalog üretemiyor. Prompt masking (<code>-100</code>) kaldırılınca ({gb['GPT2_LoRA_NoPromptMask']['best_val_word_ppl']:.1f}) ve <code>c_proj</code> çıkarılınca ({gb['GPT2_LoRA_AttnOnly']['best_val_word_ppl']:.1f}) performans düştü.</p>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>6. Donanım Verimliliği: Parametre, Tepe VRAM ve Hız</h2><span class="slide-pill">07 / 16</span></div>
+  <div class="main">
+    <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/07_efficiency_params_vram_latency.png" alt="Verimlilik"></div>
+    <div class="cols-3" style="flex-shrink:0;">
+      <div class="card ok" style="padding:7px 10px;">
+        <h3>%1.29 Parametre Bütçesi <span class="badge b-ok">76x Az</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">LoRA GPT-2, 124.44M ağırlığı dondurup yalnızca <b>1.62M</b> adaptör eğiterek disk ve gradyan bellek maliyetini dramatik biçimde düşürür.</p>
+      </div>
+      <div class="card blue" style="padding:7px 10px;">
+        <h3>%26.4 Tepe VRAM Kazancı <span class="badge b-blue">3.55 GB</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">Dinamik mini-yığın dolgusu + <code>bfloat16</code> ile Full FT <b>4,818 MB</b> VRAM kullanırken LoRA <b>3,545 MB</b> ile 4–6 GB GPU'lara sığar.</p>
+      </div>
+      <div class="card warn" style="padding:7px 10px;">
+        <h3>Çıkarım Hızı <span class="badge b-warn">Gerçek Zamanlı</span></h3>
+        <p style="margin:0;font-size:8.8pt;line-height:1.35;">TF-IDF <b>4.56 ms</b>, Bi-LSTM <b>44.3 ms</b>, Full FT <b>436 ms</b>; LoRA çıkarımda <code>merge_and_unload</code> uygulayarak ek katman yükü bırakmaz.</p>
+      </div>
     </div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(7)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>11. Açıklanabilir Yapay Zeka — XAI (Attention &amp; Saliency)</h2><span>Slayt 12 / 15</span></div>
-  <div class="cols">
-    <div class="img-box"><img src="../figures/10_xai_bilstm_attention.png" style="max-height:92mm;" alt="BiLSTM XAI"></div>
-    <div class="img-box"><img src="../figures/11_xai_gpt2_attention_saliency.png" style="max-height:92mm;" alt="GPT2 XAI"></div>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>7. Kontrollü Deneyler: 4 Hiperparametre Faktörü (OFAT)</h2><span class="slide-pill">08 / 16</span></div>
+  <div class="main">
+    <div class="cols-46">
+      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">
+        <div class="card blue" style="padding:6px 10px;">
+          <h3>1. Öğrenme Oranı <span class="badge b-blue">En Duyarlı</span></h3>
+          <p style="margin:0;font-size:8.6pt;line-height:1.32;"><code>5e-5</code> yavaş yakınsadı ({ce_runs['Exp1a_LR_5e-5']['best_val_word_ppl']:.1f}); baz <code>2e-4</code> ({ce_runs['Exp0_Base']['best_val_word_ppl']:.1f}); 2 epoch bütçede <code>1e-3</code> en düşük PPL (<b>{ce_runs['Exp1b_LR_1e-3']['best_val_word_ppl']:.1f}</b>) ve en yüksek ROUGE-L (<b>{ce_runs['Exp1b_LR_1e-3']['val_gen_rougeL']:.2f}</b>) verdi.</p>
+        </div>
+        <div class="card ok" style="padding:6px 10px;">
+          <h3><span>2. LoRA Rank (<i>r</i>)</span> <span class="badge b-ok">r=16 Dengeli</span></h3>
+          <p style="margin:0;font-size:8.6pt;line-height:1.32;"><i>r</i>=4→16→32 Word-PPL'i ({ce_runs['Exp2a_Rank_4']['best_val_word_ppl']:.1f}→{ce_runs['Exp0_Base']['best_val_word_ppl']:.1f}→{ce_runs['Exp2b_Rank_32']['best_val_word_ppl']:.1f}) indirdi; ancak üretim ROUGE-L <b>r=16 (%9.30)</b> ile zirvede kaldı.</p>
+        </div>
+        <div class="card warn" style="padding:6px 10px;">
+          <h3>3. LoRA Dropout <span class="badge b-warn">Düşük Etki</span></h3>
+          <p style="margin:0;font-size:8.6pt;line-height:1.32;"><code>0.0</code> ({ce_runs['Exp3a_Drop_0.0']['best_val_word_ppl']:.1f}) ve <code>0.05</code> ({ce_runs['Exp0_Base']['best_val_word_ppl']:.1f}) benzer kalırken <code>0.3</code> kapasiteyi hafifçe kısıtladı ({ce_runs['Exp3b_Drop_0.3']['best_val_word_ppl']:.1f}).</p>
+        </div>
+        <div class="card bad" style="padding:6px 10px;">
+          <h3>4. Dizi Uzunluğu <span class="badge b-bad">Kesme Etkisi</span></h3>
+          <p style="margin:0;font-size:8.6pt;line-height:1.32;"><code>64</code> yanıtları kestiği için Word-PPL {ce_runs['Exp4a_Len_64']['best_val_word_ppl']:.1f}'e sıçradı; <code>112</code> ve <code>160</code> ({ce_runs['Exp4b_Len_160']['val_gen_rougeL']:.2f} RL) bağlamı korudu.</p>
+        </div>
+      </div>
+      <div class="img-box"><img src="../figures/08_controlled_experiments.png" alt="Kontrollü Deneyler"></div>
+    </div>
+    <div class="takeaway">
+      <b>Deney Protokolü (10k Alt Küme / Tam 5k Val):</b> İlk 2 koşu RTX 4060, kalan 7 koşu Google Colab <code>NVIDIA L4</code> üzerinde tek faktör değiştirilerek (<i>OFAT</i>) <code>seed=42</code> ile yürütüldü.
+    </div>
   </div>
-  <div class="card" style="margin-top:6px;padding:6px 12px;">
-    <p style="margin:0;font-size:9.5pt;"><b>Girdi Kanıtı Bulgusu:</b> Gradient × Input ve öz-dikkat haritaları, GPT-2'nin sorudaki anahtar isim/fiil köklerine doğrudan odaklandığını; Bi-LSTM'in ise uzun cümlelerde dikkat ağırlıklarını dar bir bölgede dağıtarak tekrar döngüsüne düştüğünü kanıtlamaktadır.</p>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(8)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>12. Hata Analizi: Uzunluk, Alan ve Niteliksel Puanlar</h2><span>Slayt 13 / 15</span></div>
-  <div class="cols">
-    <div class="img-box"><img src="../figures/12_error_analysis_breakdown.png" style="max-height:88mm;" alt="Hata Kırılımı"></div>
-    <div class="img-box"><img src="../figures/13_qualitative_evaluation.png" style="max-height:88mm;" alt="Niteliksel Eval"></div>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>8. Ablasyon Çalışması: Tek Bileşen Çıkarma Deneyleri</h2><span class="slide-pill">09 / 16</span></div>
+  <div class="main">
+    <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/09_ablation_study.png" alt="Ablasyon"></div>
+    <div class="cols" style="flex-shrink:0;">
+      <div class="card warn" style="padding:7px 11px;">
+        <h3>Grup A: Seq2Seq Bi-LSTM (3 Epoch) <span class="badge b-warn">Attention Kritik</span></h3>
+        <ul>
+          <li><b>Bahdanau Dikkat Çıkarımı:</b> Word-PPL <b>{ga['BiLSTM_Full']['best_val_word_ppl']:.1f} → {ga['BiLSTM_NoAttn']['best_val_word_ppl']:.1f}</b> fırladı; ROUGE-L <b>%7.00 → %3.14</b> (-%55) çöktü.</li>
+          <li><b>Tek Yönlü LSTM &amp; Dropout:</b> Tek yönlülük kaybı bozarken ({ga['LSTM_Uni_NoAttn']['best_val_word_ppl']:.1f}), dropout kaldırmak 3-ep NLL'i düşürse de üretimi (%6.29) geriletti.</li>
+        </ul>
+      </div>
+      <div class="card blue" style="padding:7px 11px;">
+        <h3>Grup B: Turkish-GPT-2 / LoRA (2 Epoch) <span class="badge b-blue">Tasarım Onayı</span></h3>
+        <ul>
+          <li><b>Zero-Shot Çöküşü:</b> Diyalog şablonu olmadan {gb['GPT2_ZeroShot']['best_val_word_ppl']:.1f} Word-PPL ve yalnızca <b>%4.05</b> ROUGE-L.</li>
+          <li><b>Prompt Mask (-100) &amp; c_proj:</b> Maske kaldırılınca model soruyu ezberlediği için ({gb['GPT2_LoRA_NoPromptMask']['best_val_word_ppl']:.1f}), <code>c_proj</code> çıkınca da çıktı projeksiyonu zayıfladığından ({gb['GPT2_LoRA_AttnOnly']['best_val_word_ppl']:.1f}) performans düştü.</li>
+        </ul>
+      </div>
+    </div>
   </div>
-  <div class="card" style="margin-top:6px;padding:6px 12px;">
-    <p style="margin:0;font-size:9.5pt;">Uzun girdilerde (17+) Bi-LSTM %18.57→%9.45'e çökerken Full FT (%13.98) ve LoRA (%10.26) dirençli kaldı. <i>3nesdeniz</i> şablonları hariç tüm 6 üretken alanda Full FT öndedir; 30 diyalogluk dürüst denetimde Full FT <b>{qual['Model 1: Full FT GPT-2']['overall']:.2f}/5</b>, LoRA <b>{qual['Model 2: LoRA GPT-2']['overall']:.2f}/5</b>, Bi-LSTM <b>{qual['DL Baseline: Seq2Seq Bi-LSTM']['overall']:.2f}/5</b> aldı.</p>
-  </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(9)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>13. Başarılı / Başarısız Vaka Örnekleri ve Kısıtlar</h2><span>Slayt 14 / 15</span></div>
-  <div class="cols">
-    <div class="card" style="border-top-color:#059669;">
-      <h3>5 Başarılı &amp; 5 Başarısız Test Vakası</h3>
-      <ul>
-        <li><b>Başarılar (Full FT):</b> Müşteri şikayet/çözüm takibi (%100 RL), Lale Devri tarih bilgisi (%72.2), yazım düzeltme (%73.7), güvenlik reddi (%57.1).</li>
-        <li><b>Hata Modları:</b> (1) Nadir olgu/madde no halüsinasyonu, (2) Geometri/aritmetik akıl yürütme hatası, (3) Teknik SEO sorusunda müşteri hizmetleri şablon taşması, (4) İngilizce girdide alan kayması, (5) LoRA uzun yanıt tekrarları (%77.8).</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>9. Açıklanabilir Yapay Zeka — XAI (Attention &amp; Saliency)</h2><span class="slide-pill">10 / 16</span></div>
+  <div class="main">
+    <div class="cols">
+      <div class="img-box"><img src="../figures/10_xai_bilstm_attention.png" alt="BiLSTM XAI"></div>
+      <div class="img-box"><img src="../figures/11_xai_gpt2_attention_saliency.png" alt="GPT2 XAI"></div>
     </div>
-    <div class="card" style="border-top-color:#dc2626;">
-      <h3>Temel Kısıtlar</h3>
-      <ul>
-        <li><b>124M Parametre Tavanı:</b> Ansiklopedik ve yasal madde numaralarını tutarlı ezberleyemez.</li>
-        <li><b>Alan Karışması:</b> 7 farklı veri kaynağının tek havuzda eğitilmesi üslup taşmasına yol açar.</li>
-        <li><b>Tek Turlu Yapı &amp; 10k Bütçe:</b> Çok turlu sohbet hafızası yok; OFAT/ablasyonlar 8 GB GPU nedeniyle 10k alt kümede koşuldu.</li>
-      </ul>
+    <div class="takeaway">
+      <b>Sunumda Vurgulanacak Bulgu (Kanıt Tokenlar):</b> <i>"Türkiye'nin gri listeden çıkarılması..."</i> sorusunda Full FT GPT-2 doğrudan anlamsal köklere (<code>gri</code>: <b>0.214</b>, <code>listeden</code>: <b>0.176</b>, <code>çıkarılmasını</code>: <b>0.167</b>) yüksek Gradient×Input duyarlılığı ve öz-dikkat verirken; Bi-LSTM ek parçacıklarına (<code>ri</code>: 0.186) dağılarak sözdizimsel tekrara düşmektedir.
     </div>
   </div>
-  <div class="ftr"><span>Deep Learning Final Presentation</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(10)}
 </div>
 
 <div class="slide">
-  <div class="hdr"><h2>14. Sonuç, Katkılar ve Canlı 4'lü Demo</h2><span>Slayt 15 / 15</span></div>
-  <div class="cols">
-    <div class="card">
-      <h3>Temel Çıkarımlar</h3>
-      <ul>
-        <li><b>Transfer Öğrenme Farkı:</b> Full FT GPT-2, Bi-LSTM'e kıyasla <b>{wppl_ratio_full_lstm}x</b>, Zero-Shot GPT-2'ye kıyasla <b>{wppl_ratio_full_zs}x</b> daha düşük Word-PPL elde etti.</li>
-        <li><b>LoRA Ödünleşimi:</b> %1.29 parametreyle %26 daha az VRAM ve sıfır aşırı öğrenme; üretken uzunluk kontrolü için gelecekte DPO önerilir.</li>
-        <li><b>Klasik vs. Derin Öğrenme:</b> TF-IDF şablonlarda hızlı (%18.68 RL) ama yeni sorularda kırılgan; Transformer gerçek genelleme sağlar.</li>
-      </ul>
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>10. Hata Analizi: Uzunluk, Alan (Domain) ve Niteliksel Puanlar</h2><span class="slide-pill">11 / 16</span></div>
+  <div class="main">
+    <div class="cols">
+      <div class="img-box"><img src="../figures/12_error_analysis_breakdown.png" alt="Hata Kırılımı"></div>
+      <div class="img-box"><img src="../figures/13_qualitative_evaluation.png" alt="Niteliksel Eval"></div>
     </div>
-    <div class="card">
-      <h3>Tekrarlanabilirlik &amp; Canlı Demo</h3>
-      <ul>
-        <li><b>Web Arayüzü (4 Model Yan Yana):</b><br><code>python app_web.py</code> (http://localhost:7860)</li>
-        <li><b>Terminal Demo:</b><br><code>python chat_demo.py --soru "..."</code></li>
-        <li><b>Tam Yeniden Üretim:</b> <code>requirements.txt</code>, <code>seed=42</code>, modüler <code>src/</code> boru hattı ve çalıştırılmış Jupyter defteri (<code>notebooks/</code>).</li>
-      </ul>
+    <div class="takeaway">
+      <b>3 Kritik Teşhis:</b> (1) <b>Uzun girdilerde (17+ kelime)</b> Bi-LSTM ROUGE-L'i %18.57→<b>%9.45</b>'e çökerken Full FT <b>%13.98</b> ile dayanıklıdır. (2) <i>3nesdeniz</i> şablonları (TF-IDF %95.87) dışındaki tüm 6 üretken alanda Full FT liderdir. (3) 30 denetlenmiş diyalogda Likert puanı: Full FT <b>{qual['Model 1: Full FT GPT-2']['overall']:.2f}/5</b> (Akıcılık 4.00) &gt; LoRA <b>{qual['Model 2: LoRA GPT-2']['overall']:.2f}/5</b> &gt; Bi-LSTM <b>{qual['DL Baseline: Seq2Seq Bi-LSTM']['overall']:.2f}/5</b>.
     </div>
   </div>
-  <div class="ftr"><span>Teşekkürler — Sorularınız?</span><span>Seyit Ali Arslan (240711024)</span></div>
+  {_slide_ftr(11)}
+</div>
+
+<div class="slide">
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>11. Gerçek Test Vakaları (5 Başarılı / 5 Başarısız) ve Kısıtlar</h2><span class="slide-pill">12 / 16</span></div>
+  <div class="main">
+    <div class="cols">
+      <div class="card ok">
+        <h3>5 Başarılı Test Vakası (Full FT Lider) <span class="badge b-ok">Güçlü Alanlar</span></h3>
+        <ul>
+          <li><b>Müşteri Hizmetleri Çözüm Takibi (#355):</b> Referansla birebir uyumlu, nazik ve net kapanış (<b>%100.0 ROUGE-L</b>).</li>
+          <li><b>Tarihsel Bilgi Geri Çağırma (#403):</b> Lale Devri (1718 Pasarofça → 1730) doğru aktarımı (<b>%72.2 ROUGE-L</b>).</li>
+          <li><b>Türkçe Yazım Düzeltme (#212):</b> Ek ve noktalama düzeltmesi (%73.7 RL; Bi-LSTM tamamen alakasız).</li>
+          <li><b>Müşteri Şikayeti Karşılama (#33):</b> Doğrudan hesap numarası isteyen temsilci yanıtı (%80.0 RL).</li>
+          <li><b>Güvenlik / Uygunsuz İstek Reddi (#222):</b> Zararlı talebi tutarlı biçimde reddetti (%57.1 RL; Bi-LSTM çelişti).</li>
+        </ul>
+      </div>
+      <div class="card bad">
+        <h3>5 Hata Modu ve Temel Kısıtlar <span class="badge b-bad">Açık Sınırlar</span></h3>
+        <ul>
+          <li><b>Nadir Olgu / Mevzuat Halüsinasyonu (#227):</b> 124M parametre tavanı nedeniyle anayasa/kanun maddelerini uydurma eğilimi.</li>
+          <li><b>Çok Adımlı Geometri &amp; Aritmetik (#110):</b> İkinci adımı/çarpımı atlayarak yanlış sayısal sonuç üretme.</li>
+          <li><b>Çok Alanlı Üslup Taşması (#14):</b> 7 veri kaynağının tek havuzda eğitilmesi nedeniyle SEO sorusuna <i>"yaşadığınız sorun için üzgünüz"</i> yanıtı.</li>
+          <li><b>LoRA Tekrar Döngüleri (%77.8 bigram tekrarı):</b> %1.29 kapasite ile uzun yanıtlarda (1.42x) kelime döngüsü.</li>
+          <li><b>Tek Turlu Yapı &amp; 10k OFAT Bütçesi:</b> Çok turlu hafıza yok; kontrollü deneyler 10k alt kümede koşuldu.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="takeaway">
+      <b>Bilimsel Şeffaflık:</b> Hem başarılar hem halüsinasyon/üslup taşması vakaları <code>results/audited_error_cases.json</code> içinde 10 gerçek test çıktısıyla belgelenmiştir.
+    </div>
+  </div>
+  {_slide_ftr(12)}
+</div>
+
+<div class="slide">
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>12. Canlı Demo Gösterimi (1/2) — Müşteri Hizmetleri Sorgusu</h2><span class="slide-pill">13 / 16</span></div>
+  <div class="main">
+    <div class="cols-62">
+      <div class="demo-shot"><img src="../figures/14_live_demo_customer_service.png" alt="Canlı Demo Müşteri Hizmetleri"></div>
+      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">
+        <div class="note-card" style="border-left-color:#2563eb;background:#eff6ff;">
+          <b>Model 1 — Full FT GPT-2 <span class="badge b-blue">1070.8 ms CPU</span></b><br>
+          <i>"Sipariş numaranızı alabilir miyim lütfen?"</i> → Kısa, nazik, doğrudan aksiyona yönelen ideal temsilci yanıtı.
+        </div>
+        <div class="note-card ok">
+          <b>Model 2 — LoRA GPT-2 <span class="badge b-ok">4613.4 ms CPU</span></b><br>
+          Doğru bağlamı yakalayıp sipariş/e-posta istedi ancak sona doğru cümle tekrar döngüsüne girdi (uzunluk 1.42x).
+        </div>
+        <div class="note-card warn">
+          <b>DL Baseline — Bi-LSTM <span class="badge b-warn">185.3 ms CPU</span></b><br>
+          <i>"Standart gönderimında öğleden sonra teslimat..."</i> → Kargo kelimesini gördü ama sorunun şikayet niyetini kaçırdı.
+        </div>
+        <div class="note-card slate">
+          <b>Klasik — TF-IDF Retrieval <span class="badge b-slate">11.2 ms CPU</span></b><br>
+          Eğitim kümesinden hazır bir <i>"sipariş numaranızı alabilir miyim?"</i> şablonunu birebir getirdi (üretim değil eşleştirme).
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <b>Sunumda Gösterilecek Nokta:</b> <code>http://localhost:7860</code> ekranında Full FT az ve öz çözüm üretirken, LoRA %1.29 parametreyle doğru niyeti yakalasa da durma eşiğinde uzatma eğilimi gösterir.
+    </div>
+  </div>
+  {_slide_ftr(13)}
+</div>
+
+<div class="slide">
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>13. Canlı Demo Gösterimi (2/2) — Tarihsel Bilgi &amp; Halüsinasyon Testi</h2><span class="slide-pill">14 / 16</span></div>
+  <div class="main">
+    <div class="cols-62">
+      <div class="demo-shot"><img src="../figures/15_live_demo_general_knowledge.png" alt="Canlı Demo Lale Devri"></div>
+      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">
+        <div class="note-card" style="border-left-color:#2563eb;background:#eff6ff;">
+          <b>Model 1 — Full FT GPT-2 <span class="badge b-blue">Tam Doğru · 900.6 ms</span></b><br>
+          <i>"1718 yılında Pasarofça Antlaşması ile başlayıp, 1730 yılında sona ermiştir."</i> → Hem tarih hem olay bağlantısı kusursuz.
+        </div>
+        <div class="note-card bad">
+          <b>Model 2 — LoRA GPT-2 <span class="badge b-bad">Halüsinasyon · 1487.2 ms</span></b><br>
+          <i>"Sultan II. Abdülhamid... 1876..."</i> → %1.29 parametre olgusal tarih bilgisini güncellemede yetersiz kaldı.
+        </div>
+        <div class="note-card warn">
+          <b>DL Baseline — Bi-LSTM <span class="badge b-warn">Tarih + Tekrar · 195.8 ms</span></b><br>
+          Başlangıcı yanlışlıkla <i>"1730"</i> yazdı ve <i>"ile imzalanan Pasarofça Antlaşması"</i> öbeğini iki kez tekrarladı.
+        </div>
+        <div class="note-card slate">
+          <b>Klasik — TF-IDF Retrieval <span class="badge b-slate">6.4 ms · Şablon</span></b><br>
+          Benzer bir tarih sorusu eğitim kümesinde yer aldığı için mevcut metni kopyaladı; özgün soruda başarısız olur.
+        </div>
+      </div>
+    </div>
+    <div class="takeaway">
+      <b>Sunumda Gösterilecek Nokta:</b> Bu tek ekran görüntüsü, tam ince ayarın (<b>Full FT</b>) hem LoRA'nın olgusal halüsinasyonundan hem de Bi-LSTM'in tekrar/tarih hatasından nasıl ayrıştığını somut biçimde kanıtlar.
+    </div>
+  </div>
+  {_slide_ftr(14)}
+</div>
+
+<div class="slide">
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>14. Karar Matrisi: Hangi Senaryoda Hangi Model Seçilmeli?</h2><span class="slide-pill">15 / 16</span></div>
+  <div class="main">
+    <table style="flex:1;">
+      <thead>
+        <tr>
+          <th>Karar Kriteri</th>
+          <th>TF-IDF Retrieval</th>
+          <th>Seq2Seq Bi-LSTM + Attn</th>
+          <th>Model 2: LoRA / PEFT GPT-2</th>
+          <th>Model 1: Full FT GPT-2</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><b>Dil Modelleme (Word-PPL ↓)</b></td><td>Yok (Üretken değil)</td><td>5,366.02 (Zayıf)</td><td>401.22 (İyi, 13.4x)</td><td><b>154.19 (En İyi, 34.8x)</b></td></tr>
+        <tr><td><b>Türkçe Akıcılık (1–5 Likert)</b></td><td>Sabit şablon kopyası</td><td>2.07 / 5 (Genel 1.89)</td><td>2.93 / 5 (Genel 2.49)</td><td><b>4.00 / 5 (Genel 3.30)</b></td></tr>
+        <tr><td><b>Uzun Soru Dayanıklılığı (17+ kel.)</b></td><td>12.29% ROUGE-L</td><td>9.45% ROUGE-L (Çöker)</td><td>10.26% ROUGE-L</td><td><b>13.98% ROUGE-L (Lider)</b></td></tr>
+        <tr><td><b>Özgün / Yeni Soruda Genelleme</b></td><td>Çok Düşük (Ezber/Kopya)</td><td>Düşük (Bağlam kaybı)</td><td>Orta (Tekrar / Halüsinasyon)</td><td><b>Yüksek (Gerçek Üretim)</b></td></tr>
+        <tr><td><b>Eğitilebilir Parametre &amp; VRAM</b></td><td>0 param · 0 MB VRAM</td><td>23.11M · 2,410 MB</td><td><b>1.62M (%1.29) · 3,545 MB</b></td><td>124.44M (%100) · 4,818 MB</td></tr>
+        <tr><td><b>Aşırı Öğrenme (Overfitting) Direnci</b></td><td>Yalnızca indeksleme</td><td>Ep 5 Early Stop şart</td><td><b>gap = −0.0196 (0 Overfit)</b></td><td>gap = +0.4968 (Hafif)</td></tr>
+        <tr><td><b>Önerilen Kullanım Alanı</b></td><td>Sabit SSS / Hızlı Ön Eleme</td><td>Akademik Seq2Seq Tabanı</td><td><b>Kısıtlı VRAM / Çoklu Adaptör</b></td><td><b>Kalite &amp; Doğruluk Öncelikli Üretim</b></td></tr>
+      </tbody>
+    </table>
+    <div class="cols" style="flex:0 0 auto;">
+      <div class="card blue" style="padding:8px 11px;">
+        <h3>🏆 Kalite Lideri: Model 1 (Full FT GPT-2)</h3>
+        <p style="margin:0;font-size:9pt;">En yüksek doğruluk, en akıcı Türkçe ve canlı demo testlerinde olgusal tutarlılık sunar; ana ürün adayıdır.</p>
+      </div>
+      <div class="card ok" style="padding:7px 11px;">
+        <h3>⚡ Verimlilik Lideri: Model 2 (LoRA GPT-2)</h3>
+        <p style="margin:0;font-size:9pt;">Yalnızca %1.29 parametre ve %26.4 daha az VRAM ile sıfır aşırı öğrenme sağlar; çok-alanlı adaptör servisinde idealdir.</p>
+      </div>
+    </div>
+  </div>
+  {_slide_ftr(15)}
+</div>
+
+<div class="slide">
+  <div class="top-bar"></div>
+  <div class="hdr"><h2>15. Sonuç, Katkılar, Gelecek Çalışmalar ve Canlı Gösterim</h2><span class="slide-pill">16 / 16</span></div>
+  <div class="main">
+    <div class="kpi-row">
+      <div class="kpi"><b>{wppl_ratio_full_lstm}x / {wppl_ratio_full_zs}x</b><span>Full FT Word-PPL İyileşmesi (vs. Bi-LSTM / Zero-Shot)</span></div>
+      <div class="kpi"><b>%1.29 Param</b><span>LoRA ile 0 Overfit &amp; %26.4 VRAM Tasarrufu</span></div>
+      <div class="kpi"><b>4.00 / 5.00</b><span>Full FT Türkçe Akıcılık Puanı (30 Diyalog)</span></div>
+      <div class="kpi"><b>15 Grafik + XAI</b><span>Tam Denetimli, Sızıntısız Yeniden Üretim</span></div>
+    </div>
+    <div class="cols">
+      <div class="card blue">
+        <h3>Temel Bilimsel Katkılar &amp; Gelecek Çalışmalar</h3>
+        <ul>
+          <li><b>Sızıntısız Boru Hattı:</b> Train-only 12k BPE, stratified 50k bölünme, <code>resize_token_embeddings(50258)</code> ve <code>teacher_forcing=1.0</code> adil doğrulama düzeltmeleri.</li>
+          <li><b>Çok Boyutlu Doğrulama:</b> 9 OFAT kontrollü deney (RTX 4060 + Colab L4), 8 ablasyon, XAI kanıt haritaları ve 5+5 vaka hata analizi.</li>
+          <li><b>Gelecek Adımlar:</b> Alan etiketli yönlendirme (<i>domain-routing</i>), LoRA tekrarını önlemek için <b>DPO / ORPO</b> hizalaması ve olgusal sorular için <b>TF-IDF/vektör RAG + 7B QLoRA</b>.</li>
+        </ul>
+      </div>
+      <div class="card ok">
+        <h3>Canlı Demo &amp; Tam Yeniden Üretim</h3>
+        <ul>
+          <li><b>Canlı Web Arayüzü (4 Model Yan Yana):</b><br><code>python app_web.py</code> → <code>http://localhost:7860</code></li>
+          <li><b>Terminal Hızlı Testi:</b><br><code>python chat_demo.py --soru "Kargom 5 gündür..."</code></li>
+          <li><b>Çalıştırılmış Defterler &amp; Raporlar:</b><br><code>notebooks/01_eda_and_results_walkthrough.ipynb</code><br><code>report/final_report.pdf</code> (13 sayfa) &amp; <code>final_presentation.pdf</code> (16 slayt)</li>
+          <li><b>GitHub:</b> <code>github.com/sytali0/turkish-transformer-chatbot</code></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  {_slide_ftr(16, left="Teşekkürler — Canlı Demo ve Sorularınız?")}
 </div>
 
 </body>
@@ -888,6 +1135,18 @@ Tam kaynakça \texttt{{report/final\_report.pdf}} dosyasında listelenmiştir.
 \item Seq2Seq Bi-LSTM Word-PPL: {m_lstm['nll_metrics']['word_ppl']:.2f} | BPC: {m_lstm['nll_metrics']['bpc']:.4f}
 \item Full FT GPT-2 Word-PPL: {m_full['nll_metrics']['word_ppl']:.2f} | BPC: {m_full['nll_metrics']['bpc']:.4f} | ROUGE-L: \%{m_full['generation_metrics']['rougeL']:.2f}
 \item LoRA GPT-2 (\%1.29 param) Word-PPL: {m_lora['nll_metrics']['word_ppl']:.2f} | Gen Gap: {lora_hist['generalization_gap']:+.4f}
+\end{{itemize}}
+\end{{frame}}
+\begin{{frame}}{{Canlı Demo Ekran Görüntüleri (4 Model Yan Yana)}}
+\begin{{itemize}}
+\item Müşteri Hizmetleri Sorgusu (\texttt{{figures/14\_live\_demo\_customer\_service.png}}): Full FT net ve aksiyon odaklı yanıt üretirken LoRA tekrar döngüsüne girmektedir.
+\item Tarihsel Bilgi Sorgusu (\texttt{{figures/15\_live\_demo\_general\_knowledge.png}}): Full FT GPT-2 (1718 Pasarofça $\to$ 1730) tam doğru yanıt vermiş, LoRA 1876/Abdülhamid halüsinasyonu üretmiş, Bi-LSTM tarih hatası yapmıştır.
+\end{{itemize}}
+\end{{frame}}
+\begin{{frame}}{{Karar Matrisi: Hangi Model Seçilmeli?}}
+\begin{{itemize}}
+\item Kalite, Türkçe akıcılık (4.00/5) ve olgusal tutarlılık için \textbf{{Model 1: Full FT GPT-2}} en iyi seçenektir.
+\item Kısıtlı VRAM (3.55 GB), çoklu adaptör ve sıfır aşırı öğrenme için \textbf{{Model 2: LoRA GPT-2}} önerilir.
 \end{{itemize}}
 \end{{frame}}
 \end{{document}}

@@ -13,7 +13,7 @@ Bu depo, Türkçe tek turlu diyalog üretimi için klasik bilgi getirme (**TF-ID
 | Belge / Çıktı | Açıklama | Konum |
 | :--- | :--- | :--- |
 | **Nihai Proje Raporu (PDF / TeX)** | IEEE/akademik biçimli 10–15 sayfalık tam araştırma raporu | [`report/final_report.pdf`](./report/final_report.pdf) · [`report/final_report.tex`](./report/final_report.tex) |
-| **Nihai Sunum (PDF / TeX)** | Görsel destekli 15 slaytlık savunma sunumu | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
+| **Nihai Sunum (PDF / TeX)** | Görsel destekli ve canlı demo ekran görüntülü 16 slaytlık savunma sunumu | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
 | **Çalıştırılmış Keşif & Analiz Defteri** | Tüm çıktıları ve grafikleri gömülü Jupyter defteri | [`notebooks/01_eda_and_results_walkthrough.ipynb`](./notebooks/01_eda_and_results_walkthrough.ipynb) |
 | **Google Colab Deney Defteri** | Kontrollü deneyler + ablasyonlar için T4/L4 Colab defteri | [`notebooks/colab_run_experiments_and_ablation.ipynb`](./notebooks/colab_run_experiments_and_ablation.ipynb) |
 | **Proje Önerisi (Ön Başvuru)** | Ders dönemi başında teslim edilen orijinal öneri | [`proposal.pdf`](./proposal.pdf) · [`proposal.tex`](./proposal.tex) |
@@ -180,7 +180,7 @@ turkish-transformer-chatbot/
 │   ├── explainability.py / error_analysis.py   # Bahdanau/GPT-2 dikkat, Grad×Input XAI ve hata analizi
 │   ├── generate_plots.py                       # 13 adet 300 DPI görselleştirme üreticisi
 │   ├── inference.py / app_web.py / utils.py    # Çıkarım, web sunucusu ve tohum/ortam yardımcıları
-├── figures/                                    # 01..13 arası 300 DPI PNG analiz grafikleri
+├── figures/                                    # 01..13 arası 300 DPI grafikler + 14..15 canlı demo görüntüleri
 ├── results/                                    # Tüm eğitim, test, XAI, hata, deney ve ablasyon JSON/CSV çıktıları
 ├── notebooks/
 │   ├── 01_eda_and_results_walkthrough.ipynb    # Çalıştırılmış EDA ve deneysel sonuç defteri
@@ -188,7 +188,7 @@ turkish-transformer-chatbot/
 └── report/
     ├── build_reports.py                        # Sonuç JSON'larından TeX ve PDF derleyici
     ├── final_report.pdf / final_report.tex     # Nihai akademik rapor
-    └── final_presentation.pdf / final_presentation.tex # 15 slaytlık savunma sunumu
+    └── final_presentation.pdf / final_presentation.tex # 16 slaytlık savunma sunumu
 ```
 
 ---
