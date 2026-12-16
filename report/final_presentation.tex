@@ -1,0 +1,20 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[shorthands=off, turkish]{babel}
+\usetheme{Madrid}
+\title{Önceden Eğitilmiş Türkçe Modellerle İnce Ayar Tabanlı Chatbot ve Seq2Seq Analizi}
+\author{Seyit Ali Arslan (240711024)}
+\institute{Atatürk Üniversitesi, Yapay Zeka ve Veri Mühendisliği}
+\date{2026--2027}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{Deneysel Özet}
+\begin{itemize}
+\item TF-IDF ROUGE-L: \%18.68 (4.56 ms)
+\item Seq2Seq Bi-LSTM Word-PPL: 5366.02 | BPC: 1.6110
+\item Full FT GPT-2 Word-PPL: 154.19 | BPC: 0.9386 | ROUGE-L: \%16.70
+\item LoRA GPT-2 (\%1.29 param) Word-PPL: 401.22 | Gen Gap: -0.0196
+\end{itemize}
+\end{frame}
+\end{document}

@@ -1,0 +1,223 @@
+{
+  "environment": {
+    "timestamp_utc": "2026-12-14T09:45:18.951964+00:00",
+    "os": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.12.16",
+    "torch_version": "2.14.1+cu126",
+    "cuda_version": "12.6",
+    "gpu_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_vram_gb": 8.0,
+    "transformers_version": "5.27.1",
+    "peft_version": "0.22.0",
+    "tokenizers_version": "0.23.3",
+    "scikit_learn_version": "1.6.1",
+    "nltk_version": "3.10.4",
+    "pandas_version": "3.1.2",
+    "matplotlib_version": "3.11.2",
+    "seed": 42
+  },
+  "test_set_total_samples": 5000,
+  "generation_eval_samples": 500,
+  "decoding_config": {
+    "prompt_template": "Kullanıcı: {girdi}\\nAsistan: ",
+    "eos_forbidden": false,
+    "gpt2_decoding": {
+      "num_beams": 2,
+      "do_sample": false,
+      "min_new_tokens": 5,
+      "max_new_tokens": 48,
+      "repetition_penalty": 1.2,
+      "no_repeat_ngram_size": 3
+    },
+    "bilstm_decoding": {
+      "greedy": true,
+      "min_len": 3,
+      "max_len": 44,
+      "repetition_penalty": 1.35
+    }
+  },
+  "models": {
+    "tfidf": {
+      "display_name": "Klasik Baseline: TF-IDF Retrieval",
+      "total_parameters": 0,
+      "trainable_parameters": 0,
+      "trainable_percentage": 0.0,
+      "vocab_features": 50000,
+      "total_train_time_sec": 1.92,
+      "peak_vram_mb": 0.0,
+      "nll_metrics": null,
+      "generation_metrics": {
+        "num_samples": 500,
+        "bleu1": 13.89,
+        "bleu2": 8.83,
+        "rouge1": 19.94,
+        "rouge2": 12.74,
+        "rougeL": 18.68,
+        "token_f1": 19.94,
+        "distinct1": 47.92,
+        "distinct2": 89.05,
+        "bigram_repeat_rate_pct": 15.4,
+        "avg_gen_words": 22.74,
+        "avg_ref_words": 23.62
+      },
+      "latency": {
+        "mean_ms": 4.56,
+        "std_ms": 1.0,
+        "p50_ms": 4.31,
+        "p95_ms": 6.46
+      }
+    },
+    "bilstm": {
+      "display_name": "DL Baseline: 2-Layer Seq2Seq Bi-LSTM + Attention",
+      "total_parameters": 23110112,
+      "trainable_parameters": 23110112,
+      "trainable_percentage": 100.0,
+      "best_epoch": 5,
+      "total_train_time_sec": 854.0,
+      "peak_vram_mb": 2409.9,
+      "nll_metrics": {
+        "loss": 4.9681,
+        "token_ppl": 143.76,
+        "word_ppl": 5366.02,
+        "bpc": 1.611,
+        "evaluated_tokens": 173669,
+        "evaluated_words": 100469,
+        "evaluated_chars": 772687
+      },
+      "generation_metrics": {
+        "num_samples": 500,
+        "bleu1": 8.61,
+        "bleu2": 4.42,
+        "rouge1": 16.54,
+        "rouge2": 7.81,
+        "rougeL": 15.61,
+        "token_f1": 16.54,
+        "distinct1": 27.43,
+        "distinct2": 56.97,
+        "bigram_repeat_rate_pct": 44.8,
+        "avg_gen_words": 13.34,
+        "avg_ref_words": 23.62
+      },
+      "latency": {
+        "mean_ms": 44.33,
+        "std_ms": 24.01,
+        "p50_ms": 43.21,
+        "p95_ms": 82.45
+      }
+    },
+    "gpt2_zeroshot": {
+      "display_name": "Zero-Shot Turkish-GPT-2 (İnce Ayarsız)",
+      "total_parameters": 124440576,
+      "trainable_parameters": 0,
+      "trainable_percentage": 0.0,
+      "best_epoch": 0,
+      "total_train_time_sec": 0.0,
+      "peak_vram_mb": 0.0,
+      "nll_metrics": {
+        "loss": 4.6766,
+        "token_ppl": 107.4,
+        "word_ppl": 1353.99,
+        "bpc": 1.3433,
+        "evaluated_tokens": 178179,
+        "evaluated_words": 115558,
+        "evaluated_chars": 894907
+      },
+      "generation_metrics": {
+        "num_samples": 500,
+        "bleu1": 4.32,
+        "bleu2": 1.14,
+        "rouge1": 4.09,
+        "rouge2": 0.3,
+        "rougeL": 3.64,
+        "token_f1": 4.09,
+        "distinct1": 24.57,
+        "distinct2": 54.13,
+        "bigram_repeat_rate_pct": 46.8,
+        "avg_gen_words": 20.9,
+        "avg_ref_words": 23.62
+      },
+      "latency": {
+        "mean_ms": 654.55,
+        "std_ms": 37.8,
+        "p50_ms": 646.54,
+        "p95_ms": 737.9
+      }
+    },
+    "gpt2_full": {
+      "display_name": "Model 1: Full Fine-Tuned Turkish-GPT-2",
+      "total_parameters": 124440576,
+      "trainable_parameters": 124440576,
+      "trainable_percentage": 100.0,
+      "best_epoch": 3,
+      "total_train_time_sec": 1926.2,
+      "peak_vram_mb": 4818.2,
+      "nll_metrics": {
+        "loss": 3.2675,
+        "token_ppl": 26.25,
+        "word_ppl": 154.19,
+        "bpc": 0.9386,
+        "evaluated_tokens": 178179,
+        "evaluated_words": 115558,
+        "evaluated_chars": 894907
+      },
+      "generation_metrics": {
+        "num_samples": 500,
+        "bleu1": 13.34,
+        "bleu2": 7.38,
+        "rouge1": 18.3,
+        "rouge2": 8.31,
+        "rougeL": 16.7,
+        "token_f1": 18.3,
+        "distinct1": 36.31,
+        "distinct2": 75.96,
+        "bigram_repeat_rate_pct": 35.2,
+        "avg_gen_words": 17.29,
+        "avg_ref_words": 23.62
+      },
+      "latency": {
+        "mean_ms": 436.25,
+        "std_ms": 187.68,
+        "p50_ms": 458.76,
+        "p95_ms": 697.81
+      }
+    },
+    "gpt2_lora": {
+      "display_name": "Model 2: LoRA / PEFT Turkish-GPT-2 (r=16)",
+      "total_parameters": 126062592,
+      "trainable_parameters": 1622016,
+      "trainable_percentage": 1.29,
+      "best_epoch": 4,
+      "total_train_time_sec": 1951.2,
+      "peak_vram_mb": 3545.2,
+      "nll_metrics": {
+        "loss": 3.8877,
+        "token_ppl": 48.8,
+        "word_ppl": 401.22,
+        "bpc": 1.1167,
+        "evaluated_tokens": 178179,
+        "evaluated_words": 115558,
+        "evaluated_chars": 894907
+      },
+      "generation_metrics": {
+        "num_samples": 500,
+        "bleu1": 10.55,
+        "bleu2": 5.02,
+        "rouge1": 11.68,
+        "rouge2": 2.71,
+        "rougeL": 9.89,
+        "token_f1": 11.68,
+        "distinct1": 23.95,
+        "distinct2": 59.82,
+        "bigram_repeat_rate_pct": 77.8,
+        "avg_gen_words": 33.58,
+        "avg_ref_words": 23.62
+      },
+      "latency": {
+        "mean_ms": 656.96,
+        "std_ms": 48.54,
+        "p50_ms": 639.71,
+        "p95_ms": 770.94
+      }
+    }
+  }
+}

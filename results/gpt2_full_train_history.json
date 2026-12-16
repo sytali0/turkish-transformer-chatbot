@@ -1,0 +1,76 @@
+{
+  "model_key": "gpt2_full",
+  "model_name": "Model 1: Full Fine-Tuned Turkish-GPT-2",
+  "base_model": "redrussianarmy/gpt2-turkish-cased",
+  "config": {
+    "mode": "full",
+    "epochs_max": 3,
+    "patience": 2,
+    "batch_size": 16,
+    "grad_accum_steps": 2,
+    "effective_batch_size": 32,
+    "train_samples_used": 40000,
+    "max_len": 112,
+    "lr": 5e-05,
+    "weight_decay": 0.01,
+    "mask_prompt": true,
+    "seed": 42,
+    "lora_r": null,
+    "lora_alpha": null,
+    "lora_dropout": null,
+    "target_modules": null
+  },
+  "total_parameters": 124440576,
+  "trainable_parameters": 124440576,
+  "trainable_percentage": 100.0,
+  "peak_vram_mb": 4818.2,
+  "total_train_time_sec": 1926.2,
+  "best_epoch": 3,
+  "best_val_loss": 3.2648,
+  "best_val_ppl": 26.18,
+  "best_val_word_ppl": 158.05,
+  "best_val_bpc": 0.9437,
+  "generalization_gap": 0.4968,
+  "training_history": {
+    "epoch": [
+      1,
+      2,
+      3
+    ],
+    "train_loss": [
+      3.754,
+      3.0958,
+      2.768
+    ],
+    "val_loss": [
+      3.4092,
+      3.2794,
+      3.2648
+    ],
+    "train_ppl": [
+      42.69,
+      22.1,
+      15.93
+    ],
+    "val_ppl": [
+      30.24,
+      26.56,
+      26.18
+    ],
+    "val_word_ppl": [
+      197.73,
+      161.67,
+      158.05
+    ],
+    "val_bpc": [
+      0.9854,
+      0.9479,
+      0.9437
+    ],
+    "epoch_time_sec": [
+      540.2,
+      664.9,
+      721.1
+    ]
+  }
+}

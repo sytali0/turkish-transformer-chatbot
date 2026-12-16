@@ -1,0 +1,103 @@
+{
+  "model_key": "bilstm",
+  "model_name": "DL Baseline: 2-Layer Seq2Seq Bi-LSTM + Bahdanau Attention",
+  "config": {
+    "bidirectional": true,
+    "use_attention": true,
+    "embed_dim": 256,
+    "hidden_dim": 256,
+    "num_layers": 2,
+    "dropout": 0.2,
+    "max_len": 48,
+    "batch_size": 128,
+    "lr": 0.0015,
+    "weight_decay": 0.0001,
+    "patience": 2,
+    "seed": 42
+  },
+  "total_parameters": 23110112,
+  "trainable_parameters": 23110112,
+  "trainable_percentage": 100.0,
+  "peak_vram_mb": 2409.9,
+  "total_train_time_sec": 854.0,
+  "best_epoch": 5,
+  "best_val_loss": 4.9608,
+  "best_val_ppl": 142.71,
+  "best_val_word_ppl": 5481.73,
+  "best_val_bpc": 1.6152,
+  "generalization_gap": -0.5422,
+  "training_history": {
+    "epoch": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "train_loss": [
+      6.9909,
+      6.0474,
+      5.7397,
+      5.5836,
+      5.503,
+      5.4883,
+      5.4346
+    ],
+    "val_loss": [
+      5.9368,
+      5.3719,
+      5.1031,
+      4.9887,
+      4.9608,
+      4.9772,
+      4.9922
+    ],
+    "train_ppl": [
+      1086.75,
+      423.0,
+      310.99,
+      266.02,
+      245.42,
+      241.85,
+      229.2
+    ],
+    "val_ppl": [
+      378.72,
+      215.27,
+      164.53,
+      146.75,
+      142.71,
+      145.06,
+      147.26
+    ],
+    "val_word_ppl": [
+      29818.93,
+      11187.64,
+      7017.03,
+      5753.96,
+      5481.73,
+      5639.53,
+      5788.68
+    ],
+    "val_bpc": [
+      1.933,
+      1.7491,
+      1.6616,
+      1.6243,
+      1.6152,
+      1.6206,
+      1.6255
+    ],
+    "epoch_time_sec": [
+      81.0,
+      80.4,
+      79.4,
+      99.9,
+      134.0,
+      78.9,
+      300.4
+    ]
+  }
+}

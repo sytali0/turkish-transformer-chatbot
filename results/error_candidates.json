@@ -1,0 +1,819 @@
+{
+  "quantitative_breakdown": {
+    "total_test_samples": 500,
+    "by_input_length": {
+      "Kısa (2-8 kelime)": {
+        "count": 127,
+        "models": {
+          "tfidf": {
+            "rougeL": 24.2,
+            "token_f1": 25.21,
+            "distinct2": 91.65,
+            "bigram_repeat_rate_pct": 12.6
+          },
+          "bilstm": {
+            "rougeL": 18.57,
+            "token_f1": 19.07,
+            "distinct2": 73.31,
+            "bigram_repeat_rate_pct": 23.62
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 2.75,
+            "token_f1": 3.11,
+            "distinct2": 58.53,
+            "bigram_repeat_rate_pct": 43.31
+          },
+          "gpt2_full": {
+            "rougeL": 18.26,
+            "token_f1": 19.51,
+            "distinct2": 82.68,
+            "bigram_repeat_rate_pct": 26.77
+          },
+          "gpt2_lora": {
+            "rougeL": 9.18,
+            "token_f1": 10.57,
+            "distinct2": 61.53,
+            "bigram_repeat_rate_pct": 81.89
+          }
+        }
+      },
+      "Orta (9-16 kelime)": {
+        "count": 275,
+        "models": {
+          "tfidf": {
+            "rougeL": 18.41,
+            "token_f1": 19.83,
+            "distinct2": 91.66,
+            "bigram_repeat_rate_pct": 16.73
+          },
+          "bilstm": {
+            "rougeL": 16.43,
+            "token_f1": 17.57,
+            "distinct2": 60.16,
+            "bigram_repeat_rate_pct": 57.82
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 4.0,
+            "token_f1": 4.47,
+            "distinct2": 59.21,
+            "bigram_repeat_rate_pct": 48.36
+          },
+          "gpt2_full": {
+            "rougeL": 16.94,
+            "token_f1": 18.73,
+            "distinct2": 81.09,
+            "bigram_repeat_rate_pct": 42.55
+          },
+          "gpt2_lora": {
+            "rougeL": 10.09,
+            "token_f1": 12.13,
+            "distinct2": 66.14,
+            "bigram_repeat_rate_pct": 78.55
+          }
+        }
+      },
+      "Uzun (17+ kelime)": {
+        "count": 98,
+        "models": {
+          "tfidf": {
+            "rougeL": 12.29,
+            "token_f1": 13.45,
+            "distinct2": 94.12,
+            "bigram_repeat_rate_pct": 15.31
+          },
+          "bilstm": {
+            "rougeL": 9.45,
+            "token_f1": 10.39,
+            "distinct2": 65.84,
+            "bigram_repeat_rate_pct": 35.71
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 3.74,
+            "token_f1": 4.31,
+            "distinct2": 77.53,
+            "bigram_repeat_rate_pct": 46.94
+          },
+          "gpt2_full": {
+            "rougeL": 13.98,
+            "token_f1": 15.51,
+            "distinct2": 87.02,
+            "bigram_repeat_rate_pct": 25.51
+          },
+          "gpt2_lora": {
+            "rougeL": 10.26,
+            "token_f1": 11.88,
+            "distinct2": 76.26,
+            "bigram_repeat_rate_pct": 70.41
+          }
+        }
+      }
+    },
+    "by_source": {
+      "3nesdeniz_daily_dialogues": {
+        "label": "3nesdeniz / Daily-Dialogues-5k",
+        "domain": "Günlük Yaşam Diyaloğu",
+        "count": 45,
+        "models": {
+          "tfidf": {
+            "rougeL": 95.87,
+            "token_f1": 95.87,
+            "distinct2": 95.05
+          },
+          "bilstm": {
+            "rougeL": 64.44,
+            "token_f1": 64.71,
+            "distinct2": 95.76
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 0.47,
+            "token_f1": 0.47,
+            "distinct2": 71.9
+          },
+          "gpt2_full": {
+            "rougeL": 47.4,
+            "token_f1": 47.8,
+            "distinct2": 94.47
+          },
+          "gpt2_lora": {
+            "rougeL": 1.68,
+            "token_f1": 1.79,
+            "distinct2": 62.54
+          }
+        }
+      },
+      "ba2han_turkish_chat": {
+        "label": "Ba2han / Turkish_Chat-1402",
+        "domain": "Genel Bilgi / Karma SFT",
+        "count": 278,
+        "models": {
+          "tfidf": {
+            "rougeL": 10.84,
+            "token_f1": 12.74,
+            "distinct2": 91.5
+          },
+          "bilstm": {
+            "rougeL": 11.11,
+            "token_f1": 12.38,
+            "distinct2": 56.88
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 4.66,
+            "token_f1": 5.35,
+            "distinct2": 60.32
+          },
+          "gpt2_full": {
+            "rougeL": 14.03,
+            "token_f1": 16.35,
+            "distinct2": 78.9
+          },
+          "gpt2_lora": {
+            "rougeL": 11.95,
+            "token_f1": 14.36,
+            "distinct2": 70.4
+          }
+        }
+      },
+      "cisimcik_turkish_chat": {
+        "label": "cisimcik / turkish-chat-max-25k",
+        "domain": "Genel Sohbet",
+        "count": 64,
+        "models": {
+          "tfidf": {
+            "rougeL": 5.21,
+            "token_f1": 5.83,
+            "distinct2": 92.68
+          },
+          "bilstm": {
+            "rougeL": 6.87,
+            "token_f1": 7.21,
+            "distinct2": 65.69
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 2.41,
+            "token_f1": 2.59,
+            "distinct2": 77.19
+          },
+          "gpt2_full": {
+            "rougeL": 9.27,
+            "token_f1": 9.68,
+            "distinct2": 91.74
+          },
+          "gpt2_lora": {
+            "rougeL": 7.7,
+            "token_f1": 8.77,
+            "distinct2": 83.13
+          }
+        }
+      },
+      "customer_service_dialogues": {
+        "label": "emreseyhan / Customer-Service",
+        "domain": "Müşteri Hizmetleri",
+        "count": 58,
+        "models": {
+          "tfidf": {
+            "rougeL": 21.13,
+            "token_f1": 21.64,
+            "distinct2": 90.46
+          },
+          "bilstm": {
+            "rougeL": 15.46,
+            "token_f1": 16.6,
+            "distinct2": 57.82
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 3.88,
+            "token_f1": 3.97,
+            "distinct2": 48.26
+          },
+          "gpt2_full": {
+            "rougeL": 17.69,
+            "token_f1": 18.93,
+            "distinct2": 60.38
+          },
+          "gpt2_lora": {
+            "rougeL": 10.89,
+            "token_f1": 12.58,
+            "distinct2": 32.82
+          }
+        }
+      },
+      "kilicai_multi_turn_dialogue": {
+        "label": "kilicai / Multi-Turn-SFT-10k",
+        "domain": "Çok Turlu Soru-Cevap",
+        "count": 27,
+        "models": {
+          "tfidf": {
+            "rougeL": 11.64,
+            "token_f1": 12.47,
+            "distinct2": 77.88
+          },
+          "bilstm": {
+            "rougeL": 7.66,
+            "token_f1": 7.66,
+            "distinct2": 65.79
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 1.52,
+            "token_f1": 1.8,
+            "distinct2": 76.21
+          },
+          "gpt2_full": {
+            "rougeL": 13.05,
+            "token_f1": 13.62,
+            "distinct2": 72.36
+          },
+          "gpt2_lora": {
+            "rougeL": 7.44,
+            "token_f1": 7.86,
+            "distinct2": 64.17
+          }
+        }
+      },
+      "odmow_turkish_dialogues": {
+        "label": "odmow / turkish-dialogues",
+        "domain": "Günlük Konuşma",
+        "count": 27,
+        "models": {
+          "tfidf": {
+            "rougeL": 5.01,
+            "token_f1": 5.3,
+            "distinct2": 95.5
+          },
+          "bilstm": {
+            "rougeL": 10.04,
+            "token_f1": 10.58,
+            "distinct2": 78.39
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 2.71,
+            "token_f1": 3.26,
+            "distinct2": 85.19
+          },
+          "gpt2_full": {
+            "rougeL": 12.46,
+            "token_f1": 13.32,
+            "distinct2": 84.26
+          },
+          "gpt2_lora": {
+            "rougeL": 8.0,
+            "token_f1": 9.35,
+            "distinct2": 66.8
+          }
+        }
+      },
+      "sixfinger_chatbot": {
+        "label": "sixfingerdev / Chatbot-TR",
+        "domain": "Genel Chatbot SFT",
+        "count": 1,
+        "models": {
+          "tfidf": {
+            "rougeL": 4.26,
+            "token_f1": 8.51,
+            "distinct2": 100.0
+          },
+          "bilstm": {
+            "rougeL": 0.0,
+            "token_f1": 0.0,
+            "distinct2": 100.0
+          },
+          "gpt2_zeroshot": {
+            "rougeL": 5.97,
+            "token_f1": 5.97,
+            "distinct2": 94.59
+          },
+          "gpt2_full": {
+            "rougeL": 7.41,
+            "token_f1": 7.41,
+            "distinct2": 95.83
+          },
+          "gpt2_lora": {
+            "rougeL": 8.82,
+            "token_f1": 14.71,
+            "distinct2": 97.37
+          }
+        }
+      }
+    },
+    "error_taxonomy": {
+      "tfidf": {
+        "display_name": "TF-IDF Retrieval",
+        "bigram_repeat_rate_pct": 15.4,
+        "too_short_lt4_words_pct": 1.6,
+        "zero_rougeL_rate_pct": 21.2,
+        "avg_length_ratio_vs_ref": 0.96
+      },
+      "bilstm": {
+        "display_name": "Seq2Seq Bi-LSTM",
+        "bigram_repeat_rate_pct": 44.8,
+        "too_short_lt4_words_pct": 7.8,
+        "zero_rougeL_rate_pct": 21.2,
+        "avg_length_ratio_vs_ref": 0.55
+      },
+      "gpt2_zeroshot": {
+        "display_name": "Zero-Shot GPT-2",
+        "bigram_repeat_rate_pct": 46.8,
+        "too_short_lt4_words_pct": 4.2,
+        "zero_rougeL_rate_pct": 50.4,
+        "avg_length_ratio_vs_ref": 0.88
+      },
+      "gpt2_full": {
+        "display_name": "Full FT GPT-2",
+        "bigram_repeat_rate_pct": 35.2,
+        "too_short_lt4_words_pct": 1.6,
+        "zero_rougeL_rate_pct": 19.0,
+        "avg_length_ratio_vs_ref": 0.72
+      },
+      "gpt2_lora": {
+        "display_name": "LoRA GPT-2",
+        "bigram_repeat_rate_pct": 77.8,
+        "too_short_lt4_words_pct": 0.0,
+        "zero_rougeL_rate_pct": 15.6,
+        "avg_length_ratio_vs_ref": 1.42
+      }
+    }
+  },
+  "top_success_candidates": [
+    {
+      "sample_id": 355,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "Teşekkür ederim, bu durumu hızlıca çözdüğünüz için rahatladım. Bu tür hataların tekrar olmaması için ne gibi önlemler alıyorsunuz?",
+      "yanit": "Bu tür hataların önüne geçmek için sistemimizi gözden geçireceğiz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "bilstm_reply": "Bu tür hataların önüne geçmek için üzgünüz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "gpt2_full_reply": "Bu tür hataların önüne geçmek için sistemimizi gözden geçireceğiz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "gpt2_lora_reply": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen çözüm sağlamak için elimizden geleni yapacağız. Yardımcı olabileceğimiz başka bir şey var mı? Başka bir konuda yardımcı olabilir miyim? Ayrıca, size yardımcı olmaktan mutluluk duyarız. İyi günler dilerim. Bu konuda size yardımcı",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 29.63
+    },
+    {
+      "sample_id": 152,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Önce şu ayrıntıdan başlayayım: zili duymama ihtimalim var.",
+      "yanit": "Telefon bildirimini açık tutmanız yardımcı olur.",
+      "bilstm_reply": "Telefon bildirimini açık tutmanız yardımcı olur.",
+      "gpt2_full_reply": "Telefon bildirimini açık tutmanız yardımcı olur.",
+      "gpt2_lora_reply": "Anladım, hemen kontrol ediyorum. Bu arada, bir not yazabilirim. Ayrıca, telefon numarasını alabilir miyim yoksa başka bir numarayı arayabilirsiniz. Bu konuda yardımcı olabilir miyim? * Bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir sorunuz olursa lütfen",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 9.52
+    },
+    {
+      "sample_id": 82,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Kısaca şu konudan başlayayım: ilaç konusunda yalnızca veteriner önerisini uygulayalım.",
+      "yanit": "Doz veya ürün konusunda kendimiz karar vermeyiz.",
+      "bilstm_reply": "Doz kendimiz karar vermeyiz.",
+      "gpt2_full_reply": "Doz veya ürün konusunda kendimiz karar vermeyiz.",
+      "gpt2_lora_reply": "İlaç konusunda sadece veteriner önerisine yer vermeyiz. Bu konuda daha fazla bilgi almak için lütfen doktorunuza danışın ve ilaç hakkında daha fazla bilgiye sahip olun. Ayrıca, ilaç hakkında bilgi edinmek için doktorunuza danışabilirsiniz. * İlaç hakkında bilgi sahibi olmak için",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 8.7
+    },
+    {
+      "sample_id": 5,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Kısaca birkaç noktayı teyit etmek istiyorum; ilk sorum şu: başka şubede stok var mı?",
+      "yanit": "Sistemden yakın şubeleri kontrol edebilirim.",
+      "bilstm_reply": "Sistemden yakın şubeleri kontrol edebilirim.",
+      "gpt2_full_reply": "Sistemden yakın şubeleri kontrol edebilirim.",
+      "gpt2_lora_reply": "Evet, şubedeki stokun durumunu kontrol ediyorum. Bu durumda, şubeden stokunuzu kontrol edebilir miyim? Ayrıca, şubeye bağlı bir şubede de stokunuzun durumunu kontrol edebilir misiniz? Bu konuda size yardımcı olmaktan mutluluk duyarız. Bu durum,",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 5.26
+    },
+    {
+      "sample_id": 51,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "İşlemi tamamlamadan önce ilk sorumu ileteyim: apartman grubuna da bilgi verelim mi?",
+      "yanit": "Evet, kısa bir not yazmak iyi olur.",
+      "bilstm_reply": "Evet, kısa bir not yazmak iyi olur.",
+      "gpt2_full_reply": "Evet, kısa bir not yazmak iyi olur.",
+      "gpt2_lora_reply": "Evet, girişteki güvenlik kamerasına da bilgi verebiliriz. Bu kamera, güvenlik kameralarına da bilgi verir. Ayrıca güvenlik kameralarını da kontrol edebiliriz. Bu sayede güvenlik kameraları da güvenlik kameralarından da bilgi alabilirsiniz. Bu güvenlik kameraları sayesinde güvenlik kameralarının",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 4.65
+    },
+    {
+      "sample_id": 1,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Birden fazla konu var; ilkinden başlayalım: bütçeyi aşmadan ilerleyelim.",
+      "yanit": "Öncelikli kalemleri listeleyelim.",
+      "bilstm_reply": "Öncelikli kalemleri listeleyelim.",
+      "gpt2_full_reply": "Öncelikli kalemleri listeleyelim.",
+      "gpt2_lora_reply": "Kapı açıkken kapatırız. Bu da yeterli olur. Ayrıca, bir sonraki iş günü için daha fazla bütçe ayırabiliriz. Bu sayede daha fazla gelir elde ederiz. Bu nedenle, daha fazla harcama yapabiliriz. * Daha fazla harcama yapmak için daha",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 17,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Şunu da netleştirelim: çalışmaları eve götürebilir miyiz?",
+      "yanit": "Kuruması gerekenler dışında ders sonunda alabilirsiniz.",
+      "bilstm_reply": "Kuruması gerekenler dışında ders sonunda alabilirsiniz.",
+      "gpt2_full_reply": "Kuruması gerekenler dışında ders sonunda alabilirsiniz.",
+      "gpt2_lora_reply": "Evet, kısa bir süre içinde bitirebiliriz. Bu arada, daha fazla zaman ayırabiliriz. Ayrıca, daha detaylı bir inceleme yapabiliriz. * Daha fazla bilgi için lütfen bizimle iletişime geçin. Bu konuda daha fazla bilgi almak için buradayız. Bu tür",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 42,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "İlk olarak şunu söyleyeyim: yanlış anlaşılmasın diye son kararı yazılı iletelim.",
+      "yanit": "Konuşma sonrası kısa özet göndeririz.",
+      "bilstm_reply": "Konuşma sonrası kısa özet göndeririz.",
+      "gpt2_full_reply": "Konuşma sonrası kısa özet göndeririz.",
+      "gpt2_lora_reply": "İlk olarak doğru anlaşırız. Bu, bir sonraki adım için daha iyi olur. Ayrıca, bu konuda daha dikkatli olacağız ve yeni bir adım atabiliriz. Bu konuda daha fazla bilgi almak için buradayız. Bu tür konularda size yardımcı olmaktan mutluluk duyarız.",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 110,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Birbiriyle ilgili birkaç şeyi sırayla soracağım; ilki şu: haritada konumu işaretler misiniz?",
+      "yanit": "Tabii, bulunduğumuz noktayı göstereyim.",
+      "bilstm_reply": "Tabii, bulunduğumuz noktayı göstereyim.",
+      "gpt2_full_reply": "Tabii, bulunduğumuz noktayı göstereyim.",
+      "gpt2_lora_reply": "Evet, haritada konum bilgisi yer alır. Bu harita, harita üzerinde yer alan bir haritaya odaklanır. Ayrıca harita üzerinde konum bilgisi de yer alır ve harita üzerinde daha fazla bilgi yer alır (örneğin, harita üzerindeki konum bilgisi gibi). Bu harita",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 134,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Hazır buradayken birkaç ayrıntıyı netleştirebilir miyiz: ara verdiğimizde malzemeleri nerede bırakacağız?",
+      "yanit": "İsimli raflarda güvenle kalabilir.",
+      "bilstm_reply": "İsimli raflarda güvenle kalabilir.",
+      "gpt2_full_reply": "İsimli raflarda güvenle kalabilir.",
+      "gpt2_lora_reply": "Eksik bir alan var, bu da çok daha uygun. Bu durumda yardımcı olacağız. * Sipariş numaranızı alabilir miyim? Ayrıca, sipariş numaranızı paylaşabilir misiniz? çözümünde yardımcı olabilirim. Bu konuda size yardımcı olmaktan mutluluk duyarım. Bu durum için size yardımcı",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 136,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Birkaç ayrıntı birikti; ilkinden başlayabilir miyiz: aktarma süresi uzun mu?",
+      "yanit": "Yürüyüşle birlikte yaklaşık sekiz dakika.",
+      "bilstm_reply": "Yürüyüşle birlikte yaklaşık sekiz dakika.",
+      "gpt2_full_reply": "Yürüyüşle birlikte yaklaşık sekiz dakika.",
+      "gpt2_lora_reply": "Evet, kısa bir süre daha uzatabiliriz. Bu süre uzun olabilir. Ayrıca, daha fazla bilgi için lütfen bizimle iletişime geçmekten çekinmeyin. Bu konuda daha fazla bilgiye sahip olmak için buradayız. Bu arada, daha ayrıntılı bilgi almak için bize ulaşabilirsiniz.",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 247,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Bir iki noktayı birlikte konuşalım; ilki şu: eksik kalanları sonra tekrar alırım.",
+      "yanit": "İsterseniz listeyi fişin arkasına not edebilirsiniz.",
+      "bilstm_reply": "İsterseniz listeyi fişin arkasına not edebilirsiniz.",
+      "gpt2_full_reply": "İsterseniz listeyi fişin arkasına not edebilirsiniz.",
+      "gpt2_lora_reply": "Eksik kalanları da ekleriz. Bu durumda, bir sonraki adım için gerekli adımları atabiliriz. Ayrıca, bu konuda daha fazla bilgi almak için buradayız. Bu konuda daha detaylı bilgi için bizimle iletişime geçebilirsiniz. Bu arada, size yardımcı olmaktan mutluluk",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 259,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Bu arada, yeni bitkiyi diğerlerinden ayrı gözlemleyelim.",
+      "yanit": "Bir süre uyumunu takip ederiz.",
+      "bilstm_reply": "Bir süre uyumunu takip ederiz.",
+      "gpt2_full_reply": "Bir süre uyumunu takip ederiz.",
+      "gpt2_lora_reply": "Yeni bitkiyi daha fazla gözlemleyebiliriz. Ayrıca, yeni bitki türlerini de gözden geçirebiliriz. Bu konuda daha fazla bilgi almak için bize ulaşabilirsiniz. Bu tür konularda size yardımcı olmaktan mutluluk duyarız. #Bitkisel #Bitki #Bitkiler #",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 288,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "İlk olarak şunu söyleyeyim: bugünkü hedefi abartmayalım.",
+      "yanit": "Kendimizi iyi hissettiğimiz yerde bırakırız.",
+      "bilstm_reply": "Kendimizi iyi hissettiğimiz yerde bırakırız.",
+      "gpt2_full_reply": "Kendimizi iyi hissettiğimiz yerde bırakırız.",
+      "gpt2_lora_reply": "Bu hedefe ulaşmak için elimizden geleni yaparız. Bu hedef doğrultusunda daha fazla çaba sarf ederiz. Ayrıca, bu hedefe ulaşabilmemiz için gereken her şeyi yapacağız. Bu hedeflere ulaşmak için çaba sarf edeceğiz ve bu hedefe ulaşmak adına daha fazla gayret göstereceğiz. Bu hedefe",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 291,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Aklımdaki ilk konu şu: yiyecek tercihlerini önceden soralım.",
+      "yanit": "Alerji ve tercihleri menüye göre düzenleriz.",
+      "bilstm_reply": "Aleri menüye göre düzenleriz.",
+      "gpt2_full_reply": "Alerji ve tercihleri menüye göre düzenleriz.",
+      "gpt2_lora_reply": "Yemekleri önceden kontrol ederiz. Ayrıca, içecekleri önceden haber vermeden önce kontrol edebiliriz. Bu sayede daha rahat bir şekilde hazırlanabiliriz. Bu da daha rahat olur. Bu nedenle, bu konuda daha dikkatli olacağız. #fashionfood #f",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 0.0
+    }
+  ],
+  "top_failure_candidates": [
+    {
+      "sample_id": 20,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "Ne yapabilirsiniz?",
+      "yanit": "Fazla ücretlendirilen tutar için hemen iade işlemi yapabilirim.",
+      "bilstm_reply": "Evet, ben de.",
+      "gpt2_full_reply": "Anladım, Jane. Sipariş numaranızı alabilir miyim?",
+      "gpt2_lora_reply": "Anladım, size yardımcı olmaktan mutluluk duyarım. Yardımcı olabileceğimiz başka bir şey var mı? Bu konuda size yardımcı olmak için buradayım. Başka bir konuda yardımcı olabileceğim başka bir konu varsa lütfen bana ulaşın. Ayrıca, size nasıl yardımcı olabilirim?",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.44
+    },
+    {
+      "sample_id": 26,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Aklımda birkaç küçük soru var; ilki şu: bugün hangi kafede buluşuyoruz?",
+      "yanit": "Parkın karşısındaki küçük kafeyi düşündüm.",
+      "bilstm_reply": "Gölet girişleri için sakin.",
+      "gpt2_full_reply": "Öğle saatinde buluşuyoruz.",
+      "gpt2_lora_reply": "Öğle saatinde buluşuyoruz. Bu kafede ne tür bir etkinlik var? Ayrıca, öğle yemeği için de bir etkinlik düzenleniyor. * Akşam yemeği için ise bir etkinlik düzenlenebilir. Bu etkinlik için gerekli malzemeler şunlardır: * Öğle yemeği için: *",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 57,
+      "kaynak": "odmow_turkish_dialogues",
+      "girdi": "Bugün, eski uygarlıkların gizemlerini çözmeye yönelik bir araştırma projesine başladım. Tarihin gizli kalmış sırlarını keşfetmek inanılmaz bir duygu.",
+      "yanit": "Eski uygarlıklar her zaman ilgi çekici olmuştur. Hangi uygarlıklar üzerine yoğunlaşıyorsun?",
+      "bilstm_reply": "Bu, bu. Peki ve bir adım,?",
+      "gpt2_full_reply": "Peki, bu keşif gerçekten ilginç bir keşifti mi? Bu keşif, insanlığın gizemlerini keşfetmesine yardımcı oldu.",
+      "gpt2_lora_reply": "Tarihin gizli kalmış sırları keşfetmek harika bir deneyim. Bu keşif, bilim kurgu ve bilim kurgu gibi konularda çok daha fazla bilgi sahibi olmak için harika bir fırsat sunuyor. Ayrıca, yeni keşifler ve keşifler için yeni bir başlangıç noktası da var.",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 61,
+      "kaynak": "cisimcik_turkish_chat",
+      "girdi": "Peki bu özeti yazarın ana önerisine odaklanarak en fazla yirmi kelimelik tek bir cümleye indirebilir misin?",
+      "yanit": "Kalıcı beceri edinimi için sınırsız esneklik sunan videolar yerine dışsal disiplin sağlayan planlı grup atölyeleri tercih edilmelidir.",
+      "bilstm_reply": "Sözümselam ve, bir şekilde özetleyebiliriz:",
+      "gpt2_full_reply": "En fazla yirmi kelimesi bulunmaktadır.",
+      "gpt2_lora_reply": "En fazla yedi kelimeden oluşan bu metin, yazarın ana önerisi olarak kabul edilir. Bu metin, yazar ve yazar arasındaki ilişkiyi ve ilişkileri inceleyen bir metindir. Ayrıca, yazarın kendi görüşlerini ve görüşlerini de içeren bir metin olarak kabul edilebilir. Bu metnin",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 68,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Birden fazla konu var; ilkinden başlayalım: bir yakınımıza genel planı bırakalım.",
+      "yanit": "Yalnızca gerekli seyahat bilgisini paylaşırız.",
+      "bilstm_reply": "Süresi dinlerim.",
+      "gpt2_full_reply": "Herkes görsün diye hemen bildiririz.",
+      "gpt2_lora_reply": "Bir sonraki bölümde görüşmek üzere. Bu arada, daha sakin bir ortamda olacağız. Ayrıca, yeni bir ev sahibi olmak için sabırsızlanıyorum. Bu konuda daha fazla bilgi almak için buradayım. Bu nedenle, yeni ev sahibi olmayı ve yeni ev sahibiyle tanışmak",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 69,
+      "kaynak": "odmow_turkish_dialogues",
+      "girdi": "Evet, son dakika golü inanılmazdı. Takım çok iyi oynadı.",
+      "yanit": "Kesinlikle, defans ve hücum dengesi mükemmeldi.",
+      "bilstm_reply": "Bu, bu durum için teşekkür ederiz. Bu, bu konuda size en kısa sürede çözüyor.",
+      "gpt2_full_reply": "Rica ederim, umarım beğenirsiniz! Başka bir konuda yardımcı olabilir miyim?",
+      "gpt2_lora_reply": "Rica ederim, iyi günler dilerim. Başka bir konuda yardımcı olabileceğim bir şey var mı? Bu konuda size yardımcı olmaktan mutluluk duyarım. İyi günler dilerim, başka bir konuda daha fazla yardımcı olabilir miyim? Ayrıca, her zaman buradayım ve size",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.55
+    },
+    {
+      "sample_id": 86,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "Teşekkürler, şifremi hemen değiştiriyorum.",
+      "yanit": "İyi yapmışsınız. Yeni şifrenizle hesabınıza giriş yapmayı deneyin. Sorun devam ederse lütfen bizi bilgilendirin.",
+      "bilstm_reply": "Harika, John. Başka bir konuda yardımcı olmaktan mutluluk duyarız.",
+      "gpt2_full_reply": "Rica ederim, başka bir konuda yardımcı olabilir miyim?",
+      "gpt2_lora_reply": "Rica ederim, başka bir yardımcı olabileceğim bir şey yok. Yardımcı olabileceğimiz başka bir şey var mı? Bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir sorunuz olursa lütfen bize ulaşın. İyi günler dilerim! Ayrıca, yeni bir şifre",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 7.84
+    },
+    {
+      "sample_id": 88,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "girdi": "good morning",
+      "yanit": "Good morning! How can I assist you today?",
+      "bilstm_reply": "Evet, size nasıl yardımcı olabilirim?",
+      "gpt2_full_reply": "Harika, ben de bir yapay zeka dil modeliyim. Size nasıl yardımcı olabilirim?",
+      "gpt2_lora_reply": "Teşekkürler, iyi günler dilerim. Başka bir konuda yardımcı olabilir miyim? Bu konuda yardımcı olabileceğim başka bir şey var mı? Ayrıca, size yardımcı olmaktan mutluluk duyarım. Yardımcı olabileceğimiz başka bir konu var mı lütfen? İyi günler dilerim, başka",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 108,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Bir konuda yardım rica edeceğim: cihazın garanti belgesini bulamıyorum.",
+      "yanit": "Satın alma kaydı dijital hesabınızda olabilir.",
+      "bilstm_reply": "Bütüp kaydıyla kontrol etmek.",
+      "gpt2_full_reply": "Ürünün garanti belgesi var mı?",
+      "gpt2_lora_reply": "Anlayışınız için teşekkür ederiz. Hemen kontrol ediyorum ve size yardımcı olmaktan mutluluk duyarım. Ayrıca, cihazın garanti belgesi hakkında daha fazla bilgi almak için lütfen bizimle iletişime geçmekten çekinmeyin. Bu konuda size yardımcı olmak için buradayız. Başka bir konuda yardımcı",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 118,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "15.000 TL'ye çıkarabilir misiniz?",
+      "yanit": "Gelir durumunuzu güncellediyseniz, bu talebi işleme alabilirim. Gelir belgenizi sistemimize yüklediniz mi?",
+      "bilstm_reply": "Tabii, hemen kontrol ediyorum.",
+      "gpt2_full_reply": "Evet, tutarı istediğiniz gibi bölebiliriz.",
+      "gpt2_lora_reply": "Evet, 1.500 TL'lik bir ücretlendirme ücreti alınır. 2.000 - 3.000 = 1.200 TL'nin altında kalır. 3.500 - 4.500 = 2.500.000 + 1.000",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 127,
+      "kaynak": "odmow_turkish_dialogues",
+      "girdi": "Merhaba! Belki bir akşam kendine komedyen olmayı deneyebilirsin. Aynanın karşısında en komik yüz ifadelerini yap ve kendi stand-up şovunu yapmaya çalış!",
+      "yanit": "İyi fikir, evdeki kedim benim ilk izleyicim olacak!",
+      "bilstm_reply": "Kesinlikle! Ben bir yapay zeka dil ve,. Peki ya da konuşmak gerçekten heyecan verici.",
+      "gpt2_full_reply": "Merhaba! Ben bir yapay zeka asistanıyım, ama duygusal bir durumum yok. Senin için en komik sahnelerin neler?",
+      "gpt2_lora_reply": "Merhaba! En komik yüz ifadeleri, en komik kostümler, en eğlenceli kostümler ve en komik sahnelerden biri. Bu, en ilginç ve en eğlenceli sahnelerden biridir. Ayrıca, bu tarz filmler de oldukça popülerdir ve her zaman en eğlenceli",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 165,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "girdi": "SORU 22 33630435c2 UNWTO verilerine göre, 2015-2016 döneminde düny en çok turist çeken ülke aşağıdakilerden hangisidir? 363a435c203F6 A Fransa B Türkiye 35c203F6 C Rusya D Norveg E Hollanda",
+      "yanit": "A Fransa.",
+      "bilstm_reply": "C):",
+      "gpt2_full_reply": "E İtalya. Bu verilere göre, 2016'da dünya genelinde en çok ziyaretçi çeken ülke, ABD'dir.",
+      "gpt2_lora_reply": "1. 2016-2017 döneminde dünya genelinde en çok ziyaretçi çeken ülkeler şunlardır: $$\\text{Antalya} \\text{ Antalya} \\times \\text \\text {Antalya}$$$ Bu durum, 2016'da en çok",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 169,
+      "kaynak": "cisimcik_turkish_chat",
+      "girdi": "Aynı metne dayanarak aşağıdaki şemayı doldur. Yalnızca JSON ver. { \"bahsedilen_cin_hanedani\": str, \"kağanlık_tarafı\": str, \"belge_turu\": str }",
+      "yanit": "{ \"bahsedilen_cin_hanedani\": \"Tang Hanedanlığı\", \"kağanlık_tarafı\": \"Doğu Göktürk\", \"belge_turu\": \"diplomatik mektup\" }",
+      "bilstm_reply": "{ \"_\": null }",
+      "gpt2_full_reply": "{ \"madenci_kisi\": \"Melikşah\", \"kağan_sayisi\": null }",
+      "gpt2_lora_reply": "{ \"madenci_yarısı\": \"Cemaliye Mahallesi\", \"sivil_yarisi\": \"Sivil_dalisi\": [ \"madencilik_yarismasi\": \"Türkiye'nin en büyük kentsel dönüşüm bölgesi\"],",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 179,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "E-postayı aldım ve talimatları izledim. Hesabımın kilidinin açıldığını söylüyor ancak hala giriş yapamıyorum.",
+      "yanit": "Üzgünüm, Rachel. Aramanı kıdemli teknik destek ekibimize aktaracağım.",
+      "bilstm_reply": "Bu, bu konuda yardımcı olmaktan mutluluk duyarız. Lütfen e-posta adresinizi ve.",
+      "gpt2_full_reply": "E-posta adresinizi ve telefon numaranızı alabilir miyim?",
+      "gpt2_lora_reply": "Üzgünüm, bu durumu hemen kontrol ediyorum. Hesap bilgilerinizi paylaşabilir misiniz? Bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir konuda yardımcı olabilir miyim? Ayrıca, e-posta adresinizi ve e-postalarınızı alabilir miyim? Bu durum için",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.65
+    },
+    {
+      "sample_id": 193,
+      "kaynak": "cisimcik_turkish_chat",
+      "girdi": "anladim son bir sey sorayim secmeye girecek kisiler prova saatleri verilmedigi icin calismalarini ya da isinmalarini tam olarak nerede yapacaklar metinde gecen yer adini aynen aktar tek kelime laf ekleme",
+      "yanit": "fuaye alanında",
+      "bilstm_reply": "Metinde bu bilgi yer almıyor.",
+      "gpt2_full_reply": "- Eğitim ve öğretimin yanı sıra, sosyal sorumluluk projeleri ve eğitim programları da dâhil olmak üzere tüm paydaşları kapsayacak şekilde genişletilmelidir.",
+      "gpt2_lora_reply": "\"İşyerleri\" ve \"işyerleri\", \"çalışma yeri\" gibi başlıklar altında listelenir. Bu başlıklar, işbölümü, iş ilişkisi, iş sözleşmesi, iş hukuku, iş sözleşmeleri, işçi sağlığı ve güvenliği konuları gibi başlıklar",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 195,
+      "kaynak": "ba2han_turkish_chat",
+      "girdi": "Haftalık çalışma süresinin en fazla 9 saat geçebileceği şart nedir?",
+      "yanit": "Bu koşulu sağlayanlar, işin niteliği itibarıyla profesyonel ve ağır vasıta ehliyeti ile taşıt kullananlardır.",
+      "bilstm_reply": "Koş çalışma süresi en az 45 saatten fazla çalışma süresi,.",
+      "gpt2_full_reply": "İş Kanunu'na göre haftalık çalışma süresi en fazla 10 saattir.",
+      "gpt2_lora_reply": "Yıllık çalışma süresi en fazla 10 saat, en fazla 12 saat olarak kabul edilir. Bu süre, haftalık çalışma süresini en fazla 6 saat olarak ifade eder. Ayrıca, haftada en fazla 8 saat çalışma süresi verilir. Bu süreler, haftalık çalışılan çalışma süresinin",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 3.64
+    },
+    {
+      "sample_id": 207,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "girdi": "Aşağıdakilerden hangisi sosyometrinin kullanılış amaçlarından biri değildir? O a. Sınıf içerisindeki gruplaşmaları ortaya çıkarmak O b. Eğitsel yönlendirme hizmetlerinde kullanmak c. Dışlanmış öğrencileri sınıfın gözüyle görmek O d. Grubun liderini ortaya çıkarmak",
+      "yanit": "b. Eğitsel yönlendirme hizmetlerinde kullanmak (sosyometri, öğrenciler arasındaki ilişkileri ve gruplaşmaları tanımlamak için kullanılır, ancak eğitsel yönlendirme hizmetlerinde kullanımı spesifik bir amaç değildir.)",
+      "bilstm_reply": "Cevap,.",
+      "gpt2_full_reply": "O a. sınıftaki gruplaşmalarını ortaya çıkarmak.",
+      "gpt2_lora_reply": "O. Gruplaşmaları meydana çıkarmak için kullanılan bir gruplaşma biçimidir. Bu gruplaşma, bireyin kendi iç dünyasını ve dış dünyalarını algılamasını sağlar. Ayrıca, bu gruplaşma da bireyin kendi dış dünyasını ve iç dünyalarını algılayışını sağlar",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 10.71
+    },
+    {
+      "sample_id": 209,
+      "kaynak": "3nesdeniz_daily_dialogues",
+      "girdi": "Bu sırada başka bir oda mümkün mü?",
+      "yanit": "Kontrolden sonra çözülmezse oda değişikliği yaparız.",
+      "bilstm_reply": "Aynı, ürün için özür dileriz.",
+      "gpt2_full_reply": "Odadaki yönergeyi izleyebilir veya yardım isteyebilirsiniz.",
+      "gpt2_lora_reply": "Evet, bu oda için bir oda önerebilirim. Ayrıca, odada bir oda da bulunuyor. Bu oda için de uygun bir oda var mı? Bu konuda daha fazla bilgi almak için bize ulaşabilirsiniz. Bu konuda size yardımcı olmaktan mutluluk duyarız. Bu durum",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.35
+    },
+    {
+      "sample_id": 214,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "Yenisiyle değiştirmeyi tercih ederim.",
+      "yanit": "Tamam, Rachel. Yeni Inverter'ın teslimatını ayarlayacağız. Orijinal ambalajınız var mı?",
+      "bilstm_reply": "Harika, yaşadığınız sorun için. Size yardımcı olmaktan mutluluk duyarız.",
+      "gpt2_full_reply": "Anlayışınız için teşekkür ederiz. Size en kısa sürede geri dönüş yapacağız.",
+      "gpt2_lora_reply": "Rica ederim, başka bir konuda yardımcı olabileceğim bir şey var mı? Bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir konuda yardım almak isterseniz, bizimle iletişime geçebilirsiniz. İyi günler dilerim! Ayrıca, yeni bir ürün hakkında daha fazla bilgi",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 8.16
+    },
+    {
+      "sample_id": 218,
+      "kaynak": "cisimcik_turkish_chat",
+      "girdi": "Peki aynı tablodan hareketle, oturumun kendisinin verimli geçmesi ve kargaşa çıkmaması için katılımcıların uygulaması gereken temel kural nedir? Kısa bir madde halinde açıklar mısın?",
+      "yanit": "* Söz kesmeden eşit süreyle konuşup önceden belirlenen üç ana soru üzerinden tartışın.",
+      "bilstm_reply": "Sözüm, tekerli ve için temel işlevi,:. ve bir şekilde uygulanacak,. ve: bir şekilde uygulanacak.",
+      "gpt2_full_reply": "Oturum açma ve tartışma sırasında katılımcılardan herhangi birinin konuşmaması ve konuşmaması önemlidir. Bu, katılımcıların sorularını yanıtlamak için kritik bir kuraldır.",
+      "gpt2_lora_reply": "Oturumun kendisi verimli geçerse, katılımcılar oturumun verimli geçmesini ve kargaşa çıkmasına neden olabilir. Bu durum, katılımcıya daha fazla zaman ayırmasını sağlar. Ayrıca, katılımcıların oturumun etkin bir şekilde çalışması için gerekli olan temel kurallar şunlardır: 1.",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 219,
+      "kaynak": "ba2han_turkish_chat",
+      "girdi": "2016 yılı Tarımsal İşletme Yapı Araştırması'nın sonuçları AB Müktesebatı ile tam uyumlu muydu?",
+      "yanit": "Hayır, sonuçlar henüz Eurofarm sistemine iletilmemiştir.",
+      "bilstm_reply": "Evet, Türkiye'nin AB müktesebatı ile ilgili bir. ve,'nın tam olarak kabul etmiştir.",
+      "gpt2_full_reply": "Evet, 2016 yılında tarımsal İşletme Yapı Endeksi (AB müktesebatıyla tam uyumlu değildir) %10,1'e yükselmiştir. Bu, AB müktesebi ile tam uyumludur.",
+      "gpt2_lora_reply": "Evet, 2016 yılı tarımsal işletme yapı araştırmasına göre, Türkiye'de tarımsal işletme oranı %3,7'dir. Bu oran, Türkiye'nin AB müktesebatına tam uyum sağlamasına yardımcı olmuştur. Bu durum, tarım ve hayvancılık",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 221,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "girdi": "Sasani İmparatorluğunun resmen yıkıldığı had aşağıdakilerden hangisidir? a) Kâdisiye b) Köprü Savaşı c) Ecnâdeyn d) Medain'in fethi e) Nihavend",
+      "yanit": ": E) Nihavend",
+      "bilstm_reply": "C) Murat",
+      "gpt2_full_reply": "c) Me'dehi'nin fethi.",
+      "gpt2_lora_reply": "b) Medad'ın fethinden sonra, Medineli müşrikler, Bizans'a karşı savaştılar. Bu savaşta Bizans'ı yenilgiye uğrattılar ve Bizans'ın büyük bir zafer kazanmasına neden oldular. Bu zafer, Bizanslıların",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 229,
+      "kaynak": "customer_service_dialogues",
+      "girdi": "OTP'yi aldım ve girdim.",
+      "yanit": "Mükemmel. BrownBox uygulamasında oturum açmış olmalısınız.",
+      "bilstm_reply": "Bu, bu konuda size yardımcı olabilirim.",
+      "gpt2_full_reply": "Anladım, hesabınızı kontrol ediyorum. Hesap numaranızı paylaşabilir misiniz?",
+      "gpt2_lora_reply": "Anladım, bu durumu hemen kontrol ediyorum. Yardımcı olabileceğimiz başka bir şey var mı? Bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir konuda yardımcı olabilir miyim? Ayrıca, size yardımcı olmak için buradayım. İyi günler dilerim! Bu konuda",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 240,
+      "kaynak": "cisimcik_turkish_chat",
+      "girdi": "peki ayni antlasma icin tabloda gecen Turk imzacisi kim gorunuyor? sadece ismi yaz.",
+      "yanit": "Yusuf Kemal Bey",
+      "bilstm_reply": "|. Köy",
+      "gpt2_full_reply": "{ \"sirket_adi\": \"Sirket-adi\": null }",
+      "gpt2_lora_reply": "{ \"Türk\", \"Türk\" ve \"Türk\") sözcükleri, Türk tarihi için önemli bir dönüm noktası olarak kabul edilir. Bu, Türk tarihinin en önemli dönüm noktası olan Türk tarihi açısından önemli bir adımdır. Ayrıca, Türk milletinin tarihi, Türk",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0
+    },
+    {
+      "sample_id": 281,
+      "kaynak": "odmow_turkish_dialogues",
+      "girdi": "Toprağı hazırlayın ve seçtiğiniz bitkileri dikin.",
+      "yanit": "Hangi sebze ve meyveleri yetiştirmek kolay?",
+      "bilstm_reply": "Y, bu da önemli bir.",
+      "gpt2_full_reply": "Yavaş döküp toprağın emmesini sağlayın.",
+      "gpt2_lora_reply": "Suyuduktan sonra, bir bardak su ve tuz ekleyin. Bu karışımı bir bardak suya ekleyin ve bir bardak suyun içine ekleyin. Ayrıca, bu karışımı bir çay kaşığı kadar su ekleyin ve iyice karıştırın. Bu karışımla suyu iyice karıştırın ve bir çay",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.35
+    }
+  ]
+}

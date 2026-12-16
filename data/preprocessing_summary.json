@@ -2,16 +2,43 @@
   "project": "Önceden Eğitilmiş Türkçe Modellerle İnce Ayar (Fine-Tuning) Tabanlı Chatbot Geliştirme ve Seq2Seq Karşılaştırmalı Başarım Analizi",
   "student": "Seyit Ali Arslan (240711024)",
   "university": "Atatürk Üniversitesi, Yapay Zeka ve Veri Mühendisliği",
+  "seed": 42,
+  "raw_pairs_before_cleaning": 100000,
+  "pairs_after_length_and_dedup_filter": 78268,
   "total_clean_pairs": 50000,
   "splits": {
     "train": 40000,
     "validation": 5000,
     "test": 5000
   },
+  "split_ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "input_word_stats": {
+    "mean": 12.62,
+    "median": 11,
+    "std": 6.67,
+    "p95": 28,
+    "min": 2,
+    "max": 35
+  },
+  "target_word_stats": {
+    "mean": 22.66,
+    "median": 23,
+    "std": 11.67,
+    "p95": 42,
+    "min": 2,
+    "max": 45
+  },
   "avg_input_words": 12.62,
   "avg_target_words": 22.66,
   "median_input_words": 11,
   "median_target_words": 23,
+  "word_level_train_vocab_size": 111481,
+  "word_level_val_oov_rate_pct": 4.26,
+  "word_level_test_oov_rate_pct": 4.23,
   "source_distribution": {
     "ba2han_turkish_chat": 27816,
     "cisimcik_turkish_chat": 6373,
@@ -21,9 +48,108 @@
     "kilicai_multi_turn_dialogue": 2680,
     "sixfinger_chatbot": 127
   },
-  "generated_figures": [
-    "figures\\01_veri_bolumleme_split.png",
-    "figures\\02_kelime_uzunlugu_dagilimi.png",
-    "figures\\03_veri_kaynaklari_dagilimi.png"
-  ]
+  "source_details": [
+    {
+      "key": "ba2han_turkish_chat",
+      "hf_id": "Ba2han/Turkish_Chat-1402",
+      "label": "Ba2han / Turkish_Chat-1402",
+      "domain": "Genel Bilgi / Karma SFT",
+      "url": "https://huggingface.co/datasets/Ba2han/Turkish_Chat-1402",
+      "count": 27816,
+      "percentage": 55.63
+    },
+    {
+      "key": "cisimcik_turkish_chat",
+      "hf_id": "cisimcik/turkish-chat-max-25k",
+      "label": "cisimcik / turkish-chat-max-25k",
+      "domain": "Genel Sohbet",
+      "url": "https://huggingface.co/datasets/cisimcik/turkish-chat-max-25k",
+      "count": 6373,
+      "percentage": 12.75
+    },
+    {
+      "key": "customer_service_dialogues",
+      "hf_id": "emreseyhan/Turkish-customer-service-conversations",
+      "label": "emreseyhan / Customer-Service",
+      "domain": "Müşteri Hizmetleri",
+      "url": "https://huggingface.co/datasets/emreseyhan/Turkish-customer-service-conversations",
+      "count": 5756,
+      "percentage": 11.51
+    },
+    {
+      "key": "3nesdeniz_daily_dialogues",
+      "hf_id": "3nesdeniz/turkish-daily-dialogues-5k",
+      "label": "3nesdeniz / Daily-Dialogues-5k",
+      "domain": "Günlük Yaşam Diyaloğu",
+      "url": "https://huggingface.co/datasets/3nesdeniz/turkish-daily-dialogues-5k",
+      "count": 4521,
+      "percentage": 9.04
+    },
+    {
+      "key": "odmow_turkish_dialogues",
+      "hf_id": "odmow/turkish-dialogues",
+      "label": "odmow / turkish-dialogues",
+      "domain": "Günlük Konuşma",
+      "url": "https://huggingface.co/datasets/odmow/turkish-dialogues",
+      "count": 2727,
+      "percentage": 5.45
+    },
+    {
+      "key": "kilicai_multi_turn_dialogue",
+      "hf_id": "kilicai/turkish-sft-multi-turn-dialogue-10k",
+      "label": "kilicai / Multi-Turn-SFT-10k",
+      "domain": "Çok Turlu Soru-Cevap",
+      "url": "https://huggingface.co/datasets/kilicai/turkish-sft-multi-turn-dialogue-10k",
+      "count": 2680,
+      "percentage": 5.36
+    },
+    {
+      "key": "sixfinger_chatbot",
+      "hf_id": "sixfingerdev/chatbot-turkish-dataset-sixfinger-2b",
+      "label": "sixfingerdev / Chatbot-TR",
+      "domain": "Genel Chatbot SFT",
+      "url": "https://huggingface.co/datasets/sixfingerdev/chatbot-turkish-dataset-sixfinger-2b",
+      "count": 127,
+      "percentage": 0.25
+    }
+  ],
+  "tokenizer_stats": {
+    "bpe_12k": {
+      "vocab_size": 12000,
+      "max_len": 48,
+      "input_token_stats": {
+        "mean": 22.41,
+        "median": 19,
+        "std": 13.96,
+        "p95": 51,
+        "min": 4,
+        "max": 1198
+      },
+      "target_token_stats": {
+        "mean": 40.95,
+        "median": 40,
+        "std": 23.1,
+        "p95": 80,
+        "min": 3,
+        "max": 814
+      },
+      "input_truncation_rate_pct": 5.94,
+      "target_truncation_rate_pct": 35.94,
+      "oov_rate_pct": 0.0
+    },
+    "gpt2_turkish": {
+      "model_name": "redrussianarmy/gpt2-turkish-cased",
+      "vocab_size": 50258,
+      "max_len": 112,
+      "full_sequence_token_stats": {
+        "mean": 60.55,
+        "median": 60,
+        "std": 27.82,
+        "p95": 100,
+        "min": 12,
+        "max": 3107
+      },
+      "truncation_rate_pct": 2.09
+    }
+  }
 }

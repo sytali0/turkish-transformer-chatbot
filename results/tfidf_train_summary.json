@@ -1,0 +1,8 @@
+{
+  "model_key": "tfidf",
+  "model_name": "Klasik Baseline: TF-IDF + Kosinüs Benzerliği (Retrieval)",
+  "train_samples": 40000,
+  "vocab_features": 50000,
+  "fit_time_sec": 1.92,
+  "checkpoint": "checkpoints/tfidf_baseline.pkl"
+}

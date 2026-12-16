@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[shorthands=off, turkish]{babel}
+\usepackage[left=2.2cm,right=2.2cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,hyperref}
+\graphicspath{{../figures/}}
+\title{Önceden Eğitilmiş Türkçe Modellerle İnce Ayar (Fine-Tuning) Tabanlı Chatbot Geliştirme ve Seq2Seq Karşılaştırmalı Başarım Analizi}
+\author{Seyit Ali Arslan (240711024) \\ Yapay Zeka ve Veri Mühendisliği, Atatürk Üniversitesi}
+\date{2026--2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bu çalışmada TF-IDF Retrieval, 2-katmanlı Seq2Seq Bi-LSTM + Bahdanau Attention (23.11M), Full FT Turkish-GPT-2 (124.44M) ve LoRA/PEFT Turkish-GPT-2 (1.62M eğitilen, \%1.29) modelleri 50.000 Türkçe diyalog çifti üzerinde karşılaştırılmıştır. Full FT GPT-2 test Word-PPL değerini 5366.02'ten 154.19'e (34.8x iyileşme) düşürmüş, LoRA ise sıfır aşırı öğrenme (gap=-0.0196) ile 401.22 Word-PPL elde etmiştir.
+\end{abstract}
+\section{Introduction}
+Türkçe sondan eklemeli yapıda 111,481 kelimelik sözlük ve \%4.23 test OOV oranı BPE ve önceden eğitilmiş Transformer yaklaşımlarını zorunlu kılmaktadır.
+\section{Problem Definition}
+Koşullu otoregresif Türkçe diyalog üretimi; girdi kullanıcı mesajı, çıktı asistan yanıtıdır.
+\section{Related Work}
+Sutskever (2014), Bahdanau (2015), Sennrich BPE (2016), Oflazer (2018), BERTurk (2020), Vaswani (2017), Radford GPT-2 (2019), Hu LoRA (2022), Papineni BLEU (2002), Lin ROUGE (2004), Li Distinct (2016).
+\section{Dataset}
+7 Hugging Face kaynağından 50.000 diyalog (\%80/\%10/\%10 stratified split).
+\section{Data Preprocessing}
+Unicode NFC, HTML/Markdown temizliği, 2--35/2--45 kelime filtresi, train-only 12k BPE, \texttt{-100} maskeleme.
+\section{Methodology}
+TF-IDF retrieval, Bahdanau attention ($e_{tj} = v_a^\top \tanh(W_a s_{t-1} + U_a h_j)$), Causal Self-Attention ve LoRA ($h = W_0x + \frac{\alpha}{r}BAx$).
+\section{Model Architecture}
+Bi-LSTM (23.11M), Full FT GPT-2 (124.44M), LoRA GPT-2 (126.06M toplam / 1.62M eğitilen).
+\section{Experimental Setup}
+Python 3.12.16, PyTorch 2.14.1+cu126, RTX 4060 (8 GB), seed=42, Word-PPL ve BPC protokolü.
+\section{Results}
+TF-IDF Retrieval: ROUGE-L=\%18.68 (4.56 ms). Full FT GPT-2: Loss=3.2675, Word-PPL=154.19, BPC=0.9386, ROUGE-L=\%16.70; LoRA: Word-PPL=401.22; Bi-LSTM: Word-PPL=5366.02. Kontrollü 4 faktörlü deneyler (LR, Rank, Dropout, max\_len) ve eğitim eğrileri \texttt{final\_report.pdf} içinde tam tablolarla sunulmuştur.
+\section{Ablation Study}
+Bi-LSTM'de attention kaldırılması Word-PPL'i 104434.1'den 148959.6'e çıkarmış; GPT-2'de prompt masking ve \texttt{c\_proj} çıkarımı performansı düşürmüştür.
+\section{Error Analysis}
+500 test tahmininde uzunluk/alan kırılımları, 5 başarılı ve 5 başarısız test örneği ile 30 diyalogluk niteliksel değerlendirme (Full FT 3.30/5, LoRA 2.49/5, Bi-LSTM 1.89/5).
+\section{Explainability}
+Bahdanau Cross-Attention ve GPT-2 Son Katman Dikkat + Gradient $\times$ Input duyarlılık analizleri.
+\section{Discussion}
+Transfer öğrenme genelleme gücü ve Full FT vs. LoRA bellek/kalite ödünleşimi.
+\section{Limitations}
+124M bilgi tavanı, çok alanlı üslup taşması, tek turlu bağlam, 10k alt küme OFAT bütçesi.
+\section{Conclusion}
+Full FT ve LoRA yaklaşımlarının başarımı kanıtlanmış; gelecekte büyük modellerle DPO ve RAG hedeflenmiştir.
+\section{References}
+Tam kaynakça \texttt{report/final\_report.pdf} dosyasında listelenmiştir.
+\end{document}

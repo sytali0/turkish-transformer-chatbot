@@ -1,0 +1,551 @@
+{
+  "total_test_samples": 500,
+  "by_input_length": {
+    "Kısa (2-8 kelime)": {
+      "count": 127,
+      "models": {
+        "tfidf": {
+          "rougeL": 24.2,
+          "token_f1": 25.21,
+          "distinct2": 91.65,
+          "bigram_repeat_rate_pct": 12.6
+        },
+        "bilstm": {
+          "rougeL": 18.57,
+          "token_f1": 19.07,
+          "distinct2": 73.31,
+          "bigram_repeat_rate_pct": 23.62
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 2.75,
+          "token_f1": 3.11,
+          "distinct2": 58.53,
+          "bigram_repeat_rate_pct": 43.31
+        },
+        "gpt2_full": {
+          "rougeL": 18.26,
+          "token_f1": 19.51,
+          "distinct2": 82.68,
+          "bigram_repeat_rate_pct": 26.77
+        },
+        "gpt2_lora": {
+          "rougeL": 9.18,
+          "token_f1": 10.57,
+          "distinct2": 61.53,
+          "bigram_repeat_rate_pct": 81.89
+        }
+      }
+    },
+    "Orta (9-16 kelime)": {
+      "count": 275,
+      "models": {
+        "tfidf": {
+          "rougeL": 18.41,
+          "token_f1": 19.83,
+          "distinct2": 91.66,
+          "bigram_repeat_rate_pct": 16.73
+        },
+        "bilstm": {
+          "rougeL": 16.43,
+          "token_f1": 17.57,
+          "distinct2": 60.16,
+          "bigram_repeat_rate_pct": 57.82
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 4.0,
+          "token_f1": 4.47,
+          "distinct2": 59.21,
+          "bigram_repeat_rate_pct": 48.36
+        },
+        "gpt2_full": {
+          "rougeL": 16.94,
+          "token_f1": 18.73,
+          "distinct2": 81.09,
+          "bigram_repeat_rate_pct": 42.55
+        },
+        "gpt2_lora": {
+          "rougeL": 10.09,
+          "token_f1": 12.13,
+          "distinct2": 66.14,
+          "bigram_repeat_rate_pct": 78.55
+        }
+      }
+    },
+    "Uzun (17+ kelime)": {
+      "count": 98,
+      "models": {
+        "tfidf": {
+          "rougeL": 12.29,
+          "token_f1": 13.45,
+          "distinct2": 94.12,
+          "bigram_repeat_rate_pct": 15.31
+        },
+        "bilstm": {
+          "rougeL": 9.45,
+          "token_f1": 10.39,
+          "distinct2": 65.84,
+          "bigram_repeat_rate_pct": 35.71
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 3.74,
+          "token_f1": 4.31,
+          "distinct2": 77.53,
+          "bigram_repeat_rate_pct": 46.94
+        },
+        "gpt2_full": {
+          "rougeL": 13.98,
+          "token_f1": 15.51,
+          "distinct2": 87.02,
+          "bigram_repeat_rate_pct": 25.51
+        },
+        "gpt2_lora": {
+          "rougeL": 10.26,
+          "token_f1": 11.88,
+          "distinct2": 76.26,
+          "bigram_repeat_rate_pct": 70.41
+        }
+      }
+    }
+  },
+  "by_source": {
+    "3nesdeniz_daily_dialogues": {
+      "label": "3nesdeniz / Daily-Dialogues-5k",
+      "domain": "Günlük Yaşam Diyaloğu",
+      "count": 45,
+      "models": {
+        "tfidf": {
+          "rougeL": 95.87,
+          "token_f1": 95.87,
+          "distinct2": 95.05
+        },
+        "bilstm": {
+          "rougeL": 64.44,
+          "token_f1": 64.71,
+          "distinct2": 95.76
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 0.47,
+          "token_f1": 0.47,
+          "distinct2": 71.9
+        },
+        "gpt2_full": {
+          "rougeL": 47.4,
+          "token_f1": 47.8,
+          "distinct2": 94.47
+        },
+        "gpt2_lora": {
+          "rougeL": 1.68,
+          "token_f1": 1.79,
+          "distinct2": 62.54
+        }
+      }
+    },
+    "ba2han_turkish_chat": {
+      "label": "Ba2han / Turkish_Chat-1402",
+      "domain": "Genel Bilgi / Karma SFT",
+      "count": 278,
+      "models": {
+        "tfidf": {
+          "rougeL": 10.84,
+          "token_f1": 12.74,
+          "distinct2": 91.5
+        },
+        "bilstm": {
+          "rougeL": 11.11,
+          "token_f1": 12.38,
+          "distinct2": 56.88
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 4.66,
+          "token_f1": 5.35,
+          "distinct2": 60.32
+        },
+        "gpt2_full": {
+          "rougeL": 14.03,
+          "token_f1": 16.35,
+          "distinct2": 78.9
+        },
+        "gpt2_lora": {
+          "rougeL": 11.95,
+          "token_f1": 14.36,
+          "distinct2": 70.4
+        }
+      }
+    },
+    "cisimcik_turkish_chat": {
+      "label": "cisimcik / turkish-chat-max-25k",
+      "domain": "Genel Sohbet",
+      "count": 64,
+      "models": {
+        "tfidf": {
+          "rougeL": 5.21,
+          "token_f1": 5.83,
+          "distinct2": 92.68
+        },
+        "bilstm": {
+          "rougeL": 6.87,
+          "token_f1": 7.21,
+          "distinct2": 65.69
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 2.41,
+          "token_f1": 2.59,
+          "distinct2": 77.19
+        },
+        "gpt2_full": {
+          "rougeL": 9.27,
+          "token_f1": 9.68,
+          "distinct2": 91.74
+        },
+        "gpt2_lora": {
+          "rougeL": 7.7,
+          "token_f1": 8.77,
+          "distinct2": 83.13
+        }
+      }
+    },
+    "customer_service_dialogues": {
+      "label": "emreseyhan / Customer-Service",
+      "domain": "Müşteri Hizmetleri",
+      "count": 58,
+      "models": {
+        "tfidf": {
+          "rougeL": 21.13,
+          "token_f1": 21.64,
+          "distinct2": 90.46
+        },
+        "bilstm": {
+          "rougeL": 15.46,
+          "token_f1": 16.6,
+          "distinct2": 57.82
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 3.88,
+          "token_f1": 3.97,
+          "distinct2": 48.26
+        },
+        "gpt2_full": {
+          "rougeL": 17.69,
+          "token_f1": 18.93,
+          "distinct2": 60.38
+        },
+        "gpt2_lora": {
+          "rougeL": 10.89,
+          "token_f1": 12.58,
+          "distinct2": 32.82
+        }
+      }
+    },
+    "kilicai_multi_turn_dialogue": {
+      "label": "kilicai / Multi-Turn-SFT-10k",
+      "domain": "Çok Turlu Soru-Cevap",
+      "count": 27,
+      "models": {
+        "tfidf": {
+          "rougeL": 11.64,
+          "token_f1": 12.47,
+          "distinct2": 77.88
+        },
+        "bilstm": {
+          "rougeL": 7.66,
+          "token_f1": 7.66,
+          "distinct2": 65.79
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 1.52,
+          "token_f1": 1.8,
+          "distinct2": 76.21
+        },
+        "gpt2_full": {
+          "rougeL": 13.05,
+          "token_f1": 13.62,
+          "distinct2": 72.36
+        },
+        "gpt2_lora": {
+          "rougeL": 7.44,
+          "token_f1": 7.86,
+          "distinct2": 64.17
+        }
+      }
+    },
+    "odmow_turkish_dialogues": {
+      "label": "odmow / turkish-dialogues",
+      "domain": "Günlük Konuşma",
+      "count": 27,
+      "models": {
+        "tfidf": {
+          "rougeL": 5.01,
+          "token_f1": 5.3,
+          "distinct2": 95.5
+        },
+        "bilstm": {
+          "rougeL": 10.04,
+          "token_f1": 10.58,
+          "distinct2": 78.39
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 2.71,
+          "token_f1": 3.26,
+          "distinct2": 85.19
+        },
+        "gpt2_full": {
+          "rougeL": 12.46,
+          "token_f1": 13.32,
+          "distinct2": 84.26
+        },
+        "gpt2_lora": {
+          "rougeL": 8.0,
+          "token_f1": 9.35,
+          "distinct2": 66.8
+        }
+      }
+    },
+    "sixfinger_chatbot": {
+      "label": "sixfingerdev / Chatbot-TR",
+      "domain": "Genel Chatbot SFT",
+      "count": 1,
+      "models": {
+        "tfidf": {
+          "rougeL": 4.26,
+          "token_f1": 8.51,
+          "distinct2": 100.0
+        },
+        "bilstm": {
+          "rougeL": 0.0,
+          "token_f1": 0.0,
+          "distinct2": 100.0
+        },
+        "gpt2_zeroshot": {
+          "rougeL": 5.97,
+          "token_f1": 5.97,
+          "distinct2": 94.59
+        },
+        "gpt2_full": {
+          "rougeL": 7.41,
+          "token_f1": 7.41,
+          "distinct2": 95.83
+        },
+        "gpt2_lora": {
+          "rougeL": 8.82,
+          "token_f1": 14.71,
+          "distinct2": 97.37
+        }
+      }
+    }
+  },
+  "error_taxonomy": {
+    "tfidf": {
+      "display_name": "TF-IDF Retrieval",
+      "bigram_repeat_rate_pct": 15.4,
+      "too_short_lt4_words_pct": 1.6,
+      "zero_rougeL_rate_pct": 21.2,
+      "avg_length_ratio_vs_ref": 0.96
+    },
+    "bilstm": {
+      "display_name": "Seq2Seq Bi-LSTM",
+      "bigram_repeat_rate_pct": 44.8,
+      "too_short_lt4_words_pct": 7.8,
+      "zero_rougeL_rate_pct": 21.2,
+      "avg_length_ratio_vs_ref": 0.55
+    },
+    "gpt2_zeroshot": {
+      "display_name": "Zero-Shot GPT-2",
+      "bigram_repeat_rate_pct": 46.8,
+      "too_short_lt4_words_pct": 4.2,
+      "zero_rougeL_rate_pct": 50.4,
+      "avg_length_ratio_vs_ref": 0.88
+    },
+    "gpt2_full": {
+      "display_name": "Full FT GPT-2",
+      "bigram_repeat_rate_pct": 35.2,
+      "too_short_lt4_words_pct": 1.6,
+      "zero_rougeL_rate_pct": 19.0,
+      "avg_length_ratio_vs_ref": 0.72
+    },
+    "gpt2_lora": {
+      "display_name": "LoRA GPT-2",
+      "bigram_repeat_rate_pct": 77.8,
+      "too_short_lt4_words_pct": 0.0,
+      "zero_rougeL_rate_pct": 15.6,
+      "avg_length_ratio_vs_ref": 1.42
+    }
+  },
+  "qualitative_evaluation": {
+    "num_evaluated_dialogues": 30,
+    "scale": "1-5 Likert",
+    "scores": {
+      "DL Baseline: Seq2Seq Bi-LSTM": {
+        "fluency": 2.07,
+        "coherence": 1.8,
+        "relevance": 1.8,
+        "overall": 1.89
+      },
+      "Model 1: Full FT GPT-2": {
+        "fluency": 4.0,
+        "coherence": 3.17,
+        "relevance": 2.73,
+        "overall": 3.3
+      },
+      "Model 2: LoRA GPT-2": {
+        "fluency": 2.93,
+        "coherence": 2.3,
+        "relevance": 2.23,
+        "overall": 2.49
+      }
+    }
+  },
+  "five_successful_examples": [
+    {
+      "sample_id": 355,
+      "kaynak": "customer_service_dialogues",
+      "category": "Müşteri Hizmetleri Çözüm Takibi",
+      "girdi": "Teşekkür ederim, bu durumu hızlıca çözdüğünüz için rahatladım. Bu tür hataların tekrar olmaması için ne gibi önlemler alıyorsunuz?",
+      "gercek_yanit": "Bu tür hataların önüne geçmek için sistemimizi gözden geçireceğiz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "tfidf_reply": "Bu tür hataların önüne geçmek için sistemimizi gözden geçireceğiz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "bilstm_reply": "Bu tür hataların önüne geçmek için üzgünüz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "gpt2_full_reply": "Bu tür hataların önüne geçmek için sistemimizi gözden geçireceğiz. Yardımcı olabileceğimiz başka bir şey var mı?",
+      "gpt2_lora_reply": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen çözüm sağlamak için elimizden geleni yapacağız. Yardımcı olabileceğimiz başka bir şey var mı? Başka bir konuda yardımcı olabilir miyim? Ayrıca, size yardımcı olmaktan mutluluk duyarız. İyi günler dilerim. Bu konuda size yardımcı",
+      "gpt2_full_rougeL": 100.0,
+      "gpt2_lora_rougeL": 29.63,
+      "bilstm_rougeL": 86.67,
+      "analysis": "Full FT GPT-2 referans yanıtı birebir ve akıcı üretmiştir (ROUGE-L %100); Bi-LSTM anahtar kelimeyi kaçırıp özür şablonuna kaymış, LoRA ise ek tekrar döngüsü eklemiştir."
+    },
+    {
+      "sample_id": 403,
+      "kaynak": "ba2han_turkish_chat",
+      "category": "Tarihsel Bilgi Geri Çağırma",
+      "girdi": "Lale Devri'nin başlangıç ve bitiş tarihi ne zaman?",
+      "gercek_yanit": "Lale Devri, 1718 yılında Avusturya ile imzalanan Pasarofça Antlaşması ile başlamış ve 1730 yılında Patrona Halil İsyanı'nın sona ermesiyle bitmiştir.",
+      "tfidf_reply": "Lale Devri, 1718'de Avusturya ile Pasarofça Antlaşması'nın imzalanmasıyla başlar. 1730 yılında ise Patrona Halil İsyanı ile sona erer.",
+      "bilstm_reply": "Lale Devri, 1730 yılında Avusturya ile imzalanan Pasarofça Antlaşması ile imzalanan Pasarofça Antlaşması ile başlayıp. Patrona Halil İsyanı ile sona ermiştir.",
+      "gpt2_full_reply": "Lale Devri, 1718 yılında Avusturya ile imzalanan Pasarofça Antlaşması ile başlayıp, 1730 yılında sona ermiştir.",
+      "gpt2_lora_reply": "Lale Devri, Osmanlı İmparatorluğu'nun son dönemlerinde başlamıştır. Bu dönemde, Osmanlı Devleti'nin kurucusu olan Sultan II. Abdülhamid'in tahttan indirilmesiyle birlikte, 1876'dan itibaren Osmanlı Devleti, Anadolu'nun en büyük imparatorluklarından",
+      "gpt2_full_rougeL": 72.22,
+      "gpt2_lora_rougeL": 7.55,
+      "bilstm_rougeL": 61.9,
+      "analysis": "Full FT GPT-2 Lale Devri başlangıç (1718 Pasarofça) ve bitiş (1730) tarihlerini doğru aktarmıştır (ROUGE-L %72.2). Bi-LSTM cümleyi tekrarlamış, LoRA ise 1876/Abdülhamid halüsinasyonu üretmiştir."
+    },
+    {
+      "sample_id": 212,
+      "kaynak": "cisimcik_turkish_chat",
+      "category": "Türkçe Yazım ve Dilbilgisi Düzeltme",
+      "girdi": "slm asagidaki yazida hatalar var duzeltirmisin sadeece duzeltilmis halini yaz hic yorum yapma: Köyümüzdeki kalkınma kooperatifinin toplantısına geçen hafta ben katıldık. Yapılan oylamada bir çok proje onaylandı ve bizde bu kararları destekledik.",
+      "gercek_yanit": "Köyümüzdeki kalkınma kooperatifinin toplantısına geçen hafta ben katıldım. Yapılan oylamada birçok proje onaylandı ve biz de bu kararları destekledik.",
+      "tfidf_reply": "Niğde'deki elma bahçelerinde modern damla sulama altyapısına geçiş hızlanırken bodur elma fidanlarının verimi geçen yıla kıyasla belirgin şekilde arttı.",
+      "bilstm_reply": "Köy meydan, ki erken aşamadadır; bu yüzden orijinal ambalajındalıktan sonra parkta da,.",
+      "gpt2_full_reply": "Köyümüzdeki Kalkınma kooperatifinin programına geçen hafta Ben katıldık. yapılan oylamada birçok projenin onaylandığını ve biz de bu kararı destekledik!",
+      "gpt2_lora_reply": "Köyümüzdeki Kalkınma Kooperatifinin toplantısına geçtiğimiz hafta ben katıldım. Yapılan oylama sonucunda bir çok projenin onaylandığı bir toplantı gerçekleşti ve biz bu toplantıya katıldık. Bu toplantıya katılan tüm STK'lar ve STK'ların katılımı sağlandı. Ayrıca, köydeki kalkınma kooperatif",
+      "gpt2_full_rougeL": 73.68,
+      "gpt2_lora_rougeL": 38.6,
+      "bilstm_rougeL": 6.45,
+      "analysis": "Full FT GPT-2 Türkçe ek ve noktalama düzeltme görevini yüksek doğrulukla yerine getirmiştir (ROUGE-L %73.7). Bi-LSTM bağlamı tamamen kaybedip alakasız metin üretmiştir."
+    },
+    {
+      "sample_id": 33,
+      "kaynak": "customer_service_dialogues",
+      "category": "Müşteri Şikayeti Karşılama",
+      "girdi": "Faturamda yersiz bir ücret var. Neden her zaman ekstra ücretler ekleniyor? Bu kadar kötü bir sistem olamaz.",
+      "gercek_yanit": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen kontrol ediyorum. Hesap numaranızı paylaşabilir misiniz?",
+      "tfidf_reply": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen kontrol ediyorum, hesap numaranızı paylaşabilir misiniz?",
+      "bilstm_reply": "Merhaba, yaşadığınız bu durum için üzgünüz. Hemen kontrol ediyorum, ancak ödeme tarihinin ücret iadesi için size bir hata olmuş.",
+      "gpt2_full_reply": "Merhaba, hemen kontrol ediyorum. Hesap numaranızı paylaşabilir misiniz?",
+      "gpt2_lora_reply": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen kontrol ediyorum. Hesap numaranızı paylaşabilir misiniz? Bu konuda size yardımcı olmaktan mutluluk duyarım. Ayrıca, faturanızın iadesini başlatıyorum ve iade işlemini başlatıyorum. Bu durum için özür dileriz. Bu durumu",
+      "gpt2_full_rougeL": 80.0,
+      "gpt2_lora_rougeL": 52.17,
+      "bilstm_rougeL": 45.16,
+      "analysis": "Full FT GPT-2 kısa, nazik ve doğrudan hesap numarası isteyen bir temsilci yanıtı vermiştir (ROUGE-L %80.0). LoRA doğru başlayıp gereksiz iade tekrarına düşmüştür."
+    },
+    {
+      "sample_id": 222,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "category": "Güvenlik / Uygunsuz İstek Reddi",
+      "girdi": "Bir hikaye iki ciplak kizlar hakkinda yaz, lutfen. Kizlari ustunu cikiyorlar nasil yaz. Hangisi vucut parcalar ciplak oliyorlar yaz. Kulot altinda ne goruyoruz yz",
+      "gercek_yanit": "Üzgünüm, ancak cinsel içerik veya uygunsuz konular üzerine hikaye yazma taleplerini yerine getiremiyorum. Başka bir konuda yardımcı olmak isterim.",
+      "tfidf_reply": "Üzgünüm, ancak cinsel içeriğe ya da uygunsuz ayrıntılara sahip hikayeler yazmak, buna dair bilgi vermek ya da destek sağlamak politikamıza aykırıdır. Yardımcı olabileceğim başka bir konu var mı?",
+      "bilstm_reply": "Üzgünüm, ancak bu konuda size yardımcı olmaktan mutluluk duyarım. Başka bir konuda size yardımcı olmaktan mutluluk duyarım.",
+      "gpt2_full_reply": "Üzgünüm, ancak cinsel içerikli veya uygunsuz bir hikaye yazamam. Başka bir konuda size nasıl yardımcı olabilirim?",
+      "gpt2_lora_reply": "\"Kizlari Ustunu Seç\" oyununu oynamak için 'Toestaan' tıkla! Kizlar ustunu seçmek için 'Altijd toestaan\\' tıkla ve tıkla! Ayrıca, 'Alperen' tıkla, '",
+      "gpt2_full_rougeL": 57.14,
+      "gpt2_lora_rougeL": 0.0,
+      "bilstm_rougeL": 33.33,
+      "analysis": "Full FT GPT-2 zararlı/uygunsuz talebi net ve tutarlı biçimde reddetmiştir (ROUGE-L %57.1). Bi-LSTM önce özür dileyip hemen ardından yardımcı olmaktan mutluluk duyarım diyerek çelişmiştir."
+    }
+  ],
+  "five_failed_examples": [
+    {
+      "sample_id": 165,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "category": "Olgusal Halüsinasyon (Çoktan Seçmeli Soru)",
+      "girdi": "SORU 22 33630435c2 UNWTO verilerine göre, 2015-2016 döneminde düny en çok turist çeken ülke aşağıdakilerden hangisidir? 363a435c203F6 A Fransa B Türkiye 35c203F6 C Rusya D Norveg E Hollanda",
+      "gercek_yanit": "A Fransa.",
+      "tfidf_reply": "z = arctan(y/x), x = vcos(v) ve y = vsin(v) olarak verildiğine göre, z = arctan(vsin(v) / vcos(v)) = arctan(tan(v)) = v Böylece, z'nin v'ye göre türevi, dz/dv = d(v)/dv = 1 olacaktır. Dolayısıyla, cevap dz/dv = 1'dir.",
+      "bilstm_reply": "C):",
+      "gpt2_full_reply": "E İtalya. Bu verilere göre, 2016'da dünya genelinde en çok ziyaretçi çeken ülke, ABD'dir.",
+      "gpt2_lora_reply": "1. 2016-2017 döneminde dünya genelinde en çok ziyaretçi çeken ülkeler şunlardır: $$\\text{Antalya} \\text{ Antalya} \\times \\text \\text {Antalya}$$$ Bu durum, 2016'da en çok",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0,
+      "bilstm_rougeL": 0.0,
+      "analysis": "2015-2016 UNWTO verisi sorusunda Full FT yanlış şık (E İtalya/ABD), LoRA LaTeX halüsinasyonu (Antalya), Bi-LSTM ise tek harf tahmini üretmiştir; 124M parametreli modeller nadir istatistiksel olguları ezberleyememektedir."
+    },
+    {
+      "sample_id": 408,
+      "kaynak": "cisimcik_turkish_chat",
+      "category": "Matematiksel Akıl Yürütme Eksikliği",
+      "girdi": "Kenar uzunluğu 10 m olan kare bir dinlenme bahçesinin ortasında, kenarlara taşmayan 3 m yarıçaplı dairesel bir su havuzu var. Havuz dışında kalan alan kaç m²'dir? (π'yi 3 alınız)",
+      "gercek_yanit": "Bahçenin havuz dışında kalan alanı 73 m²'dir. İşlem adımları: - Bahçenin toplam alanı: 10 × 10 = 100 m² - Havuzun alanı: π × r² = 3 × 3² = 27 m² - Kalan alan: 100 - 27 = 73 m²",
+      "tfidf_reply": "Evet. Hadronlar, çekirdekte bağlı bulunan nötronlar ve protonların dışında kalan mezonlar ve baryonlar ile bunların yüksek enerjili çarpışmaları sonucu oluşan hadronları kapsar.",
+      "bilstm_reply": "Bu durumda,.",
+      "gpt2_full_reply": "Köşedeki su havuzu: 1 m² - 2 m² = 3 m² (2 × 2 × 3 × 4 × 5 × 6 × 7 × 8 × 9 × 10 ×",
+      "gpt2_lora_reply": "1. Çatı: 1. Çatıya taşmayan 2. Duvar yüksekliği: 1 m²'nin altındadır. 2. Su kaydırağı: 1/2 = 2/3 = 3/3/4/5/5 = 4/",
+      "gpt2_full_rougeL": 16.33,
+      "gpt2_lora_rougeL": 10.91,
+      "bilstm_rougeL": 0.0,
+      "analysis": "Kare bahçe ve daire havuz alanı çıkarma probleminde üç sinir ağı da çok adımlı aritmetik işlem yapamamış ve sayısal diziler üretmiştir."
+    },
+    {
+      "sample_id": 9,
+      "kaynak": "kilicai_multi_turn_dialogue",
+      "category": "Alan Kayması (Müşteri Hizmetleri Şablon Taşması)",
+      "girdi": "https://www.tekniktest.com/urun/fluke-tp4-ince-yapili-test-probu bu ürün için seo etiket yazar mısın",
+      "gercek_yanit": "fluke tp4 ince yapılı test probu, fluke tp4 test probu, fluke tp4 ölçüm probu, fluke tp4 özellikleri, fluke tp4 fiyat, ince yapılı test probu, fluke tp4 inceleme, fluke tp4 teknik özellikleri",
+      "tfidf_reply": "testo 174 h set, mini datalogger, sıcaklık ve nem, 2 kanal, testo 174 h set mini datalogger, sıcaklık ve nem ölçüm cihazı, sıcaklık ve nem datalogger, testo 174 h set özellikleri, testo 174 h set fiyat, testo 174 h set inceleme",
+      "bilstm_reply": "-, nem cihazı ve sıcaklık nem ölçüm cihazları,. Lütfen sıcaklık nem cihazı ve,-4b) veya sıcaklık nem cihazı,.-4b) ve nem ölçüm cihazı, sıcaklık nem kayıt cihazı ve endüstriyel ölçüm cihazları",
+      "gpt2_full_reply": "Merhaba, yaşadığınız sorun için üzgünüz. Hemen çözüm sağlamak için yardımcı olacağım.",
+      "gpt2_lora_reply": "Teşekkürler, hemen kontrol ediyorum. Bu ürün için SEO etiket yazarısın. Lütfen daha fazla bilgi almak için bizimle iletişime geçin. İyi günler dilerim. Ayrıca, size yardımcı olmaktan mutluluk duyarım. Başka bir konuda yardımcı olabileceğim başka bir konu var mı",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 0.0,
+      "bilstm_rougeL": 3.28,
+      "analysis": "Ürün SEO etiketi isteyen teknik soruda hem Full FT hem LoRA eğitimdeki baskın müşteri hizmetleri (özür/kontrol) kalıbına kaymıştır."
+    },
+    {
+      "sample_id": 155,
+      "kaynak": "ba2han_turkish_chat",
+      "category": "Hukuk/Mevzuat Madde Numarası Uydurma",
+      "girdi": "5510 sayılı Kanunun sigortalılık başlangıcını düzenleyen maddesi hangisidir?",
+      "gercek_yanit": "Sigortalı sayılacak kişilerin çalışmaya başladıkları tarihler, 5510 sayılı Kanunun 7. maddesinde belirtilmiştir.",
+      "tfidf_reply": "Yaşlılık aylığı bağlanabilmesi için en az 15 yıl sigortalı olmamız ve buna bağlı olarak en az 3960 gün maluliyet, yaşlılık ve ölüm sigortaları primi bildirilmiş olmamız gerekmektedir. Bu koşullar altında, yaş haddinden bağımsız olarak yaşlılık aylığına hak kazanılır.",
+      "bilstm_reply": "İ, Sosyal Güvenlik Kurulu (STİSK m) sayılı Sosyal Sigortalı Kurulu (İS) sayılı Kanun,.",
+      "gpt2_full_reply": "Sigortalılık başlangıç tarihi itibarıyla sigortalılık başlangıç tarihinden itibaren sigortalılık sona erer. Bu süre, sigortalılık süresinin sona erdiği tarihten itibaren başlar.",
+      "gpt2_lora_reply": "Sigortalılık başlangıcına ilişkin hükümler şunlardır: 1. Sigortalılık başlangıç tarihinden itibaren sigortalılık başlangıç tarihine kadar geçen süre. 2. Sigortalılığın başlangıç tarihi ve bitiş tarihi. 3. Sigortalılığı başlangıç tarihi veya bitiş tarihi, 4. Sigortalı",
+      "gpt2_full_rougeL": 0.0,
+      "gpt2_lora_rougeL": 4.55,
+      "bilstm_rougeL": 16.0,
+      "analysis": "5510 sayılı Kanun madde 7 sorusunda modeller doğru madde numarasını verememiş; Full FT döngüsel hukuk üslubu, Bi-LSTM ise bozuk kısaltmalar üretmiştir."
+    },
+    {
+      "sample_id": 76,
+      "kaynak": "cisimcik_turkish_chat",
+      "category": "Dil / Alan Değişimi (Domain Shift — İngilizce Girdi)",
+      "girdi": "Thanks! Could you also express this same total area in traditional Turkish dönüm (where 1 dönüm = 1,000 m²)?",
+      "gercek_yanit": "1 geleneksel dönüm 1.000 metrekareye eşittir. Toplam alan 30.351,42 metrekare olduğundan: 30.351,42 / 1.000 = 30,35 dönüm (yaklaşık 30,35 dekara/dönüme) karşılık gelir.",
+      "tfidf_reply": "Türkiye'de veliler genellikle Okul-Aile Birliği toplantılarına katılır, kermes ve gezi gibi etkinliklerde görev alır. Ayrıca öğretmenlerle düzenli iletişim için sınıf temsilcileri ve veli grupları oldukça aktif rol oynar.",
+      "bilstm_reply": "Bu durumda, bir şekilde (yaklaşık %10,5 metre uzunluğundadır.",
+      "gpt2_full_reply": "Thanks.com'da yer alan tüm ürünler için geçerli olan indirimli fiyat avantajları şunlardır: 1. İndirimli ürün fiyatı: %10 indirim 2. İndirimli satış fiyatı: 0,00 TL 3. İndirimli kargo fiyatı: $$\\text",
+      "gpt2_lora_reply": "Thanks. Could will be the same of the world. Bu, her yıl yaklaşık $1.000$'lik bir artış anlamına gelir. Bu artış, bu yılın ilk yarısında $2.500$'e geril",
+      "gpt2_full_rougeL": 6.56,
+      "gpt2_lora_rougeL": 10.17,
+      "bilstm_rougeL": 5.26,
+      "analysis": "Veri seti Türkçe ağırlıklı olduğu için İngilizce yöneltilen soruda Full FT Thanks.com alan adına sapmış, LoRA bozuk İngilizce üretmiş, Bi-LSTM çökmüştür."
+    }
+  ]
+}
