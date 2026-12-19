@@ -119,31 +119,41 @@ pip install -r requirements.txt
 
 ### 2. Tüm Boru Hattını Adım Adım Yeniden Çalıştırma (`seed=42`)
 ```powershell
-# 1) Veri temizleme, stratifiye 40k/5k/5k bölünme ve BPE 12k tokenizer eğitimi (yalnızca train.csv)
+# 1) 7 Hugging Face kaynağından bağlamı tam ham çiftleri derleme, sızıntısız grup-stratifiye bölme ve BPE 12k tokenizer eğitimi
+python -m src.build_dataset
 python -m src.preprocessing
 python -m src.tokenizer_train
+python -c "from src.preprocessing import compute_dataset_statistics; compute_dataset_statistics()"
 
-# 2) Ana modellerin eğitimi (yalnızca train.csv + val.csv)
-python -m src.train --model tfidf
-python -m src.train --model bilstm
-python -m src.train --model gpt2_full
-python -m src.train --model gpt2_lora
-
-# 3) Tutulan test kümesi değerlendirmesi (5,000 NLL + 500 stratifiye üretim)
-python -m src.evaluate
-
-# 4) Kontrollü deneyler ve ablasyon çalışmaları (yerel GPU veya notebooks/colab_run_experiments_and_ablation.ipynb ile Colab'da)
-python -m src.experiments
+# 2) Kontrollü deneyler (9 OFAT koşusu, kazanan ayar otomatik kaydedilir) ve ablasyon (4 Grup A + 5 Grup B, FrozenEOS dahil)
+python -m src.experiments --force
 python -m src.ablation
 
-# 5) Açıklanabilirlik (XAI) ve hata analizi
+# 3) Ana modellerin eğitimi (yalnızca train.csv + val.csv; LoRA otomatik olarak kontrollü deney kazananını kullanır)
+python -m src.train --model all
+
+# 4) Tutulan test kümesi değerlendirmesi (özdeş Beam=2 decoding, Word-PPL, BPC, ROUGE, BERTScore-F1, bootstrap anlamlılık)
+python -m src.evaluate
+
+# 5) Açıklanabilirlik (XAI — 6 bağlamı tam soru) ve hata analizi
 python -m src.explainability
-python -m src.error_analysis
+python -m src.error_analysis --export-only
+# (results/qualitative_evaluation_30.csv ve audited_error_cases.json denetlendikten sonra:)
+python -m src.error_analysis --finalize
 
 # 6) 13 adet 300 DPI Türkçe grafik üretimi ve rapor/sunum PDF derlemesi
 python -m src.generate_plots
 python report/build_reports.py
+
+# 7) Birim testleri (CI üzerinde de otomatik çalışır)
+pytest -v
 ```
+
+> **Google Colab GPU Tek Tık Yeniden Üretim:** Bilgisayardaki CPU/GPU kaynaklarını kullanmadan tüm boru hattını tek bir bulut GPU'da çalıştırmak için [`notebooks/colab_full_reproducible_pipeline.ipynb`](./notebooks/colab_full_reproducible_pipeline.ipynb) defterini açabilirsiniz.
+
+> **Öneri Belgesi & LaTeX Notu:** `proposal.tex` başlangıçta sıfırdan Transformer planlamıştı; veri hacmi/kalite ödünleşimi nedeniyle proje bilinçli olarak önceden eğitilmiş `redrussianarmy/gpt2-turkish-cased` ince ayarına (Full FT & LoRA) evrilmiştir. `report/final_report.tex` ve `report/final_presentation.tex` Overleaf uyumlu özlü özet kaynaklardır; tüm grafik ve tabloları içeren nihai PDF belgeleri `report/build_reports.py` ile dinamik olarak derlenir.
+
+> **Lisans:** Bu proje [MIT Lisansı](./LICENSE) ile lisanslanmıştır.
 
 ### 3. Etkileşimli Canlı Demo (CLI ve Web Arayüzü)
 ```powershell

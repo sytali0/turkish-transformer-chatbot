@@ -1,23 +1,25 @@
 # Deep Learning Course Project — Reproducible Dependencies
-# Tested on Python 3.12.16 | NVIDIA GeForce RTX 4060 Laptop GPU (8 GB VRAM, CUDA 12.6)
-# Install PyTorch CUDA build first:
+# Tested on Python 3.12 | PyTorch CUDA & CPU (CI)
+# Install PyTorch CUDA build first on GPU machines:
 #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
 
 torch>=2.6.0
 transformers>=4.46.0
-peft>=0.13.0
+peft>=0.15.0
 accelerate>=1.0.0
 datasets>=3.0.0
 tokenizers>=0.20.0
-scikit-learn>=1.6.0,<1.10.0
+scikit-learn>=1.6.0
 nltk>=3.9.0
 rouge-score>=0.1.2
+bert-score>=0.3.13
 pandas>=2.2.0
 numpy>=1.26.0
 scipy>=1.14.0
 matplotlib>=3.9.0
 seaborn>=0.13.0
 nbformat>=5.10.0
-nbconvert>=7.16.0,<7.18.0
+nbconvert>=7.16.0
 ipykernel>=6.29.0
 pymupdf>=1.24.0
+pytest>=8.0.0

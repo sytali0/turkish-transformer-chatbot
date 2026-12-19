@@ -1,6 +1,7 @@
 """
 PyTorch Dataset ve DataLoader Modülü (Ön-Tokenize Edilmiş Hızlı Boru Hattı).
-Seq2Seq Bi-LSTM (12k BPE) ve Turkish-GPT-2 (50k BPE) için veri hazırlığını yürütür.
+Seq2Seq Bi-LSTM (12k BPE, varsayılan max_len=96) ve Turkish-GPT-2 (50k BPE, varsayılan max_len=128)
+için düşük kesilme oranlı veri hazırlığını yürütür.
 """
 
 from __future__ import annotations
@@ -52,7 +53,7 @@ class TurkishBiLSTMDataset(Dataset):
         self,
         csv_file: str,
         tokenizer_file: str = "tokenizer/turkish_bpe_12k.json",
-        max_len: int = 48,
+        max_len: int = 96,
         subset_size: Optional[int] = None,
         seed: int = DEFAULT_SEED,
     ) -> None:
@@ -77,7 +78,6 @@ class TurkishBiLSTMDataset(Dataset):
             else ["unknown"] * len(df)
         )
 
-        # Toplu ön-tokenizasyon (Eğitim döngüsünde CPU darboğazını kaldırır)
         enc_batch = self.tokenizer.encode_batch(self.src_texts)
         dec_batch = self.tokenizer.encode_batch(self.tgt_texts)
 
@@ -127,7 +127,7 @@ class TurkishGPT2DialogueDataset(Dataset):
         self,
         csv_file: str,
         tokenizer,
-        max_len: int = 112,
+        max_len: int = 128,
         mask_prompt: bool = True,
         subset_size: Optional[int] = None,
         seed: int = DEFAULT_SEED,
@@ -171,7 +171,6 @@ class TurkishGPT2DialogueDataset(Dataset):
         for i, (p_ids, r_ids_raw) in enumerate(zip(prompt_enc, reply_enc)):
             r_ids = r_ids_raw + [eos_id]
             if len(p_ids) + len(r_ids) > max_len:
-                # Yanıt için yeterli bütçe bırakacak şekilde prompt'u kırp, kalan olursa yanıtı kes
                 reserve = min(len(r_ids), min_reply_budget)
                 max_p = max(4, max_len - reserve)
                 p_kept = p_ids[:max_p]
@@ -191,7 +190,6 @@ class TurkishGPT2DialogueDataset(Dataset):
             self.input_ids[i, :seq_len] = torch.tensor(full_ids, dtype=torch.long)
             self.attention_mask[i, :seq_len] = 1
 
-            # Doğrulama / adil kıyaslama için yanıt-odaklı eval_labels
             self.eval_labels[i, p_len:seq_len] = torch.tensor(r_kept, dtype=torch.long)
             if mask_prompt:
                 self.labels[i, p_len:seq_len] = torch.tensor(r_kept, dtype=torch.long)
@@ -225,7 +223,7 @@ def get_bilstm_loaders(
     val_csv: str = "data/val.csv",
     tokenizer_file: str = "tokenizer/turkish_bpe_12k.json",
     batch_size: int = 128,
-    max_len: int = 48,
+    max_len: int = 96,
     train_subset_size: Optional[int] = None,
     seed: int = DEFAULT_SEED,
 ) -> tuple[DataLoader, DataLoader]:
@@ -245,7 +243,7 @@ def get_gpt2_loaders(
     train_csv: str = "data/train.csv",
     val_csv: str = "data/val.csv",
     batch_size: int = 16,
-    max_len: int = 112,
+    max_len: int = 128,
     mask_prompt: bool = True,
     train_subset_size: Optional[int] = None,
     seed: int = DEFAULT_SEED,

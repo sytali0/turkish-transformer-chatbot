@@ -2,7 +2,10 @@
 Proje Modelleri:
 1. Klasik Baseline: TF-IDF + Kosinüs Benzerliği Getirme Tabanlı (Retrieval) Chatbot
 2. DL Baseline: Yapılandırılabilir 2 Katmanlı Seq2Seq (Bi-)LSTM + Bahdanau Attention
+   - Beam Search (num_beams=2) + no_repeat_ngram_size=3 + repetition_penalty ile GPT-2'ye özdeş decoding.
 3. DL Model 1 & 2 Yardımcıları: Full Fine-Tuned Turkish-GPT-2 ve LoRA / PEFT Turkish-GPT-2
+   - Düzeltme (v2): resize_token_embeddings sonrası yeni eklenen <eos> belirteci
+     PEFT `trainable_token_indices` ile eğitilebilir kılınarak LoRA'nın durmayı öğrenmesi sağlanır.
 """
 
 from __future__ import annotations
@@ -24,6 +27,18 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from src.utils import PROMPT_TEMPLATE, turkish_lower
 
 DEFAULT_GPT2_MODEL = "redrussianarmy/gpt2-turkish-cased"
+
+
+def _blocked_ngram_next_tokens(generated_ids: list[int], n: int) -> set[int]:
+    """no_repeat_ngram_size için bir sonraki adımda yasaklanacak token kümesini döndürür."""
+    if n <= 1 or len(generated_ids) < n - 1:
+        return set()
+    prefix = tuple(generated_ids[-(n - 1) :])
+    banned: set[int] = set()
+    for i in range(len(generated_ids) - n + 1):
+        if tuple(generated_ids[i : i + n - 1]) == prefix:
+            banned.add(generated_ids[i + n - 1])
+    return banned
 
 
 class TFIDFRetrievalChatbot:
@@ -136,7 +151,6 @@ class BahdanauAttention(nn.Module):
         scores = self.v_a(energy).squeeze(2)
 
         if mask is not None:
-            # FP16 taşmasını önlemek için dtype minimumu kullan (asla -1e9 değil)
             neg_inf = torch.finfo(scores.dtype).min
             scores = scores.masked_fill(mask == 0, neg_inf)
 
@@ -271,54 +285,81 @@ class Seq2SeqBiLSTM(nn.Module):
         self,
         src_ids: list[int],
         tokenizer,
-        max_len: int = 44,
-        min_len: int = 3,
-        repetition_penalty: float = 1.35,
+        max_len: int = 48,
+        min_len: int = 5,
+        num_beams: int = 2,
+        repetition_penalty: float = 1.2,
+        no_repeat_ngram_size: int = 3,
         device: str | torch.device = "cpu",
     ):
-        """Tek bir kullanıcı girdisi için yanıt üretir, gecikme (ms) ve dikkat matrisini döndürür."""
+        """Beam search + n-gram engeli + tekrar cezası ile yanıt üretir (GPT-2 decoding ile özdeş)."""
         self.eval()
-        if isinstance(device, torch.device) and device.type == "cuda":
+        dev = torch.device(device)
+        if dev.type == "cuda":
             torch.cuda.synchronize()
         start_time = time.perf_counter()
 
-        src_tensor = torch.tensor([src_ids], dtype=torch.long, device=device)
+        src_tensor = torch.tensor([src_ids], dtype=torch.long, device=dev)
         mask = src_tensor != self.pad_id
         encoder_outputs, hidden, cell = self.encoder(src_tensor)
-        input_step = torch.tensor([self.bos_id], dtype=torch.long, device=device)
+        bos_step = torch.tensor([self.bos_id], dtype=torch.long, device=dev)
 
-        generated_ids: list[int] = []
-        attn_rows = []
+        def _apply_constraints(logits_1d: torch.Tensor, seq_ids: list[int], step_idx: int) -> torch.Tensor:
+            out = logits_1d.clone()
+            if repetition_penalty != 1.0 and seq_ids:
+                for prev_id in set(seq_ids):
+                    val = out[prev_id]
+                    out[prev_id] = val * repetition_penalty if val < 0 else val / repetition_penalty
+            if no_repeat_ngram_size > 1:
+                for banned_id in _blocked_ngram_next_tokens(seq_ids, no_repeat_ngram_size):
+                    out[banned_id] = -1e4
+            if step_idx < min_len:
+                out[self.eos_id] = -1e4
+            out[self.pad_id] = -1e4
+            out[self.bos_id] = -1e4
+            return out
+
+        beams = [(0.0, [], False, hidden, cell, bos_step, [])]
         for step in range(max_len):
-            prediction, hidden, cell, attn_weights = self.decoder(
-                input_step, hidden, cell, encoder_outputs, mask
-            )
-            # Negatif logitlerde tekrar cezasını doğru yönde uygula
-            for prev_id in set(generated_ids[-6:]):
-                val = prediction[0, prev_id]
-                prediction[0, prev_id] = val * repetition_penalty if val < 0 else val / repetition_penalty
+            candidates = []
+            all_ended = True
+            for score, seq_ids, ended, h_s, c_s, inp_s, attn_rows in beams:
+                if ended:
+                    candidates.append((score, seq_ids, True, h_s, c_s, inp_s, attn_rows))
+                    continue
+                all_ended = False
+                pred, next_h, next_c, attn_w = self.decoder(inp_s, h_s, c_s, encoder_outputs, mask)
+                adj_logits = _apply_constraints(pred[0], seq_ids, step)
+                log_probs = F.log_softmax(adj_logits, dim=-1)
+                k = max(1, num_beams)
+                topk_lp, topk_idx = torch.topk(log_probs, k=k)
+                attn_np = attn_w.squeeze(0).detach().cpu().numpy() if attn_w is not None else None
 
-            if step < min_len:
-                prediction[0, self.eos_id] = -1e4
-            prediction[0, self.pad_id] = -1e4
-            prediction[0, self.bos_id] = -1e4
+                for lp, tok_t in zip(topk_lp.tolist(), topk_idx.tolist()):
+                    new_rows = attn_rows + ([attn_np] if (attn_np is not None and tok_t != self.eos_id) else [])
+                    if tok_t == self.eos_id or tok_t == self.pad_id:
+                        candidates.append((score + lp, seq_ids, True, next_h, next_c, inp_s, new_rows))
+                    else:
+                        next_inp = torch.tensor([tok_t], dtype=torch.long, device=dev)
+                        candidates.append((score + lp, seq_ids + [tok_t], False, next_h, next_c, next_inp, new_rows))
 
-            top1 = int(prediction.argmax(1).item())
-            if top1 == self.eos_id or top1 == self.pad_id:
+            if all_ended:
                 break
-            generated_ids.append(top1)
-            if attn_weights is not None:
-                attn_rows.append(attn_weights.squeeze(0).detach().cpu().numpy())
-            input_step = torch.tensor([top1], dtype=torch.long, device=device)
+            candidates.sort(key=lambda item: item[0] / max(1, len(item[1])), reverse=True)
+            beams = candidates[: max(1, num_beams)]
 
-        if isinstance(device, torch.device) and device.type == "cuda":
+        best_beam = max(beams, key=lambda item: item[0] / max(1, len(item[1])))
+        generated_ids = best_beam[1]
+        best_attn_rows = best_beam[6]
+
+        if dev.type == "cuda":
             torch.cuda.synchronize()
         latency_ms = (time.perf_counter() - start_time) * 1000.0
         reply_text = tokenizer.decode(generated_ids).strip()
 
         src_tokens = [tokenizer.id_to_token(tid) or "[UNK]" for tid in src_ids]
         gen_tokens = [tokenizer.id_to_token(tid) or "[UNK]" for tid in generated_ids]
-        attn_matrix = np.stack(attn_rows, axis=0) if attn_rows else None
+        attn_matrix = np.stack(best_attn_rows, axis=0) if best_attn_rows else None
         return reply_text, round(latency_ms, 2), attn_matrix, src_tokens, gen_tokens
 
 
@@ -329,20 +370,37 @@ def create_lora_gpt2(
     lora_dropout: float = 0.05,
     target_modules: tuple[str, ...] = ("c_attn", "c_proj"),
     vocab_size: Optional[int] = None,
+    train_new_tokens: bool = True,
+    base_model=None,
 ):
-    """Turkish-GPT-2 üzerinde LoRA / PEFT modeli oluşturur."""
-    base_model = AutoModelForCausalLM.from_pretrained(model_name)
-    if vocab_size is not None and vocab_size > base_model.config.vocab_size:
+    """Turkish-GPT-2 üzerinde LoRA/PEFT modeli oluşturur; eklenen EOS token'ını eğitilebilir kılar."""
+    if base_model is None:
+        base_model = AutoModelForCausalLM.from_pretrained(model_name)
+
+    orig_vocab_size = int(base_model.config.vocab_size)
+    new_token_ids: list[int] = []
+    if vocab_size is not None and vocab_size > orig_vocab_size:
         base_model.resize_token_embeddings(vocab_size)
-    lora_config = LoraConfig(
-        task_type=TaskType.CAUSAL_LM,
-        r=lora_r,
-        lora_alpha=lora_alpha,
-        target_modules=list(target_modules),
-        lora_dropout=lora_dropout,
-        bias="none",
-        fan_in_fan_out=True,
-    )
+        new_token_ids = list(range(orig_vocab_size, vocab_size))
+        base_model.config.vocab_size = vocab_size
+
+    if getattr(base_model.config, "eos_token_id", None) is not None:
+        base_model.config.pad_token_id = base_model.config.eos_token_id
+
+    lora_kwargs = {
+        "task_type": TaskType.CAUSAL_LM,
+        "r": lora_r,
+        "lora_alpha": lora_alpha,
+        "target_modules": list(target_modules),
+        "lora_dropout": lora_dropout,
+        "bias": "none",
+        "fan_in_fan_out": True,
+    }
+    if train_new_tokens and new_token_ids:
+        # GPT-2 girdi gömme katmanı `wte`, `lm_head` ile ağırlık paylaşır (tied weights).
+        lora_kwargs["trainable_token_indices"] = {"wte": new_token_ids}
+
+    lora_config = LoraConfig(**lora_kwargs)
     return get_peft_model(base_model, lora_config)
 
 
@@ -366,6 +424,8 @@ def load_gpt2_checkpoint(
         )
         if len(tokenizer) > base_model.config.vocab_size:
             base_model.resize_token_embeddings(len(tokenizer))
+            base_model.config.vocab_size = len(tokenizer)
+        base_model.config.pad_token_id = tokenizer.eos_token_id
         model = PeftModel.from_pretrained(base_model, model_path).merge_and_unload()
     else:
         model = AutoModelForCausalLM.from_pretrained(
@@ -373,6 +433,8 @@ def load_gpt2_checkpoint(
         )
         if len(tokenizer) > model.config.vocab_size:
             model.resize_token_embeddings(len(tokenizer))
+            model.config.vocab_size = len(tokenizer)
+        model.config.pad_token_id = tokenizer.eos_token_id
 
     model = model.to(device)
     if device.type == "cuda":
@@ -395,10 +457,11 @@ def generate_gpt2_reply(
     top_p: float = 0.9,
     repetition_penalty: float = 1.2,
     no_repeat_ngram_size: int = 3,
+    prompt_max_length: int = 80,
 ) -> tuple[str, float]:
     """Eğitimle birebir aynı şablonda GPT-2 yanıtı üretir (EOS yasağı olmadan)."""
     prompt = PROMPT_TEMPLATE.format(girdi=question.strip())
-    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=72).to(device)
+    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=prompt_max_length).to(device)
 
     gen_kwargs = {
         "input_ids": inputs["input_ids"],
@@ -427,5 +490,5 @@ def generate_gpt2_reply(
 
     reply_ids = gen_ids[0][inputs["input_ids"].shape[1] :]
     reply = tokenizer.decode(reply_ids, skip_special_tokens=True)
-    reply = reply.split("\n")[0].split("Kullanıcı:")[0].strip()
+    reply = reply.lstrip("\r\n ").split("\n")[0].split("Kullanıcı:")[0].strip()
     return reply, round(lat_ms, 2)

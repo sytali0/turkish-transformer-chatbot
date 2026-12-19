@@ -1,15 +1,16 @@
 """
-Zorunlu Hata Analizi (Yönerge Bölüm 14) ve Şeffaf Niteliksel Değerlendirme Modülü.
+Hata Analizi ve Şeffaf Niteliksel Değerlendirme Modülü.
 `results/test_predictions.csv` (500 gerçek test tahmini) üzerinde:
   1. Girdi uzunluğu gruplarına (Kısa / Orta / Uzun) göre performans kırılımı
   2. Veri kaynağı / alan (domain) bazında performans kırılımı
-  3. Tekrar döngüsü, aşırı kısa yanıt ve uzunluk oranı hata istatistikleri
+  3. Tekrar döngüsü, düzgün noktalama bitişi, aşırı kısa yanıt ve uzunluk oranı hata istatistikleri
   4. Gerçek 5 Başarılı + 5 Başarısız test örneği seçimi ve kök-neden sınıflandırması
   5. Denetlenebilir 30 diyalogluk nitel değerlendirme tablosunun özeti
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 
@@ -21,6 +22,7 @@ from src.utils import (
     SOURCE_METADATA,
     compute_generation_metrics,
     configure_utf8_stdio,
+    ends_with_punctuation,
     has_repeated_bigram,
 )
 
@@ -57,12 +59,16 @@ def compute_quantitative_error_breakdown(preds: pd.DataFrame) -> dict:
         for mk in MODEL_KEYS:
             hyps = sub[f"{mk}_reply"].fillna("").astype(str).tolist()
             gm = compute_generation_metrics(refs, hyps)
-            bucket_stats["models"][mk] = {
+            entry = {
                 "rougeL": gm["rougeL"],
                 "token_f1": gm["token_f1"],
                 "distinct2": gm["distinct2"],
                 "bigram_repeat_rate_pct": gm["bigram_repeat_rate_pct"],
+                "ends_with_punct_pct": gm["ends_with_punct_pct"],
             }
+            if f"{mk}_bertscore_f1" in sub.columns:
+                entry["bertscore_f1"] = round(float(sub[f"{mk}_bertscore_f1"].astype(float).mean()), 2)
+            bucket_stats["models"][mk] = entry
         by_length[bucket] = bucket_stats
 
     by_source = {}
@@ -73,11 +79,15 @@ def compute_quantitative_error_breakdown(preds: pd.DataFrame) -> dict:
         for mk in MODEL_KEYS:
             hyps = sub[f"{mk}_reply"].fillna("").astype(str).tolist()
             gm = compute_generation_metrics(refs, hyps)
-            src_stats["models"][mk] = {
+            entry = {
                 "rougeL": gm["rougeL"],
                 "token_f1": gm["token_f1"],
                 "distinct2": gm["distinct2"],
+                "ends_with_punct_pct": gm["ends_with_punct_pct"],
             }
+            if f"{mk}_bertscore_f1" in sub.columns:
+                entry["bertscore_f1"] = round(float(sub[f"{mk}_bertscore_f1"].astype(float).mean()), 2)
+            src_stats["models"][mk] = entry
         by_source[src_key] = src_stats
 
     error_taxonomy = {}
@@ -86,12 +96,14 @@ def compute_quantitative_error_breakdown(preds: pd.DataFrame) -> dict:
         word_lens = [len(h.split()) for h in hyps]
         ref_mean = float(preds["target_words"].mean())
         repeat_cnt = sum(1 for h in hyps if has_repeated_bigram(h))
+        punct_cnt = sum(1 for h in hyps if ends_with_punctuation(h))
         short_cnt = sum(1 for wl in word_lens if wl < 4)
         zero_rl = sum(1 for v in preds[f"{mk}_rougeL"] if float(v) == 0.0)
         n = len(preds)
         error_taxonomy[mk] = {
             "display_name": MODEL_LABELS[mk],
             "bigram_repeat_rate_pct": round(repeat_cnt / n * 100.0, 2),
+            "ends_with_punct_pct": round(punct_cnt / n * 100.0, 2),
             "too_short_lt4_words_pct": round(short_cnt / n * 100.0, 2),
             "zero_rougeL_rate_pct": round(zero_rl / n * 100.0, 2),
             "avg_length_ratio_vs_ref": round((sum(word_lens) / n) / max(1e-6, ref_mean), 2),
@@ -105,15 +117,18 @@ def compute_quantitative_error_breakdown(preds: pd.DataFrame) -> dict:
     }
 
 
-def export_audit_candidates(preds_csv: str = "results/test_predictions.csv", seed: int = DEFAULT_SEED) -> dict:
-    """500 gerçek test tahmininden kırılımları, aday başarılı/başarısız örnekleri ve 30 niteliksel diyaloğu çıkarır."""
+def export_audit_candidates(
+    preds_csv: str = "results/test_predictions.csv",
+    seed: int = DEFAULT_SEED,
+    overwrite_qual: bool = False,
+) -> dict:
+    """Test tahminlerinden kırılımları, aday başarılı/başarısız örnekleri ve 30 niteliksel diyaloğu çıkarır."""
     configure_utf8_stdio()
     preds = pd.read_csv(preds_csv)
     breakdown = compute_quantitative_error_breakdown(preds)
 
-    # 30 stratejik örnek (henüz puanlanmamışsa şablon CSV oluştur)
     qual_path = "results/qualitative_evaluation_30.csv"
-    if not os.path.exists(qual_path):
+    if overwrite_qual or not os.path.exists(qual_path):
         sub30 = select_stratified_subset(preds, n=30, seed=seed)
         rows = []
         for idx, r in sub30.iterrows():
@@ -133,17 +148,22 @@ def export_audit_candidates(preds_csv: str = "results/test_predictions.csv", see
             })
         pd.DataFrame(rows).to_csv(qual_path, index=False, encoding="utf-8-sig")
 
-    # Başarılı ve başarısız adayları inceleme için dışa aktar
+    cols = [
+        "sample_id", "kaynak", "girdi", "yanit",
+        "bilstm_reply", "gpt2_full_reply", "gpt2_lora_reply",
+        "bilstm_rougeL", "gpt2_full_rougeL", "gpt2_lora_rougeL",
+    ]
     success_cands = preds.sort_values(by=["gpt2_full_rougeL", "gpt2_lora_rougeL"], ascending=False).head(15)
     fail_cands = preds.sort_values(by=["gpt2_full_rougeL", "bilstm_rougeL"], ascending=True).head(25)
 
     out_cands = {
         "quantitative_breakdown": breakdown,
-        "top_success_candidates": success_cands[["sample_id", "kaynak", "girdi", "yanit", "bilstm_reply", "gpt2_full_reply", "gpt2_lora_reply", "gpt2_full_rougeL", "gpt2_lora_rougeL"]].to_dict(orient="records"),
-        "top_failure_candidates": fail_cands[["sample_id", "kaynak", "girdi", "yanit", "bilstm_reply", "gpt2_full_reply", "gpt2_lora_reply", "gpt2_full_rougeL", "gpt2_lora_rougeL"]].to_dict(orient="records"),
+        "top_success_candidates": success_cands[cols].to_dict(orient="records"),
+        "top_failure_candidates": fail_cands[cols].to_dict(orient="records"),
     }
     with open("results/error_candidates.json", "w", encoding="utf-8") as f:
         json.dump(out_cands, f, ensure_ascii=False, indent=2)
+    print("✔ Aday hata analizi dosyaları oluşturuldu: results/error_candidates.json & results/qualitative_evaluation_30.csv")
     return out_cands
 
 
@@ -190,8 +210,22 @@ def finalize_error_analysis(
     return summary
 
 
-if __name__ == "__main__":
-    if os.path.exists("results/audited_error_cases.json") and os.path.exists("results/qualitative_evaluation_30.csv"):
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Hata analizi dışa aktarma ve kesinleştirme.")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--export-only", action="store_true", help="Taze aday ve 30 diyalog şablonu üret.")
+    group.add_argument("--finalize", action="store_true", help="Denetlenmiş puanları ve vakaları birleştir.")
+    args = parser.parse_args()
+
+    if args.export_only:
+        export_audit_candidates(overwrite_qual=True)
+    elif args.finalize:
+        finalize_error_analysis()
+    elif os.path.exists("results/audited_error_cases.json") and os.path.exists("results/qualitative_evaluation_30.csv"):
         finalize_error_analysis()
     else:
         export_audit_candidates()
+
+
+if __name__ == "__main__":
+    main()

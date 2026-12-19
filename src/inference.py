@@ -3,7 +3,7 @@
   - Klasik Baseline : TF-IDF + Kosinüs Benzerliği Retrieval
   - DL Baseline     : 2-Katmanlı Seq2Seq Bi-LSTM + Bahdanau Attention
   - Model 1         : Full Fine-Tuned Turkish-GPT-2 (~124.4M)
-  - Model 2         : LoRA / PEFT Turkish-GPT-2 (r=16, alpha=32)
+  - Model 2         : LoRA / PEFT Turkish-GPT-2 (trainable EOS, merge_and_unload)
 """
 
 from __future__ import annotations
@@ -35,7 +35,16 @@ def load_summary_badges(summary_path: str = "results/test_evaluation_summary.jso
 
 def load_all_models(device: torch.device) -> dict:
     """Kayıtlı tüm modelleri belleğe yükler; eksik checkpoint varsa anlaşılır uyarı verir."""
-    bundle = {"device": device, "tfidf": None, "bilstm": None, "bpe_tok": None, "gpt2_full": None, "gpt2_lora": None, "gpt2_tok": None}
+    bundle = {
+        "device": device,
+        "tfidf": None,
+        "bilstm": None,
+        "bpe_tok": None,
+        "bilstm_max_len": 96,
+        "gpt2_full": None,
+        "gpt2_lora": None,
+        "gpt2_tok": None,
+    }
 
     tfidf_ckpt = "checkpoints/tfidf_baseline.pkl"
     if os.path.exists(tfidf_ckpt):
@@ -49,6 +58,7 @@ def load_all_models(device: torch.device) -> dict:
         if os.path.exists("results/bilstm_train_history.json"):
             with open("results/bilstm_train_history.json", "r", encoding="utf-8") as f:
                 cfg = json.load(f).get("config", {})
+        bundle["bilstm_max_len"] = int(cfg.get("max_len", 96))
         bilstm = Seq2SeqBiLSTM(
             vocab_size=bpe_tok.get_vocab_size(),
             embed_dim=cfg.get("embed_dim", 256),
@@ -61,7 +71,7 @@ def load_all_models(device: torch.device) -> dict:
             bidirectional=cfg.get("bidirectional", True),
             use_attention=cfg.get("use_attention", True),
         ).to(device)
-        bilstm.load_state_dict(torch.load(bilstm_ckpt, map_location=device))
+        bilstm.load_state_dict(torch.load(bilstm_ckpt, map_location=device, weights_only=True))
         bilstm.eval()
         bundle["bilstm"] = bilstm
         bundle["bpe_tok"] = bpe_tok
@@ -79,7 +89,6 @@ def load_all_models(device: torch.device) -> dict:
         if bundle["gpt2_tok"] is None:
             bundle["gpt2_tok"] = gpt2_tok
 
-    # CUDA Warmup
     if device.type == "cuda":
         if bundle["gpt2_full"] is not None:
             _ = generate_gpt2_reply(bundle["gpt2_full"], bundle["gpt2_tok"], "Merhaba", device, max_new_tokens=8)
@@ -106,8 +115,18 @@ def ask_all_models(question: str, bundle: dict, do_sample: bool = False) -> dict
 
     if bundle["bilstm"] is not None and bundle["bpe_tok"] is not None:
         tok = bundle["bpe_tok"]
-        enc_ids = [tok.token_to_id("[BOS]")] + tok.encode(question).ids[:46] + [tok.token_to_id("[EOS]")]
-        rep, lat, _, _, _ = bundle["bilstm"].generate_reply(enc_ids, tok, max_len=44, device=device)
+        b_max = int(bundle.get("bilstm_max_len", 96))
+        enc_ids = [tok.token_to_id("[BOS]")] + tok.encode(question).ids[: b_max - 2] + [tok.token_to_id("[EOS]")]
+        rep, lat, _, _, _ = bundle["bilstm"].generate_reply(
+            enc_ids,
+            tok,
+            max_len=48,
+            min_len=5,
+            num_beams=2,
+            repetition_penalty=1.2,
+            no_repeat_ngram_size=3,
+            device=device,
+        )
         out["bilstm"] = {"reply": rep, "latency_ms": lat}
     else:
         out["bilstm"] = {"reply": "(Model eğitilmedi: python -m src.train --model bilstm)", "latency_ms": 0.0}

@@ -1,15 +1,15 @@
 """
-4 Modeli Yan Yana Kıyaslayan Canlı Web Arayüzü (http://localhost:7860).
+4 Modeli Yan Yana Kıyaslayan Çok İş Parçacıklı Canlı Web Arayüzü (http://localhost:7860).
 Rozet metriklerini doğrudan `results/test_evaluation_summary.json` dosyasından dinamik okur.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import threading
 import webbrowser
-from http.server import BaseHTTPRequestHandler, HTTPServer
-
-import torch
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from src.inference import ask_all_models, load_all_models, load_summary_badges
 from src.utils import configure_utf8_stdio
@@ -77,13 +77,13 @@ def build_html_page(models: dict) -> str:
   </div>
   <div class="input-box">
     <div class="row">
-      <input id="qIn" type="text" placeholder="Türkçe sorunuzu yazın..." value="Faturamda ödeme hatası görünüyor, ne yapmalıyım?" onkeydown="if(event.key==='Enter') askModels()" />
+      <input id="qIn" type="text" placeholder="Türkçe sorunuzu yazın..." value="Kargom 5 gündür teslim edilmedi, ne yapmalıyım?" onkeydown="if(event.key==='Enter') askModels()" />
       <button id="btn" onclick="askModels()">4 Modele Sor</button>
     </div>
     <div class="chips">
+      <span class="chip" onclick="setQ(this.innerText)">Kargom 5 gündür teslim edilmedi, ne yapmalıyım?</span>
       <span class="chip" onclick="setQ(this.innerText)">Faturamda ödeme hatası görünüyor, ne yapmalıyım?</span>
-      <span class="chip" onclick="setQ(this.innerText)">Online sipariş verip mağazadan teslim alabilir miyim?</span>
-      <span class="chip" onclick="setQ(this.innerText)">Sayıştay'ın denetim görevlerini kısaca anlatır mısınız?</span>
+      <span class="chip" onclick="setQ(this.innerText)">Lale Devri hangi yıllar arasında ve hangi antlaşma ile başlamıştır?</span>
       <span class="chip" onclick="setQ(this.innerText)">Günde kaç saat uyumak sağlıklıdır?</span>
     </div>
   </div>
@@ -124,10 +124,13 @@ async function askModels() {{
   try {{
     const res = await fetch('/api/ask', {{ method:'POST', headers:{{'Content-Type':'application/json'}}, body:JSON.stringify({{question:q}}) }});
     const d = await res.json();
+    if (!res.ok) {{ throw new Error(d.error || ('HTTP ' + res.status)); }}
     document.getElementById('r1').innerText = d.gpt2_full.reply; document.getElementById('l1').innerText = d.gpt2_full.latency_ms + ' ms';
     document.getElementById('r2').innerText = d.gpt2_lora.reply; document.getElementById('l2').innerText = d.gpt2_lora.latency_ms + ' ms';
     document.getElementById('r3').innerText = d.bilstm.reply;    document.getElementById('l3').innerText = d.bilstm.latency_ms + ' ms';
     document.getElementById('r4').innerText = d.tfidf.reply;     document.getElementById('l4').innerText = d.tfidf.latency_ms + ' ms';
+  }} catch (err) {{
+    document.getElementById('r1').innerText = 'Hata: ' + err.message;
   }} finally {{ btn.disabled = false; btn.innerText = '4 Modele Sor'; }}
 }}
 </script>
@@ -135,41 +138,85 @@ async function askModels() {{
 </html>"""
 
 
-def run_web_server(port: int = 7860) -> None:
-    configure_utf8_stdio()
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    bundle = load_all_models(device)
-    html_bytes = build_html_page(load_summary_badges()).encode("utf-8")
+def create_web_server(
+    bundle: dict,
+    models_badges: dict | None = None,
+    port: int = 7860,
+    ask_fn=None,
+) -> ThreadingHTTPServer:
+    """Test edilebilir çok iş parçacıklı HTTP sunucu örneği döndürür."""
+    html_bytes = build_html_page(models_badges or {}).encode("utf-8")
+    infer_lock = threading.Lock()
+    caller = ask_fn or ask_all_models
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, fmt, *args):
             pass
 
-        def do_GET(self):
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+        def _send_json(self, status: int, payload: dict) -> None:
+            raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+            self.send_response(status)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
-            self.wfile.write(html_bytes)
+            self.wfile.write(raw)
+
+        def do_GET(self):
+            if self.path == "/health":
+                self._send_json(200, {"status": "ok"})
+                return
+            if self.path in ("/", "/index.html"):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(html_bytes)))
+                self.end_headers()
+                self.wfile.write(html_bytes)
+                return
+            self._send_json(404, {"error": "Not Found"})
 
         def do_POST(self):
-            if self.path == "/api/ask":
-                length = int(self.headers.get("Content-Length", 0))
-                body = json.loads(self.rfile.read(length).decode("utf-8"))
-                res = ask_all_models(body.get("question", ""), bundle)
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.end_headers()
-                self.wfile.write(json.dumps(res, ensure_ascii=False).encode("utf-8"))
+            if self.path != "/api/ask":
+                self._send_json(404, {"error": "Not Found"})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length <= 0:
+                    raise ValueError("Boş istek gövdesi.")
+                raw_body = self.rfile.read(length).decode("utf-8")
+                body = json.loads(raw_body)
+                if not isinstance(body, dict) or not str(body.get("question", "")).strip():
+                    raise ValueError("'question' alanı boş olamaz.")
+            except (ValueError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                self._send_json(400, {"error": f"Geçersiz JSON isteği: {exc}"})
+                return
 
-    server = HTTPServer(("127.0.0.1", port), Handler)
+            with infer_lock:
+                res = caller(str(body["question"]).strip(), bundle)
+            self._send_json(200, res)
+
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+def run_web_server(port: int = 7860, open_browser: bool = True) -> None:
+    import torch
+
+    configure_utf8_stdio()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    bundle = load_all_models(device)
+    server = create_web_server(bundle, models_badges=load_summary_badges(), port=port)
     url = f"http://localhost:{port}"
     print(f"Web arayüzü hazır: {url}")
-    try:
-        webbrowser.open(url)
-    except Exception:
-        pass
+    if open_browser:
+        try:
+            webbrowser.open(url)
+        except Exception:
+            pass
     server.serve_forever()
 
 
 if __name__ == "__main__":
-    run_web_server()
+    parser = argparse.ArgumentParser(description="4 Model Karşılaştırmalı Web Arayüzü")
+    parser.add_argument("--port", type=int, default=7860)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    run_web_server(port=args.port, open_browser=not args.no_browser)
