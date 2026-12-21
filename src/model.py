@@ -397,8 +397,9 @@ def create_lora_gpt2(
         "fan_in_fan_out": True,
     }
     if train_new_tokens and new_token_ids:
-        # GPT-2 girdi gömme katmanı `wte`, `lm_head` ile ağırlık paylaşır (tied weights).
-        lora_kwargs["trainable_token_indices"] = {"wte": new_token_ids}
+        # Düz liste verildiğinde PEFT otomatik olarak modelin girdi gömme katmanını (`wte`) hedefler;
+        # GPT-2'de `wte` ve `lm_head` ağırlık paylaşımı (weight tying) ile bağlıdır.
+        lora_kwargs["trainable_token_indices"] = new_token_ids
 
     lora_config = LoraConfig(**lora_kwargs)
     return get_peft_model(base_model, lora_config)

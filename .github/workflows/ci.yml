@@ -29,4 +29,4 @@ jobs:
         run: python -m compileall -q src report tests
 
       - name: Run pytest suite
-        run: pytest -v
+        run: python -m pytest -v

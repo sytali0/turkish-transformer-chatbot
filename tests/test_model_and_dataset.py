@@ -80,8 +80,10 @@ def test_lora_gpt2_trainable_eos_persists_through_save_load_merge():
     )
 
     # Gerçek gradyan adımıyla yeni EOS satırının (64) güncellenip save/load/merge sonrası korunduğunu doğrula
+    # (PEFT TrainableTokensWrapper.weight dondurulmuş taban tensörü döndürebildiğinden forward ile okunur.)
+    eos_idx = torch.tensor([64], dtype=torch.long)
     with torch.no_grad():
-        orig_eos_row = base.transformer.wte.weight[64].detach().clone()
+        orig_eos_row = peft_model.get_input_embeddings()(eos_idx).detach().clone().squeeze(0)
 
     opt = torch.optim.SGD([p for p in peft_model.parameters() if p.requires_grad], lr=5.0)
     inp = torch.tensor([[1, 2, 3, 64]], dtype=torch.long)
@@ -89,9 +91,8 @@ def test_lora_gpt2_trainable_eos_persists_through_save_load_merge():
     out.loss.backward()
     opt.step()
 
-    # Güncellenen EOS satırını kaydetmeden önce yakala
     with torch.no_grad():
-        expected_eos = peft_model.get_input_embeddings().weight[64].detach().clone()
+        expected_eos = peft_model.get_input_embeddings()(eos_idx).detach().clone().squeeze(0)
     assert not torch.allclose(expected_eos, orig_eos_row, atol=1e-6), "EOS embedding did not update during training!"
 
     with tempfile.TemporaryDirectory() as tmpdir:
