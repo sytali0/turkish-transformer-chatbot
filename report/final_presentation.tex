@@ -9,24 +9,18 @@
 \date{2026--2027}
 \begin{document}
 \begin{frame}\titlepage\end{frame}
-\begin{frame}{Deneysel Özet}
+\begin{frame}{Deneysel Özet (50,000 Diyalog Çifti)}
 \begin{itemize}
-\item TF-IDF ROUGE-L: \%18.68 (4.56 ms)
-\item Seq2Seq Bi-LSTM Word-PPL: 5366.02 | BPC: 1.6110
-\item Full FT GPT-2 Word-PPL: 154.19 | BPC: 0.9386 | ROUGE-L: \%16.70
-\item LoRA GPT-2 (\%1.29 param) Word-PPL: 401.22 | Gen Gap: -0.0196
+\item TF-IDF Arama: ROUGE-L=\%18.68 (4.6 ms)
+\item Seq2Seq Bi-LSTM: Word-PPL=5366.0 | ROUGE-L=\%15.61
+\item Full FT GPT-2: Word-PPL=154.2 | ROUGE-L=\%16.70 | Akıcılık=4.00/5
+\item LoRA GPT-2 (\%1.29): Word-PPL=401.2 | \%26.4 daha az bellek
 \end{itemize}
 \end{frame}
-\begin{frame}{Canlı Demo Ekran Görüntüleri (4 Model Yan Yana)}
+\begin{frame}{Hangi Modeli Seçmeliyiz?}
 \begin{itemize}
-\item Müşteri Hizmetleri Sorgusu (\texttt{figures/14\_live\_demo\_customer\_service.png}): Full FT net ve aksiyon odaklı yanıt üretirken LoRA tekrar döngüsüne girmektedir.
-\item Tarihsel Bilgi Sorgusu (\texttt{figures/15\_live\_demo\_general\_knowledge.png}): Full FT GPT-2 (1718 Pasarofça $\to$ 1730) tam doğru yanıt vermiş, LoRA 1876/Abdülhamid halüsinasyonu üretmiş, Bi-LSTM tarih hatası yapmıştır.
-\end{itemize}
-\end{frame}
-\begin{frame}{Karar Matrisi: Hangi Model Seçilmeli?}
-\begin{itemize}
-\item Kalite, Türkçe akıcılık (4.00/5) ve olgusal tutarlılık için \textbf{Model 1: Full FT GPT-2} en iyi seçenektir.
-\item Kısıtlı VRAM (3.55 GB), çoklu adaptör ve sıfır aşırı öğrenme için \textbf{Model 2: LoRA GPT-2} önerilir.
+\item En yüksek kalite ve akıcılık (4.00/5) için \textbf{Full FT GPT-2}.
+\item Daha az bellek (3545 MB, \%26.4 tasarruf) ve ezbersiz öğrenme için \textbf{LoRA GPT-2}.
 \end{itemize}
 \end{frame}
 \end{document}

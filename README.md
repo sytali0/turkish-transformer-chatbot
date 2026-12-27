@@ -28,7 +28,7 @@ All models share an identical stratified, deduplicated dataset split and are eva
 | Deliverable | Description | Location |
 | :--- | :--- | :--- |
 | **Final Report (PDF / TeX)** | IEEE/academic-style 10–15 page research report | [`report/final_report.pdf`](./report/final_report.pdf) · [`report/final_report.tex`](./report/final_report.tex) |
-| **Final Presentation (PDF / TeX)** | 16-slide defense presentation with charts and live demo screenshots | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
+| **Final Presentation (PDF / TeX)** | 15-slide clean presentation with diagrams and live demo screenshots | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
 | **EDA & Results Walkthrough** | Executed Jupyter notebook with embedded outputs and visualizations | [`notebooks/01_eda_and_results_walkthrough.ipynb`](./notebooks/01_eda_and_results_walkthrough.ipynb) |
 | **Google Colab Experiments** | T4/L4 GPU notebook for controlled experiments & ablations | [`notebooks/colab_run_experiments_and_ablation.ipynb`](./notebooks/colab_run_experiments_and_ablation.ipynb) |
 | **Full Reproducible Colab Pipeline** | End-to-end one-click cloud GPU pipeline | [`notebooks/colab_full_reproducible_pipeline.ipynb`](./notebooks/colab_full_reproducible_pipeline.ipynb) |
@@ -193,7 +193,7 @@ Bu depo, Türkçe tek turlu diyalog üretimi için klasik bilgi getirme (**TF-ID
 | Belge / Çıktı | Açıklama | Konum |
 | :--- | :--- | :--- |
 | **Nihai Proje Raporu (PDF / TeX)** | IEEE/akademik biçimli 10–15 sayfalık tam araştırma raporu | [`report/final_report.pdf`](./report/final_report.pdf) · [`report/final_report.tex`](./report/final_report.tex) |
-| **Nihai Sunum (PDF / TeX)** | Görsel destekli ve canlı demo ekran görüntülü 16 slaytlık savunma sunumu | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
+| **Nihai Sunum (PDF / TeX)** | Görsel destekli ve canlı demo ekran görüntülü 15 slaytlık savunma sunumu | [`report/final_presentation.pdf`](./report/final_presentation.pdf) · [`report/final_presentation.tex`](./report/final_presentation.tex) |
 | **Çalıştırılmış Keşif & Analiz Defteri** | Tüm çıktıları ve grafikleri gömülü Jupyter defteri | [`notebooks/01_eda_and_results_walkthrough.ipynb`](./notebooks/01_eda_and_results_walkthrough.ipynb) |
 | **Google Colab Deney Defteri** | Kontrollü deneyler + ablasyonlar için T4/L4 Colab defteri | [`notebooks/colab_run_experiments_and_ablation.ipynb`](./notebooks/colab_run_experiments_and_ablation.ipynb) |
 | **Proje Önerisi (Ön Başvuru)** | Ders dönemi başında teslim edilen orijinal öneri | [`proposal.pdf`](./proposal.pdf) · [`proposal.tex`](./proposal.tex) |

@@ -558,7 +558,7 @@ def build_all_reports() -> None:
 </html>"""
 
     # -------------------------------------------------------------------------
-    # 2. NİHAİ SUNUM (16 SLAYT, 16:9 WIDESCREEN)
+    # 2. NİHAİ SUNUM (15 SLAYT, 16:9 WIDESCREEN — TEMİZ, KOLAY ANLATILIR)
     # -------------------------------------------------------------------------
     pres_html = f"""<!DOCTYPE html>
 <html lang="tr">
@@ -568,61 +568,65 @@ def build_all_reports() -> None:
 <style>
   @page {{ size: 297mm 167mm; margin: 0; }}
   * {{ box-sizing: border-box; }}
-  body {{ margin: 0; font-family: 'DejaVu Sans', 'Segoe UI', Arial, sans-serif; color: #0f172a; background: #fff; }}
-  .slide {{ width: 297mm; height: 166.4mm; padding: 9mm 14mm 11mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }}
+  body {{ margin: 0; font-family: 'Segoe UI', 'DejaVu Sans', Arial, sans-serif; color: #0f172a; background: #f8fafc; }}
+  .slide {{ width: 297mm; height: 166.4mm; padding: 9.5mm 14mm 11mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; background: #f8fafc; }}
   .slide:last-child {{ page-break-after: auto; }}
-  .top-bar {{ position: absolute; top: 0; left: 0; right: 0; height: 3.5px; background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #059669 100%); }}
-  .cover {{ background: linear-gradient(135deg, #091224 0%, #172554 55%, #1d4ed8 100%); color: #fff; justify-content: space-between; padding: 14mm 18mm 12mm 18mm; }}
-  .cover .kicker {{ display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #bfdbfe; padding: 4px 11px; border-radius: 999px; font-size: 9pt; font-weight: 600; }}
-  .cover h1 {{ font-size: 22.5pt; line-height: 1.22; margin: 12px 0 10px 0; max-width: 92%; }}
-  .cover p {{ font-size: 11pt; color: #dbeafe; margin: 3px 0; }}
-  .cover-kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-top: 8px; }}
-  .cover-kpi {{ background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 9px 12px; }}
-  .cover-kpi b {{ display: block; font-size: 15.5pt; color: #fff; }}
-  .cover-kpi span {{ font-size: 8.4pt; color: #cbd5e1; }}
-  .hdr {{ border-bottom: 2px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }}
-  .hdr h2 {{ font-size: 14.8pt; color: #1e3a8a; margin: 0; }}
-  .slide-pill {{ background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px; font-size: 8.5pt; font-weight: 700; }}
-  .ftr {{ position: absolute; bottom: 4mm; left: 14mm; right: 14mm; font-size: 7.8pt; color: #64748b; }}
-  .prog {{ width: 100%; height: 2.5px; background: #e2e8f0; border-radius: 2px; margin-bottom: 3px; overflow: hidden; }}
+  .top-bar {{ position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 55%, #059669 100%); }}
+  .cover {{ background: linear-gradient(135deg, #0b1630 0%, #172a5e 58%, #1d4ed8 100%); color: #fff; justify-content: space-between; padding: 15mm 18mm 13mm 18mm; }}
+  .cover .kicker {{ display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); color: #dbeafe; padding: 5px 14px; border-radius: 999px; font-size: 9.2pt; font-weight: 600; letter-spacing: 0.4px; }}
+  .cover h1 {{ font-size: 23.5pt; line-height: 1.26; margin: 14px 0 12px 0; max-width: 90%; font-weight: 700; }}
+  .cover p {{ font-size: 11.5pt; color: #e2e8f0; margin: 4px 0; }}
+  .cover-kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 8px; }}
+  .cover-kpi {{ background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.24); border-radius: 10px; padding: 11px 13px; }}
+  .cover-kpi b {{ display: block; font-size: 16pt; color: #fff; margin-bottom: 2px; }}
+  .cover-kpi span {{ font-size: 8.8pt; color: #cbd5e1; line-height: 1.3; }}
+  .hdr {{ border-bottom: 2px solid #dbeafe; padding-bottom: 5px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }}
+  .hdr h2 {{ font-size: 16pt; color: #1e3a8a; margin: 0; font-weight: 700; }}
+  .slide-pill {{ background: #eff6ff; color: #1e3a8a; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2.5px 11px; font-size: 8.8pt; font-weight: 700; }}
+  .ftr {{ position: absolute; bottom: 4mm; left: 14mm; right: 14mm; font-size: 8pt; color: #64748b; }}
+  .prog {{ width: 100%; height: 2.5px; background: #e2e8f0; border-radius: 2px; margin-bottom: 3.5px; overflow: hidden; }}
   .prog span {{ display: block; height: 100%; background: linear-gradient(90deg, #1e3a8a, #2563eb); }}
   .ftr-row {{ display: flex; justify-content: space-between; }}
-  .main {{ flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 7px; }}
-  .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 11px; flex: 1; min-height: 0; align-items: stretch; }}
-  .cols-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: stretch; }}
-  .cols-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: stretch; }}
-  .cols-46 {{ display: grid; grid-template-columns: 39% 59%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
-  .cols-62 {{ display: grid; grid-template-columns: 62% 36%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
-  .card {{ background: #f8fafc; border: 1px solid #cbd5e1; border-top: 3.5px solid #1e3a8a; border-radius: 6px; padding: 8px 11px; display: flex; flex-direction: column; justify-content: flex-start; }}
-  .card.ok {{ border-top-color: #059669; background: #f0fdf4; }}
-  .card.blue {{ border-top-color: #2563eb; background: #eff6ff; }}
-  .card.warn {{ border-top-color: #d97706; background: #fffbeb; }}
-  .card.bad {{ border-top-color: #dc2626; background: #fef2f2; }}
-  .card h3 {{ margin: 0 0 5px 0; font-size: 10.5pt; color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
-  .badge {{ display: inline-block; padding: 1.5px 7px; border-radius: 999px; font-size: 7.5pt; font-weight: 700; color: #fff; white-space: nowrap; }}
+  .main {{ flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }}
+  .cols {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
+  .cols-3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; align-items: stretch; }}
+  .cols-4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; align-items: stretch; }}
+  .cols-46 {{ display: grid; grid-template-columns: 38% 60%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
+  .cols-62 {{ display: grid; grid-template-columns: 61% 37%; gap: 12px; flex: 1; min-height: 0; align-items: stretch; }}
+  .card {{ background: #ffffff; border: 1px solid #e2e8f0; border-top: 3.5px solid #1e3a8a; border-radius: 9px; padding: 10px 13px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); display: flex; flex-direction: column; justify-content: flex-start; }}
+  .card.ok {{ border-top-color: #059669; }}
+  .card.blue {{ border-top-color: #2563eb; }}
+  .card.warn {{ border-top-color: #d97706; }}
+  .card.bad {{ border-top-color: #dc2626; }}
+  .card h3 {{ margin: 0 0 6px 0; font-size: 11.2pt; color: #0f172a; display: flex; align-items: center; justify-content: space-between; gap: 6px; }}
+  .card p {{ margin: 0; font-size: 9.8pt; line-height: 1.44; color: #334155; }}
+  .badge {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 7.7pt; font-weight: 700; color: #fff; white-space: nowrap; }}
   .b-ok {{ background: #059669; }} .b-blue {{ background: #2563eb; }} .b-warn {{ background: #d97706; }} .b-bad {{ background: #dc2626; }} .b-slate {{ background: #475569; }}
-  ul {{ margin: 2px 0 0 16px; padding: 0; font-size: 9.2pt; line-height: 1.36; }}
-  li {{ margin-bottom: 3px; }}
-  code {{ font-family: 'DejaVu Sans Mono', Consolas, monospace; font-size: 8.2pt; background: #e2e8f0; padding: 1px 4px; border-radius: 3px; color: #0f172a; }}
-  table {{ width: 100%; border-collapse: collapse; font-size: 8.2pt; margin: 0; }}
-  th {{ background: #1e3a8a; color: #fff; padding: 4.5px 5.5px; text-align: left; font-weight: 600; }}
-  td {{ border-bottom: 1px solid #cbd5e1; padding: 3.8px 5.5px; vertical-align: middle; }}
+  ul {{ margin: 2px 0 0 17px; padding: 0; font-size: 10pt; line-height: 1.46; color: #1e293b; }}
+  li {{ margin-bottom: 4.5px; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 9.2pt; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }}
+  th {{ background: #1e3a8a; color: #fff; padding: 6px 8px; text-align: left; font-weight: 600; }}
+  td {{ border-bottom: 1px solid #e2e8f0; padding: 5.5px 8px; vertical-align: middle; color: #1e293b; }}
   tr:nth-child(even) td {{ background: #f8fafc; }}
   .num {{ text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }}
-  .img-box {{ background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
-  .img-box img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 3px; }}
-  .takeaway {{ background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1e3a8a; border-radius: 5px; padding: 6px 10px; font-size: 8.8pt; line-height: 1.34; flex-shrink: 0; }}
-  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; flex-shrink: 0; }}
-  .kpi {{ background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 7px 9px; text-align: center; }}
-  .kpi b {{ font-size: 14.5pt; color: #1e3a8a; display: block; }}
-  .kpi span {{ font-size: 8pt; color: #334155; }}
-  .demo-shot {{ background: #0b1220; border: 1.5px solid #334155; border-radius: 7px; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; }}
-  .demo-shot img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }}
-  .note-card {{ border: 1px solid #cbd5e1; border-left: 4px solid #1e3a8a; border-radius: 5px; padding: 5.5px 8px; background: #f8fafc; font-size: 8.2pt; line-height: 1.32; }}
-  .note-card.ok {{ border-left-color: #059669; background: #f0fdf4; }}
-  .note-card.warn {{ border-left-color: #d97706; background: #fffbeb; }}
-  .note-card.bad {{ border-left-color: #dc2626; background: #fef2f2; }}
-  .note-card.slate {{ border-left-color: #475569; background: #f8fafc; }}
+  .img-box {{ background: #ffffff; border: 1px solid #e2e8f0; border-radius: 9px; padding: 5px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); display: flex; align-items: center; justify-content: center; overflow: hidden; }}
+  .img-box img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; }}
+  .insight {{ background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #1e3a8a; border-radius: 7px; padding: 7px 12px; font-size: 9.5pt; line-height: 1.4; color: #0f172a; flex-shrink: 0; }}
+  .insight.green {{ background: #f0fdf4; border-color: #bbf7d0; border-left-color: #059669; }}
+  .kpi-row {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; flex-shrink: 0; }}
+  .kpi {{ background: #ffffff; border: 1px solid #dbeafe; border-top: 3px solid #2563eb; border-radius: 8px; padding: 8px 10px; text-align: center; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }}
+  .kpi b {{ font-size: 15.5pt; color: #1e3a8a; display: block; }}
+  .kpi span {{ font-size: 8.5pt; color: #475569; }}
+  .demo-shot {{ background: #0b1220; border: 1.5px solid #334155; border-radius: 9px; padding: 4px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 3px 10px rgba(15,23,42,0.14); }}
+  .demo-shot img {{ max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 5px; }}
+  .mini-card {{ background: #ffffff; border: 1px solid #e2e8f0; border-left: 4px solid #1e3a8a; border-radius: 7px; padding: 7px 10px; font-size: 9pt; line-height: 1.38; color: #1e293b; box-shadow: 0 1px 4px rgba(15,23,42,0.04); }}
+  .mini-card.ok {{ border-left-color: #059669; background: #f0fdf4; }}
+  .mini-card.blue {{ border-left-color: #2563eb; background: #eff6ff; }}
+  .mini-card.warn {{ border-left-color: #d97706; background: #fffbeb; }}
+  .mini-card.bad {{ border-left-color: #dc2626; background: #fef2f2; }}
+  .mini-card.slate {{ border-left-color: #475569; background: #f8fafc; }}
+  .q-box {{ background: #ffffff; border: 1px solid #bfdbfe; border-left: 5px solid #2563eb; border-radius: 8px; padding: 10px 14px; font-size: 10.6pt; line-height: 1.45; color: #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }}
+  .thanks {{ background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%); color: #fff; border-radius: 8px; padding: 9px 16px; text-align: center; font-size: 11.2pt; font-weight: 600; letter-spacing: 0.2px; flex-shrink: 0; }}
 </style>
 </head>
 <body>
@@ -630,282 +634,420 @@ def build_all_reports() -> None:
 <div class="slide cover">
   <div>
     <span class="kicker">ATATÜRK ÜNİVERSİTESİ • YAPAY ZEKA VE VERİ MÜHENDİSLİĞİ • DEEP LEARNING</span>
-    <h1>Önceden Eğitilmiş Türkçe Modellerle İnce Ayar (Fine-Tuning) Tabanlı Chatbot Geliştirme ve Seq2Seq Karşılaştırmalı Başarım Analizi</h1>
-    <p><b>Öğrenci:</b> Seyit Ali Arslan (240711024)</p>
-    <p><b>Donanım:</b> {_esc(train_hw)} ({env['gpu_vram_gb']} GB VRAM) | <b>GitHub:</b> github.com/sytali0/turkish-transformer-chatbot</p>
+    <h1>Önceden Eğitilmiş Türkçe Modellerle Chatbot Geliştirme ve Karşılaştırmalı Başarım Analizi</h1>
+    <p style="margin-top:10px;"><b>Hazırlayan:</b> Seyit Ali Arslan &nbsp;•&nbsp; Öğrenci No: 240711024</p>
+    <p style="font-size:10.2pt;color:#cbd5e1;margin-top:4px;">github.com/sytali0/turkish-transformer-chatbot</p>
   </div>
   <div class="cover-kpis">
-    <div class="cover-kpi"><b>{prep['total_clean_pairs']:,} Çift</b><span>Sızıntısız Grup-Stratifiye Veri (0 Çapraz Çakışma)</span></div>
-    <div class="cover-kpi"><b>5 Model</b><span>TF-IDF, Bi-LSTM, Zero-Shot, Full FT &amp; LoRA GPT-2</span></div>
-    <div class="cover-kpi"><b>{wppl_ratio_full_lstm}x İyileşme</b><span>Full FT Word-PPL: {wppl_lstm:.0f} → {wppl_full:.1f}</span></div>
-    <div class="cover-kpi"><b>%{m_lora['trainable_percentage']} Parametre</b><span>LoRA (r={lora_r}) + Eğitilebilir EOS &amp; %{vram_save_pct:.1f} Az VRAM</span></div>
+    <div class="cover-kpi"><b>50.000 Diyalog</b><span>7 Türkçe kaynaktan dengeli ve temizlenmiş veri seti</span></div>
+    <div class="cover-kpi"><b>5 Yaklaşım</b><span>Klasik arama, sıfırdan ağ ve önceden eğitilmiş modeller</span></div>
+    <div class="cover-kpi"><b>34.8 Kat Daha İyi</b><span>Tam ince ayarlı modelin kelime belirsizliğindeki düşüşü</span></div>
+    <div class="cover-kpi"><b>%1.29 Parametre</b><span>LoRA ile çok daha az bellek ve ezberlemeden öğrenme</span></div>
   </div>
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>1. Problem Tanımı, Morfoloji ve Kapsam Kararı</h2><span class="slide-pill">02 / 16</span></div>
+  <div class="hdr"><h2>1. Problem ve Projenin Amacı</h2><span class="slide-pill">02 / 15</span></div>
   <div class="main">
     <div class="cols-3" style="flex:1;">
       <div class="card bad">
-        <h3>Sondan Eklemeli Yapı <span class="badge b-bad">OOV</span></h3>
+        <h3><span>Türkçenin Ek Yapısı</span><span class="badge b-bad">Zorluk</span></h3>
         <ul>
-          <li>{prep['splits']['train']:,} eğitim diyaloğunda <b>{prep['word_level_train_vocab_size']:,}</b> tekil kelime biçimi.</li>
-          <li>Kelime düzeyinde test OOV oranı <b>%{prep['word_level_test_oov_rate_pct']}</b>; BPE alt-kelime ile <b>%0.0</b>.</li>
+          <li>Türkçede tek bir köke onlarca ek gelebilir ve kelime sayısı hızla büyür.</li>
+          <li>40.000 eğitim diyaloğunda bile <b>111.481 farklı kelime</b> ortaya çıktı.</li>
+          <li>Klasik kelime sözlüklerinde testte <b>%4.23</b> bilinmeyen kelime görülür; alt-kelime yöntemi bunu <b>%0'a</b> indirir.</li>
         </ul>
       </div>
       <div class="card warn">
-        <h3>Seq2Seq Darboğazı <span class="badge b-warn">RNN</span></h3>
+        <h3><span>Sıfırdan Öğrenme Sınırı</span><span class="badge b-warn">Darboğaz</span></h3>
         <ul>
-          <li>Sıralı gizli durum nedeniyle uzun girdilerde bilgi sıkışması.</li>
-          <li>17+ kelimelik sorularda Bi-LSTM ROUGE-L'i <b>%{bilstm_long:.2f}</b> seviyesindedir.</li>
+          <li>Klasik sıralı ağlar (Seq2Seq Bi-LSTM) tüm Türkçe dil yapısını sıfırdan öğrenmeye çalışır.</li>
+          <li>Uzun cümlelerde başlangıç bilgisini kaybettiği için yanıt kalitesi düşer.</li>
+          <li>17+ kelimelik sorularda Bi-LSTM puanı <b>%9.45</b>'e kadar geriler.</li>
         </ul>
       </div>
       <div class="card blue">
-        <h3>Transfer Öğrenme <span class="badge b-blue">GPT-2</span></h3>
+        <h3><span>Önceden Eğitilmiş Çözüm</span><span class="badge b-blue">Hedef</span></h3>
         <ul>
-          <li><code>proposal.tex</code>'ten bilinçli evrim: <code>gpt2-turkish-cased</code> ({m_full['total_parameters']/1e6:.1f}M) üzerinde Full FT vs LoRA.</li>
-          <li>Eğitilebilir EOS düzeltmesi: <code>trainable_token_indices</code>.</li>
+          <li>Türkçe metinleri zaten bilen GPT-2 modelini diyalog görevine uyarladık.</li>
+          <li>Hem tüm modeli eğitme (<b>Full FT</b>) hem de sadece küçük bir kısmını eğitme (<b>LoRA</b>) yöntemlerini kıyasladık.</li>
+          <li>Sadece skorlara değil, canlı sohbet örneklerine de baktık.</li>
         </ul>
       </div>
     </div>
-    <div class="takeaway"><b>Araştırma Sorusu:</b> Önceden eğitilmiş Transformer transfer öğrenmesi (Full FT &amp; LoRA/PEFT), klasik TF-IDF ve sıfırdan Seq2Seq Bi-LSTM modellerine göre Türkçe diyalog üretiminde ne ölçüde iyileşme sağlar?</div>
-    <div class="cols-4">
-      <div class="note-card slate"><b>1. TF-IDF Retrieval</b><br>{m_tfidf['vocab_features']:,} terim ({m_tfidf['latency']['mean_ms']:.2f} ms)</div>
-      <div class="note-card warn"><b>2. Seq2Seq Bi-LSTM</b><br>{m_lstm['total_parameters']/1e6:.2f}M · max_len={bilstm_max_len}</div>
-      <div class="note-card bad"><b>3. Zero-Shot GPT-2</b><br>İnce ayarsız referans</div>
-      <div class="note-card ok"><b>4. Full FT &amp; LoRA GPT-2</b><br>max_len={gpt2_max_len} · Özdeş Beam=2</div>
+    <div class="q-box">
+      <b>Temel Soru:</b> Önceden eğitilmiş Türkçe bir dil modeli (tam ve hafif ince ayarla), klasik arama ve sıfırdan eğitilen derin öğrenme modeline göre ne kadar daha iyi sohbet ediyor — ve bu farkı ne yaratıyor?
     </div>
   </div>
-  {_slide_ftr(2)}
+  {_slide_ftr(2, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>2. Sızıntısız Veri Kümesi ve Kalite Denetimi</h2><span class="slide-pill">03 / 16</span></div>
+  <div class="hdr"><h2>2. Veri Kümesi ve Hazırlık Süreci</h2><span class="slide-pill">03 / 15</span></div>
   <div class="main">
+    <svg viewBox="0 0 960 68" width="100%" height="62" style="flex-shrink:0;">
+      <rect x="2" y="7" width="166" height="52" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+      <text x="85" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">100.000 Ham Çift</text>
+      <text x="85" y="47" text-anchor="middle" font-size="9.5" fill="#475569">7 Açık Türkçe Kaynak</text>
+      <path d="M168 33 L196 33" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="196" y="7" width="174" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="283" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">Temizlik &amp; Eleme</text>
+      <text x="283" y="47" text-anchor="middle" font-size="9.5" fill="#334155">Bozuk karakter ve uzunluk filtresi</text>
+      <path d="M370 33 L398 33" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="398" y="7" width="166" height="52" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="481" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">78.268 Tekil Örnek</text>
+      <text x="481" y="47" text-anchor="middle" font-size="9.5" fill="#334155">Tekrarlayan satırlar çıkarıldı</text>
+      <path d="M564 33 L592 33" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="592" y="7" width="176" height="52" rx="8" fill="#f0fdf4" stroke="#059669" stroke-width="1.5"/>
+      <text x="680" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">50.000 Dengeli Veri</text>
+      <text x="680" y="47" text-anchor="middle" font-size="9.5" fill="#047857">40k Eğitim · 5k Doğr. · 5k Test</text>
+      <path d="M768 33 L796 33" stroke="#1e3a8a" stroke-width="2"/>
+      <rect x="796" y="7" width="162" height="52" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="877" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="#92400e">Sızıntısız Test</text>
+      <text x="877" y="47" text-anchor="middle" font-size="9.5" fill="#78350f">Test seti tamamen ayrı tutuldu</text>
+    </svg>
     <div class="cols">
       <div class="img-box"><img src="../figures/03_veri_kaynaklari_dagilimi.png" alt="Kaynak Dağılımı"></div>
       <div class="img-box"><img src="../figures/02_kelime_uzunlugu_dagilimi.png" alt="Kelime Uzunluğu"></div>
     </div>
-    <div class="takeaway">
-      <b>Sıfır Sızıntı Garantisi:</b> <code>{prep['raw_pairs_before_cleaning']:,}</code> ham çift → kod/LaTeX/İngilizce/anaforik temizliği &amp; Union-Find grup bölme → <b>{prep['total_clean_pairs']:,}</b> çift (Train={prep['splits']['train']:,}, Val={prep['splits']['validation']:,}, Test={prep['splits']['test']:,}). Tüm çapraz çift/girdi/yanıt çakışmaları <b>0</b> olarak doğrulandı.
+    <div class="insight">
+      <b>Kısa Özet:</b> Veriyi genel sohbet, müşteri hizmetleri ve günlük yaşam gibi 7 farklı kaynaktan topladık; kaynak dengesini bozmadan böldük ve 5.000 test sorusunu eğitim boyunca hiç görmemesi için tamamen kenara ayırdık.
     </div>
   </div>
-  {_slide_ftr(3)}
+  {_slide_ftr(3, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>3. Mimariler, Özdeş Decoding ve Kritik LoRA EOS Düzeltmesi</h2><span class="slide-pill">04 / 16</span></div>
+  <div class="hdr"><h2>3. Karşılaştırdığımız 4 Temel Yaklaşım</h2><span class="slide-pill">04 / 15</span></div>
   <div class="main">
-    <table>
-      <thead><tr><th>Model</th><th>Tokenizer / Özellik</th><th class="num">Toplam Param.</th><th class="num">Eğitilen (%)</th><th>Kritik Yapılandırma</th></tr></thead>
-      <tbody>
-        <tr><td><b>TF-IDF Retrieval</b></td><td>1–2 gram TF-IDF</td><td class="num">0</td><td class="num">—</td><td>Alt-doğrusal TF, {tfidf_hist['fit_time_sec']} sn indeksleme</td></tr>
-        <tr><td><b>Seq2Seq Bi-LSTM</b></td><td>Train-Only 12k BPE</td><td class="num">{m_lstm['total_parameters']:,}</td><td class="num">%100.0</td><td><code>max_len={bilstm_max_len}</code>, kesilme %{bpe12['target_truncation_rate_pct']}, beam=2</td></tr>
-        <tr><td><b>Zero-Shot GPT-2</b></td><td>50,258 BPE</td><td class="num">{m_zs['total_parameters']:,}</td><td class="num">%0.0</td><td><code>resize_token_embeddings(50258)</code></td></tr>
-        <tr style="background:#eff6ff;"><td><b>Full FT GPT-2</b></td><td>50,258 BPE</td><td class="num">{m_full['total_parameters']:,}</td><td class="num">%100.0</td><td><code>max_len={gpt2_max_len}</code>, <code>-100</code> mask, lr={full_hist['config']['lr']}</td></tr>
-        <tr style="background:#f0fdf4;"><td><b>LoRA GPT-2</b></td><td>50,258 BPE</td><td class="num">{m_lora['total_parameters']:,}</td><td class="num"><b>%{m_lora['trainable_percentage']}</b></td><td>r={lora_r}, α={lora_alpha}, lr={lora_lr}, <b>trainable EOS (50257)</b></td></tr>
-      </tbody>
-    </table>
-    <div class="cols">
-      <div class="card bad"><h3>Önceki Sürümdeki Kritik Hata</h3><p style="margin:0;font-size:8.9pt;"><code>resize_token_embeddings(50258)</code> sonrası <code>wte/lm_head</code> LoRA'da donuk kaldığı için model <code>&lt;eos&gt;</code> üretemiyor, yanıtları uzatıp tekrar döngüsüne giriyordu.</p></div>
-      <div class="card ok"><h3>Uygulanan Düzeltme (v2)</h3><p style="margin:0;font-size:8.9pt;"><code>trainable_token_indices={{"wte": [50257]}}</code> ile yalnızca yeni eklenen ağırlık-paylaşımlı EOS satırı eğitilebilir kılındı; <code>FrozenEOS</code> ablasyonuyla doğrulandı.</p></div>
+    <svg viewBox="0 0 960 158" width="100%" height="148" style="flex-shrink:0;">
+      <rect x="4" y="51" width="142" height="56" rx="10" fill="#0f172a"/>
+      <text x="75" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">Kullanıcı Sorusu</text>
+      <text x="75" y="93" text-anchor="middle" font-size="9.5" fill="#cbd5e1">Türkçe Girdi Metni</text>
+      <path d="M146 79 L186 21 M146 79 L186 59 M146 79 L186 97 M146 79 L186 135" stroke="#64748b" stroke-width="1.8"/>
+      <rect x="186" y="5" width="568" height="32" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+      <text x="202" y="25" font-size="11.2" font-weight="700" fill="#1e293b">1. TF-IDF Arama:</text>
+      <text x="342" y="25" font-size="10.2" fill="#334155">Yeni cümle üretmez; eğitimdeki en benzer sorunun hazır cevabını getirir</text>
+      <rect x="186" y="43" width="568" height="32" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+      <text x="202" y="63" font-size="11.2" font-weight="700" fill="#92400e">2. Seq2Seq Bi-LSTM:</text>
+      <text x="342" y="63" font-size="10.2" fill="#78350f">Dikkat destekli klasik derin öğrenme ağı; tüm bilgiyi sıfırdan öğrenir</text>
+      <rect x="186" y="81" width="568" height="32" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="202" y="101" font-size="11.2" font-weight="700" fill="#1e3a8a">3. Full FT GPT-2:</text>
+      <text x="342" y="101" font-size="10.2" fill="#1e40af">Türkçe GPT-2 modelinin tamamı (124M parametre) sohbet için güncellenir</text>
+      <rect x="186" y="119" width="568" height="32" rx="7" fill="#f0fdf4" stroke="#059669" stroke-width="1.6"/>
+      <text x="202" y="139" font-size="11.2" font-weight="700" fill="#065f46">4. LoRA GPT-2:</text>
+      <text x="342" y="139" font-size="10.2" fill="#047857">Ana model sabit kalır; sadece %1.29'luk küçük bir ek parça eğitilir</text>
+      <path d="M754 21 L790 79 M754 59 L790 79 M754 97 L790 79 M754 135 L790 79" stroke="#64748b" stroke-width="1.8"/>
+      <rect x="790" y="42" width="166" height="74" rx="10" fill="#1e3a8a"/>
+      <text x="873" y="69" text-anchor="middle" font-size="11.8" font-weight="700" fill="#fff">Ortak Test</text>
+      <text x="873" y="87" text-anchor="middle" font-size="9.5" fill="#dbeafe">Aynı 5.000 soru</text>
+      <text x="873" y="102" text-anchor="middle" font-size="9.5" fill="#dbeafe">ve aynı adil ölçütler</text>
+    </svg>
+    <div class="cols-4" style="flex:1;">
+      <div class="card" style="border-top-color:#475569;"><h3><span>TF-IDF</span><span class="badge b-slate">En Hızlı</span></h3><p>Soru veri setinde varsa çok iyi görünür ama yeni bir soruya özgün yanıt üretemez.</p></div>
+      <div class="card warn"><h3><span>Bi-LSTM</span><span class="badge b-warn">Sıfırdan</span></h3><p>23 milyon parametreyle sıfırdan eğitilir; kıyaslama için güçlü bir temel oluşturur.</p></div>
+      <div class="card blue"><h3><span>Full FT GPT-2</span><span class="badge b-blue">Tam Güç</span></h3><p>Tüm ağırlıkları güncellendiği için en akıcı ve en tutarlı Türkçe yanıtları verir.</p></div>
+      <div class="card ok"><h3><span>LoRA GPT-2</span><span class="badge b-ok">Hafif</span></h3><p>Sadece 1.6 milyon parametre eğiterek bellekten ve zamandan ciddi tasarruf sağlar.</p></div>
     </div>
-    <div class="takeaway"><b>Özdeş Decoding Protokolü:</b> Hem Bi-LSTM hem GPT-2 modelleri <code>num_beams=2</code>, <code>min=5</code>, <code>max=48</code>, <code>rep_penalty=1.2</code>, <code>no_repeat_ngram=3</code> ile değerlendirilmiştir.</div>
+    <div class="insight">
+      <b>Neden Önemli?</b> Bu dört yaklaşımın yanına ince ayarsız <b>Zero-Shot GPT-2</b>'yi de ekleyerek, ince ayarın gerçekten ne kadar fark yarattığını net biçimde ölçtük.
+    </div>
   </div>
-  {_slide_ftr(4)}
+  {_slide_ftr(4, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>4. Eğitim Dinamikleri ve Adil Genelleme Boşluğu</h2><span class="slide-pill">05 / 16</span></div>
+  <div class="hdr"><h2>4. Eğitim Süreci: Modeller Ezberledi mi?</h2><span class="slide-pill">05 / 15</span></div>
   <div class="main">
     <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/04_training_curves_all_models.png" alt="Eğitim Eğrileri"></div>
     <div class="cols-3" style="flex-shrink:0;">
-      <div class="card warn" style="padding:6px 10px;"><h3>Bi-LSTM <span class="badge b-warn">Ep {bilstm_hist['best_epoch']}</span></h3><p style="margin:0;font-size:8.6pt;">Val Loss={bilstm_hist['best_val_loss']} · Eval-Gap={bilstm_hist['generalization_gap']:+.4f}</p></div>
-      <div class="card blue" style="padding:6px 10px;"><h3>Full FT <span class="badge b-blue">Ep {full_hist['best_epoch']}</span></h3><p style="margin:0;font-size:8.6pt;">Val Loss={full_hist['best_val_loss']} · Eval-Gap={full_hist['generalization_gap']:+.4f}</p></div>
-      <div class="card ok" style="padding:6px 10px;"><h3>LoRA <span class="badge b-ok">Ep {lora_hist['best_epoch']}</span></h3><p style="margin:0;font-size:8.6pt;">Val Loss={lora_hist['best_val_loss']} · Eval-Gap={lora_hist['generalization_gap']:+.4f}</p></div>
+      <div class="card warn" style="padding:8px 11px;">
+        <h3><span>Bi-LSTM</span><span class="badge b-warn">Zamanında Durdu</span></h3>
+        <p>5. turdan sonra doğrulama hatası artmaya başladığı için erken durdurma devreye girdi ve en iyi hali korundu.</p>
+      </div>
+      <div class="card blue" style="padding:8px 11px;">
+        <h3><span>Full FT GPT-2</span><span class="badge b-blue">İdeal Denge</span></h3>
+        <p>Eğitim hatası hızla inerken doğrulama hatası 3. turda en düşük seviyesine (<b>3.26</b>) ulaştı; hafif ezber başlangıcında durduk.</p>
+      </div>
+      <div class="card ok" style="padding:8px 11px;">
+        <h3><span>LoRA GPT-2</span><span class="badge b-ok">Ezber Yok</span></h3>
+        <p>4 tur boyunca eğitim ve doğrulama eğrileri birlikte indi; küçük adaptör yapısı ezberlemeyi tamamen önledi.</p>
+      </div>
+    </div>
+    <div class="insight green">
+      <b>Ne Gözlemliyoruz?</b> Eğitim ve doğrulama eğrileri birbirini takip ediyorsa model genelleme yapıyor demektir; LoRA en dengeli eğriye sahipken Full FT en düşük hataya ulaştı.
     </div>
   </div>
-  {_slide_ftr(5)}
+  {_slide_ftr(5, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>5. Test Sonuçları (Word-PPL, BPC, ROUGE-L, BERTScore)</h2><span class="slide-pill">06 / 16</span></div>
+  <div class="hdr"><h2>5. Test Sonuçları: Kim Daha Başarılı?</h2><span class="slide-pill">06 / 15</span></div>
   <div class="main">
-    <table>
-      <thead><tr><th>Model</th><th class="num">Word-PPL↓</th><th class="num">BPC↓</th><th class="num">BLEU-1↑</th><th class="num">ROUGE-L↑</th><th class="num">BERTScore↑</th><th class="num">Bitiş %↑</th><th class="num">Tekrar %↓</th><th class="num">Latency↓</th></tr></thead>
+    <table style="flex-shrink:0;">
+      <thead><tr><th>Model</th><th class="num">Eğitilen Oran</th><th class="num">Kelime Belirsizliği (Düşük=İyi)</th><th class="num">ROUGE-L (Yüksek=İyi)</th><th class="num">Çeşitlilik (Distinct-2)</th><th class="num">Ortalama Hız</th></tr></thead>
       <tbody>
-        <tr><td><b>TF-IDF</b></td><td class="num">—</td><td class="num">—</td><td class="num">{m_tfidf['generation_metrics']['bleu1']:.2f}</td><td class="num">{m_tfidf['generation_metrics']['rougeL']:.2f}</td><td class="num">{_fmt_num(m_tfidf['generation_metrics'].get('bertscore_f1'), 2)}</td><td class="num">%{_fmt_num(m_tfidf['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td class="num">%{m_tfidf['generation_metrics']['bigram_repeat_rate_pct']:.1f}</td><td class="num">{m_tfidf['latency']['mean_ms']:.1f} ms</td></tr>
-        <tr><td><b>Bi-LSTM</b></td><td class="num">{wppl_lstm:.1f}</td><td class="num">{m_lstm['nll_metrics']['bpc']:.3f}</td><td class="num">{m_lstm['generation_metrics']['bleu1']:.2f}</td><td class="num">{m_lstm['generation_metrics']['rougeL']:.2f}</td><td class="num">{_fmt_num(m_lstm['generation_metrics'].get('bertscore_f1'), 2)}</td><td class="num">%{_fmt_num(m_lstm['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td class="num">%{m_lstm['generation_metrics']['bigram_repeat_rate_pct']:.1f}</td><td class="num">{m_lstm['latency']['mean_ms']:.1f} ms</td></tr>
-        <tr><td><b>Zero-Shot</b></td><td class="num">{wppl_zs:.1f}</td><td class="num">{m_zs['nll_metrics']['bpc']:.3f}</td><td class="num">{m_zs['generation_metrics']['bleu1']:.2f}</td><td class="num">{m_zs['generation_metrics']['rougeL']:.2f}</td><td class="num">{_fmt_num(m_zs['generation_metrics'].get('bertscore_f1'), 2)}</td><td class="num">%{_fmt_num(m_zs['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td class="num">%{m_zs['generation_metrics']['bigram_repeat_rate_pct']:.1f}</td><td class="num">{m_zs['latency']['mean_ms']:.1f} ms</td></tr>
-        <tr style="background:#eff6ff;"><td><b>Full FT</b></td><td class="num"><b>{wppl_full:.1f}</b></td><td class="num"><b>{m_full['nll_metrics']['bpc']:.3f}</b></td><td class="num"><b>{m_full['generation_metrics']['bleu1']:.2f}</b></td><td class="num"><b>{m_full['generation_metrics']['rougeL']:.2f}</b></td><td class="num"><b>{_fmt_num(m_full['generation_metrics'].get('bertscore_f1'), 2)}</b></td><td class="num">%{_fmt_num(m_full['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td class="num">%{m_full['generation_metrics']['bigram_repeat_rate_pct']:.1f}</td><td class="num">{m_full['latency']['mean_ms']:.1f} ms</td></tr>
-        <tr style="background:#f0fdf4;"><td><b>LoRA</b></td><td class="num">{wppl_lora:.1f}</td><td class="num">{m_lora['nll_metrics']['bpc']:.3f}</td><td class="num">{m_lora['generation_metrics']['bleu1']:.2f}</td><td class="num">{m_lora['generation_metrics']['rougeL']:.2f}</td><td class="num">{_fmt_num(m_lora['generation_metrics'].get('bertscore_f1'), 2)}</td><td class="num">%{_fmt_num(m_lora['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td class="num">%{m_lora['generation_metrics']['bigram_repeat_rate_pct']:.1f}</td><td class="num">{m_lora['latency']['mean_ms']:.1f} ms</td></tr>
+        <tr><td><b>TF-IDF Arama</b></td><td class="num">—</td><td class="num">—</td><td class="num">18.68*</td><td class="num">89.05</td><td class="num">4.6 ms</td></tr>
+        <tr><td><b>Seq2Seq Bi-LSTM</b></td><td class="num">%100.0</td><td class="num">5,366.0</td><td class="num">15.61</td><td class="num">56.97</td><td class="num">44.3 ms</td></tr>
+        <tr><td><b>Zero-Shot GPT-2</b></td><td class="num">%0.0</td><td class="num">1,354.0</td><td class="num">3.64</td><td class="num">54.13</td><td class="num">654.6 ms</td></tr>
+        <tr style="background:#eff6ff;"><td><b>Full FT GPT-2</b></td><td class="num">%100.0</td><td class="num"><b>154.2</b></td><td class="num"><b>16.70</b></td><td class="num"><b>75.96</b></td><td class="num">436.3 ms</td></tr>
+        <tr style="background:#f0fdf4;"><td><b>LoRA GPT-2</b></td><td class="num"><b>%1.29</b></td><td class="num">401.2</td><td class="num">9.89</td><td class="num">59.82</td><td class="num">657.0 ms</td></tr>
       </tbody>
     </table>
     <div class="cols">
-      <div class="img-box"><img src="../figures/05_test_perplexity_and_bpc.png" alt="Test PPL"></div>
-      <div class="img-box"><img src="../figures/06_test_bleu_rouge_distinct.png" alt="Test Metrics"></div>
+      <div class="img-box"><img src="../figures/05_test_perplexity_and_bpc.png" alt="Test Belirsizliği"></div>
+      <div class="img-box"><img src="../figures/06_test_bleu_rouge_distinct.png" alt="Test Üretim Metrikleri"></div>
+    </div>
+    <div class="insight">
+      <b>Temel Sonuç:</b> Full FT GPT-2, Bi-LSTM'e göre <b>34.8 kat</b>, ince ayarsız GPT-2'ye göre <b>8.8 kat</b> daha tutarlı çıktı verdi. <i>(*TF-IDF'in yüksek ROUGE-L puanı hazır günlük şablon eşleşmesinden kaynaklanır.)</i>
     </div>
   </div>
-  {_slide_ftr(6)}
+  {_slide_ftr(6, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>6. Donanım Verimliliği: Parametre, Tepe VRAM ve Hız</h2><span class="slide-pill">07 / 16</span></div>
+  <div class="hdr"><h2>6. Bellek, Parametre ve Hız Dengesi</h2><span class="slide-pill">07 / 15</span></div>
   <div class="main">
     <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/07_efficiency_params_vram_latency.png" alt="Verimlilik"></div>
     <div class="cols-3" style="flex-shrink:0;">
-      <div class="card ok" style="padding:7px 10px;"><h3>%{m_lora['trainable_percentage']} Parametre <span class="badge b-ok">{param_ratio}x Az</span></h3><p style="margin:0;font-size:8.6pt;">LoRA: {m_lora['trainable_parameters']/1e6:.2f}M vs Full FT: {m_full['trainable_parameters']/1e6:.2f}M.</p></div>
-      <div class="card blue" style="padding:7px 10px;"><h3>%{vram_save_pct:.1f} VRAM Kazancı <span class="badge b-blue">{m_lora['peak_vram_mb']:.0f} MB</span></h3><p style="margin:0;font-size:8.6pt;">Full FT {m_full['peak_vram_mb']:.0f} MB vs LoRA {m_lora['peak_vram_mb']:.0f} MB.</p></div>
-      <div class="card warn" style="padding:7px 10px;"><h3>Çıkarım Hızı <span class="badge b-warn">{m_full['latency']['mean_ms']:.0f} ms</span></h3><p style="margin:0;font-size:8.6pt;">TF-IDF {m_tfidf['latency']['mean_ms']:.1f} ms · Bi-LSTM {m_lstm['latency']['mean_ms']:.1f} ms · LoRA {m_lora['latency']['mean_ms']:.1f} ms.</p></div>
+      <div class="card ok" style="padding:8px 11px;">
+        <h3><span>76 Kat Daha Az Eğitim</span><span class="badge b-ok">%1.29</span></h3>
+        <p>LoRA, 124 milyon parametrenin neredeyse tamamını sabit tutup yalnızca <b>1.62 milyon</b> değeri günceller.</p>
+      </div>
+      <div class="card blue" style="padding:8px 11px;">
+        <h3><span>%26.4 Daha Az Bellek</span><span class="badge b-blue">3.55 GB</span></h3>
+        <p>Tam ince ayar <b>4.82 GB</b> ekran kartı belleği isterken LoRA <b>3.55 GB</b> ile daha mütevazı cihazlarda çalışabilir.</p>
+      </div>
+      <div class="card warn" style="padding:8px 11px;">
+        <h3><span>Saniyenin Altında Yanıt</span><span class="badge b-warn">Hızlı</span></h3>
+        <p>Tüm modeller yarım saniye civarında veya altında yanıt vererek gerçek zamanlı sohbet deneyimi sunar.</p>
+      </div>
+    </div>
+    <div class="insight green">
+      <b>Neden Önemli?</b> Kısıtlı belleğe sahip ortamlarda LoRA büyük kolaylık sağlarken, en iyi yanıt kalitesi hedeflendiğinde Full FT GPT-2 öne çıkıyor.
     </div>
   </div>
-  {_slide_ftr(7)}
+  {_slide_ftr(7, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>7. Kontrollü Deneyler (Tek GPU: {_esc(ce_hw)})</h2><span class="slide-pill">08 / 16</span></div>
+  <div class="hdr"><h2>7. Ayarların Etkisi (Kontrollü Deneyler)</h2><span class="slide-pill">08 / 15</span></div>
   <div class="main">
     <div class="cols-46">
-      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">
-        <div class="card blue" style="padding:6px 10px;"><h3>Öğrenme Oranı</h3><p style="margin:0;font-size:8.4pt;">5e-5: {ce_runs['Exp1a_LR_5e-5']['best_val_word_ppl']:.1f} · 2e-4: {ce_runs['Exp0_Base']['best_val_word_ppl']:.1f} · 1e-3: <b>{ce_runs['Exp1b_LR_1e-3']['best_val_word_ppl']:.1f}</b> Word-PPL.</p></div>
-        <div class="card ok" style="padding:6px 10px;"><h3>LoRA Rank (r)</h3><p style="margin:0;font-size:8.4pt;">r=4: {ce_runs['Exp2a_Rank_4']['best_val_word_ppl']:.1f} · r=16: {ce_runs['Exp0_Base']['best_val_word_ppl']:.1f} · r=32: <b>{ce_runs['Exp2b_Rank_32']['best_val_word_ppl']:.1f}</b> Word-PPL.</p></div>
-        <div class="card warn" style="padding:6px 10px;"><h3>LoRA Dropout</h3><p style="margin:0;font-size:8.4pt;">0.0: {ce_runs['Exp3a_Drop_0.0']['best_val_word_ppl']:.1f} · 0.05: {ce_runs['Exp0_Base']['best_val_word_ppl']:.1f} · 0.3: {ce_runs['Exp3b_Drop_0.3']['best_val_word_ppl']:.1f} Word-PPL.</p></div>
-        <div class="card bad" style="padding:6px 10px;"><h3>Dizi Uzunluğu</h3><p style="margin:0;font-size:8.4pt;">64: {ce_runs['Exp4a_Len_64']['best_val_word_ppl']:.1f} · Base: {ce_runs['Exp0_Base']['best_val_word_ppl']:.1f} · 160: {ce_runs['Exp4b_Len_160']['best_val_word_ppl']:.1f} Word-PPL.</p></div>
+      <div style="display:flex;flex-direction:column;gap:7px;justify-content:space-between;">
+        <div class="card blue" style="padding:8px 11px;">
+          <h3><span>1. Öğrenme Hızı</span><span class="badge b-blue">En Etkili</span></h3>
+          <p>Çok yavaş hız 2 turda yetersiz kaldı (<b>669.9</b>); daha hızlı adım <b>491.1</b> seviyesine kadar iyileşme sağladı.</p>
+        </div>
+        <div class="card ok" style="padding:8px 11px;">
+          <h3><span>2. LoRA Kapasitesi</span><span class="badge b-ok">Dengeli: 16</span></h3>
+          <p>Kapasite arttıkça belirsizlik düştü (<b>624.1 → 567.1 → 539.3</b>), ancak üretim kalitesinde <b>16</b> en dengeli seçimdi.</p>
+        </div>
+        <div class="card warn" style="padding:8px 11px;">
+          <h3><span>3. Dropout Oranı</span><span class="badge b-warn">Küçük Etki</span></h3>
+          <p>Sıfır ve düşük oran neredeyse aynı sonuç verdi; yüksek oran (<b>0.3</b>) küçük modeli biraz fazla kısıtladı.</p>
+        </div>
+        <div class="card bad" style="padding:8px 11px;">
+          <h3><span>4. Metin Uzunluğu</span><span class="badge b-bad">Kesme Riski</span></h3>
+          <p>Sınırı çok kısa tutmak (<b>64</b>) yanıtların yarısını kesti ve belirsizliği <b>672.1</b>'e fırlattı; <b>112</b> ve üzeri yeterliydi.</p>
+        </div>
       </div>
       <div class="img-box"><img src="../figures/08_controlled_experiments.png" alt="Kontrollü Deneyler"></div>
     </div>
-    <div class="takeaway"><b>Kazanan Ayar Ana Eğitime Aktarıldı:</b> <code>{_esc(ce.get('best_exp_id'))}</code> (lr={lora_lr}, r={lora_r}, α={lora_alpha}, dropout={lora_drop}).</div>
+    <div class="insight">
+      <b>Ne Gözlemliyoruz?</b> Sonucu en çok değiştiren iki ayar <b>öğrenme hızı</b> ve <b>metin uzunluğu sınırı</b> oldu; tek seferde sadece bir ayarı değiştirerek her etkiyi ayrı ayrı ölçtük.
+    </div>
   </div>
-  {_slide_ftr(8)}
+  {_slide_ftr(8, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>8. Ablasyon Çalışması (<code>FrozenEOS</code> Dahil)</h2><span class="slide-pill">09 / 16</span></div>
+  <div class="hdr"><h2>8. Hangi Parça Ne Kadar Katkı Sağladı? (Ablasyon)</h2><span class="slide-pill">09 / 15</span></div>
   <div class="main">
-    <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/09_ablation_study.png" alt="Ablasyon"></div>
-    <div class="takeaway"><b>Kritik Bulgular:</b> Bi-LSTM'de dikkat çıkarımı Word-PPL'i {ga['BiLSTM_Full']['best_val_word_ppl']:.1f} → {ga['BiLSTM_NoAttn']['best_val_word_ppl']:.1f} bozdu.{frozen_eos_note}</div>
+    <div class="img-box" style="flex:1;min-height:0;"><img src="../figures/09_ablation_study.png" alt="Ablasyon Çalışması"></div>
+    <div class="cols" style="flex:0 0 auto;">
+      <div class="card warn" style="padding:8px 12px;">
+        <h3><span>Bi-LSTM'de Dikkatin Rolü</span><span class="badge b-warn">Çok Kritik</span></h3>
+        <p>Dikkat mekanizmasını çıkardığımızda modelin ROUGE-L puanı yarı yarıya düştü (<b>%7.00 → %3.14</b>) ve kelime belirsizliği ciddi biçimde yükseldi.</p>
+      </div>
+      <div class="card blue" style="padding:8px 12px;">
+        <h3><span>GPT-2'de İnce Ayarın Rolü</span><span class="badge b-blue">Gerekli</span></h3>
+        <p>İnce ayar olmadan model diyalog düzenini yakalayamadı (<b>%4.05</b>). Sadece yanıta odaklanmak (soruyu maskelemek) başarıyı belirgin artırdı.</p>
+      </div>
+    </div>
+    <div class="insight green">
+      <b>Neden Önemli?</b> Bir parçayı çıkarınca başarım net düşüyorsa, o parçanın tasarımda gerçekten işe yaradığını kanıtlamış oluruz.
+    </div>
   </div>
-  {_slide_ftr(9)}
+  {_slide_ftr(9, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>9. Açıklanabilir Yapay Zeka — XAI ({len(xai['test_questions'])} Test Sorusu)</h2><span class="slide-pill">10 / 16</span></div>
+  <div class="hdr"><h2>9. Model Nereye Odaklanıyor? (Açıklanabilirlik)</h2><span class="slide-pill">10 / 15</span></div>
   <div class="main">
     <div class="cols">
-      <div class="img-box"><img src="../figures/10_xai_bilstm_attention.png" alt="BiLSTM XAI"></div>
-      <div class="img-box"><img src="../figures/11_xai_gpt2_attention_saliency.png" alt="GPT2 XAI"></div>
+      <div class="img-box"><img src="../figures/10_xai_bilstm_attention.png" alt="BiLSTM Odak Haritası"></div>
+      <div class="img-box"><img src="../figures/11_xai_gpt2_attention_saliency.png" alt="GPT-2 Odak Haritası"></div>
     </div>
-    <div class="takeaway"><b>İçerik Sözcüğü Odak Payı:</b> Bi-LSTM <b>%{_fmt_num(agg_xai.get('bilstm_mean_content_attention_share', 0)*100, 1)}</b> · Full FT GPT-2 Grad×Input <b>%{_fmt_num(agg_xai.get('gpt2_full_mean_content_saliency_share', 0)*100, 1)}</b> · LoRA GPT-2 Grad×Input <b>%{_fmt_num(agg_xai.get('gpt2_lora_mean_content_saliency_share', 0)*100, 1)}</b>.</div>
+    <div class="insight">
+      <b>Ne Gözlemliyoruz?</b> <i>"Türkiye'nin gri listeden çıkarılması..."</i> sorusunda <b>Full FT GPT-2</b> doğrudan anlamlı anahtar kelimelere (<b>gri</b>, <b>listeden</b>, <b>çıkarılmasını</b>) odaklanırken, Bi-LSTM ek parçalarına dağılarak konudan sapıyor.
+    </div>
   </div>
-  {_slide_ftr(10)}
+  {_slide_ftr(10, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>10. Hata Analizi ve {n_qual} Diyalogluk Niteliksel Değerlendirme</h2><span class="slide-pill">11 / 16</span></div>
+  <div class="hdr"><h2>10. Hata Analizi ve İnsan Değerlendirmesi</h2><span class="slide-pill">11 / 15</span></div>
   <div class="main">
     <div class="cols">
       <div class="img-box"><img src="../figures/12_error_analysis_breakdown.png" alt="Hata Kırılımı"></div>
-      <div class="img-box"><img src="../figures/13_qualitative_evaluation.png" alt="Niteliksel"></div>
+      <div class="img-box"><img src="../figures/13_qualitative_evaluation.png" alt="İnsan Değerlendirmesi"></div>
     </div>
-    <div class="takeaway"><b>Uzun Girdi (17+ kel.):</b> Bi-LSTM %{bilstm_short:.2f}→<b>%{bilstm_long:.2f}</b> · TF-IDF %{tfidf_long:.2f} · LoRA %{lora_long:.2f} · Full FT <b>%{full_long:.2f}</b>. Nitel (1–5): Full FT <b>{qual['Model 1: Full FT GPT-2']['overall']:.2f}</b> &gt; LoRA <b>{qual['Model 2: LoRA GPT-2']['overall']:.2f}</b> &gt; Bi-LSTM <b>{qual['DL Baseline: Seq2Seq Bi-LSTM']['overall']:.2f}</b>.</div>
+    <div class="insight green">
+      <b>Öne Çıkan Fark:</b> Soru uzadıkça (17+ kelime) Bi-LSTM <b>%9.45</b>'e düşerken Full FT GPT-2 <b>%13.98</b> ile dayanıklı kaldı. 30 diyalogluk değerlendirmede (5 üzerinden) <b>Full FT 3.30</b> (akıcılık <b>4.00</b>), LoRA <b>2.49</b> ve Bi-LSTM <b>1.89</b> puan aldı.
+    </div>
   </div>
-  {_slide_ftr(11)}
+  {_slide_ftr(11, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>11. Gerçek Test Vakaları (5 Başarılı / 5 Başarısız)</h2><span class="slide-pill">12 / 16</span></div>
+  <div class="hdr"><h2>11. Gerçek Örneklerden Güçlü Yönler ve Açık Sınırlar</h2><span class="slide-pill">12 / 15</span></div>
   <div class="main">
     <div class="cols">
-      <div class="card ok"><h3>5 Başarılı Vaka <span class="badge b-ok">Güçlü Alanlar</span></h3><ul>
-        {"".join(f"<li><b>{_esc(c['category'])} (#{c['sample_id']}):</b> RL Full FT %{c['gpt2_full_rougeL']:.1f} / LoRA %{c['gpt2_lora_rougeL']:.1f}</li>" for c in err['five_successful_examples'])}
-      </ul></div>
-      <div class="card bad"><h3>5 Başarısız Vaka <span class="badge b-bad">Açık Sınırlar</span></h3><ul>
-        {"".join(f"<li><b>{_esc(c['category'])} (#{c['sample_id']}):</b> RL Full FT %{c['gpt2_full_rougeL']:.1f} / LoRA %{c['gpt2_lora_rougeL']:.1f}</li>" for c in err['five_failed_examples'])}
-      </ul></div>
+      <div class="card ok">
+        <h3><span>Başarılı Olduğu Alanlar</span><span class="badge b-ok">Güçlü</span></h3>
+        <ul>
+          <li><b>Müşteri Desteği:</b> Şikayetleri nazik ve çözüm odaklı karşılıyor; gerektiğinde sipariş veya hesap bilgisi istiyor.</li>
+          <li><b>Genel Tarih &amp; Kültür:</b> Lale Devri gibi bilindik olayları doğru tarihlerle (1718–1730) aktarıyor.</li>
+          <li><b>Yazım Düzeltme:</b> Bozuk Türkçe cümlelerdeki ek ve noktalama hatalarını akıcı biçimde toparlıyor.</li>
+          <li><b>Güvenli Yanıt:</b> Uygunsuz talepleri çelişkiye düşmeden net ve kibar biçimde reddediyor.</li>
+        </ul>
+      </div>
+      <div class="card bad">
+        <h3><span>Mevcut Sınırlar</span><span class="badge b-bad">Gelişime Açık</span></h3>
+        <ul>
+          <li><b>Nadir Bilgiler:</b> 124M boyutundaki model az bilinen yasa maddeleri veya sayıları uydurabiliyor.</li>
+          <li><b>Matematik Akıl Yürütme:</b> Çok adımlı sayısal ve geometri sorularında ara adımları atlayabiliyor.</li>
+          <li><b>Üslup Karışması:</b> 7 farklı alan tek havuzda eğitildiğinden teknik sorulara bazen destek şablonu verebiliyor.</li>
+          <li><b>Tek Turlu Sohbet:</b> Mevcut yapı önceki mesajları hatırlamaz; her soruyu bağımsız yanıtlar.</li>
+        </ul>
+      </div>
     </div>
-    <div class="takeaway">Tüm vakalar <code>results/audited_error_cases.json</code> içinde ham model çıktıları ve kök-neden analiziyle şeffafça sunulmuştur.</div>
+    <div class="insight">
+      <b>Kısa Özet:</b> İyi çalıştığı yerler kadar nerede yanıldığını da açıkça görmek, bir sonraki sürümde nereye odaklanmamız gerektiğini netleştiriyor.
+    </div>
   </div>
-  {_slide_ftr(12)}
+  {_slide_ftr(12, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>12. Canlı Demo (1/2) — Müşteri Hizmetleri Sorgusu</h2><span class="slide-pill">13 / 16</span></div>
+  <div class="hdr"><h2>12. Canlı Demo 1 — Müşteri Hizmetleri Örneği</h2><span class="slide-pill">13 / 15</span></div>
   <div class="main">
     <div class="cols-62">
-      <div class="demo-shot"><img src="../figures/14_live_demo_customer_service.png" alt="Canlı Demo 1"></div>
-      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">{_demo_slide_notes(0, "Müşteri Hizmetleri Testi")}</div>
+      <div class="demo-shot"><img src="../figures/14_live_demo_customer_service.png" alt="Canlı Demo Müşteri Hizmetleri"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+        <div class="mini-card blue">
+          <b>Full FT GPT-2 &nbsp;<span class="badge b-blue">1071 ms</span></b><br>
+          <i>"Sipariş numaranızı alabilir miyim lütfen?"</i><br>Kısa, nazik ve doğrudan çözüme giden en temiz yanıt.
+        </div>
+        <div class="mini-card ok">
+          <b>LoRA GPT-2 &nbsp;<span class="badge b-ok">4613 ms</span></b><br>
+          Sorunu doğru anladı ve bilgi istedi; ancak yanıtın sonunda aynı cümleleri tekrarlayarak fazla uzadı.
+        </div>
+        <div class="mini-card warn">
+          <b>Seq2Seq Bi-LSTM &nbsp;<span class="badge b-warn">185 ms</span></b><br>
+          Kargo kelimesini yakaladı fakat şikayetin amacını kaçırıp alakasız teslimat bilgisi döndürdü.
+        </div>
+        <div class="mini-card slate">
+          <b>TF-IDF Arama &nbsp;<span class="badge b-slate">11 ms</span></b><br>
+          Eğitim setindeki hazır bir şablon cümleyi çok hızlı şekilde doğrudan getirdi.
+        </div>
+      </div>
+    </div>
+    <div class="insight">
+      <b>Ne Gözlemliyoruz?</b> Aynı müşteri şikayetinde Full FT gereksiz kelime kullanmadan doğru adımı atarken, LoRA niyeti yakalasa da durma noktasını uzatıyor.
     </div>
   </div>
-  {_slide_ftr(13)}
+  {_slide_ftr(13, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>13. Canlı Demo (2/2) — Tarihsel Bilgi &amp; Halüsinasyon Testi</h2><span class="slide-pill">14 / 16</span></div>
+  <div class="hdr"><h2>13. Canlı Demo 2 — Tarihsel Bilgi Örneği</h2><span class="slide-pill">14 / 15</span></div>
   <div class="main">
     <div class="cols-62">
-      <div class="demo-shot"><img src="../figures/15_live_demo_general_knowledge.png" alt="Canlı Demo 2"></div>
-      <div style="display:flex;flex-direction:column;gap:6px;justify-content:space-between;">{_demo_slide_notes(1, "Tarihsel Bilgi Testi")}</div>
+      <div class="demo-shot"><img src="../figures/15_live_demo_general_knowledge.png" alt="Canlı Demo Lale Devri"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;justify-content:space-between;">
+        <div class="mini-card blue">
+          <b>Full FT GPT-2 &nbsp;<span class="badge b-blue">Tam Doğru · 901 ms</span></b><br>
+          <i>"1718 Pasarofça Antlaşması ile başlayıp, 1730 yılında sona ermiştir."</i> Hem tarih hem olay bağlantısı doğru.
+        </div>
+        <div class="mini-card bad">
+          <b>LoRA GPT-2 &nbsp;<span class="badge b-bad">Bilgi Hatası · 1487 ms</span></b><br>
+          Tarihi karıştırıp <i>"II. Abdülhamid ve 1876"</i> bilgisine kaydı; küçük adaptör tarihi olguyu güncelleyemedi.
+        </div>
+        <div class="mini-card warn">
+          <b>Seq2Seq Bi-LSTM &nbsp;<span class="badge b-warn">Tarih + Tekrar · 196 ms</span></b><br>
+          Başlangıcı yanlışlıkla 1730 yazdı ve aynı antlaşma ifadesini iki kez arka arkaya tekrarladı.
+        </div>
+        <div class="mini-card slate">
+          <b>TF-IDF Arama &nbsp;<span class="badge b-slate">6 ms</span></b><br>
+          Benzer bir tarih sorusu eğitimde geçtiği için o cevabı kopyaladı; yeni soruda bunu başaramaz.
+        </div>
+      </div>
+    </div>
+    <div class="insight green">
+      <b>Öne Çıkan Fark:</b> Bu örnek, tam ince ayarın bilgi doğruluğu açısından hem LoRA'dan hem de sıfırdan eğitilen Bi-LSTM'den nasıl ayrıldığını tek bakışta gösteriyor.
     </div>
   </div>
-  {_slide_ftr(14)}
+  {_slide_ftr(14, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 <div class="slide">
   <div class="top-bar"></div>
-  <div class="hdr"><h2>14. Karar Matrisi: Hangi Model Ne Zaman Seçilmeli?</h2><span class="slide-pill">15 / 16</span></div>
+  <div class="hdr"><h2>14. Hangi Modeli Seçmeliyiz? ve Sonuç</h2><span class="slide-pill">15 / 15</span></div>
   <div class="main">
-    <table style="flex:1;">
-      <thead><tr><th>Kriter</th><th>TF-IDF</th><th>Bi-LSTM</th><th>LoRA GPT-2</th><th>Full FT GPT-2</th></tr></thead>
-      <tbody>
-        <tr><td><b>Word-PPL (↓)</b></td><td>—</td><td>{wppl_lstm:.1f}</td><td>{wppl_lora:.1f} ({wppl_ratio_lora_lstm}x)</td><td><b>{wppl_full:.1f} ({wppl_ratio_full_lstm}x)</b></td></tr>
-        <tr><td><b>BERTScore-F1 (↑)</b></td><td>{_fmt_num(m_tfidf['generation_metrics'].get('bertscore_f1'), 2)}</td><td>{_fmt_num(m_lstm['generation_metrics'].get('bertscore_f1'), 2)}</td><td>{_fmt_num(m_lora['generation_metrics'].get('bertscore_f1'), 2)}</td><td><b>{_fmt_num(m_full['generation_metrics'].get('bertscore_f1'), 2)}</b></td></tr>
-        <tr><td><b>Nitel Genel (1–5)</b></td><td>—</td><td>{qual['DL Baseline: Seq2Seq Bi-LSTM']['overall']:.2f}</td><td>{qual['Model 2: LoRA GPT-2']['overall']:.2f}</td><td><b>{qual['Model 1: Full FT GPT-2']['overall']:.2f}</b></td></tr>
-        <tr><td><b>Düzgün Bitiş % (↑)</b></td><td>%{_fmt_num(m_tfidf['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td>%{_fmt_num(m_lstm['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td>%{_fmt_num(m_lora['generation_metrics'].get('ends_with_punct_pct'), 1)}</td><td>%{_fmt_num(m_full['generation_metrics'].get('ends_with_punct_pct'), 1)}</td></tr>
-        <tr><td><b>Parametre &amp; VRAM</b></td><td>0 · 0 MB</td><td>{m_lstm['trainable_parameters']/1e6:.1f}M · {m_lstm['peak_vram_mb']:.0f} MB</td><td><b>{m_lora['trainable_parameters']/1e6:.2f}M · {m_lora['peak_vram_mb']:.0f} MB</b></td><td>{m_full['trainable_parameters']/1e6:.1f}M · {m_full['peak_vram_mb']:.0f} MB</td></tr>
-        <tr><td><b>Önerilen Kullanım</b></td><td>Sabit SSS</td><td>Seq2Seq Tabanı</td><td><b>Kısıtlı VRAM / Çoklu Adaptör</b></td><td><b>Kalite Öncelikli Üretim</b></td></tr>
-      </tbody>
-    </table>
-  </div>
-  {_slide_ftr(15)}
-</div>
-
-<div class="slide">
-  <div class="top-bar"></div>
-  <div class="hdr"><h2>15. Sonuç, Gelecek Çalışmalar ve Tekrar Üretim</h2><span class="slide-pill">16 / 16</span></div>
-  <div class="main">
-    <div class="kpi-row">
-      <div class="kpi"><b>{wppl_ratio_full_lstm}x / {wppl_ratio_full_zs}x</b><span>Full FT Word-PPL İyileşmesi</span></div>
-      <div class="kpi"><b>%{m_lora['trainable_percentage']} Param</b><span>LoRA + Trainable EOS &amp; %{vram_save_pct:.1f} Az VRAM</span></div>
-      <div class="kpi"><b>{qual['Model 1: Full FT GPT-2']['fluency']:.2f} / 5.00</b><span>Full FT Akıcılık ({n_qual} Diyalog)</span></div>
-      <div class="kpi"><b>0 Sızıntı</b><span>Union-Find Grup-Stratifiye Bölme</span></div>
+    <div class="cols" style="flex:1;">
+      <div class="card blue">
+        <h3><span>Kalite Lideri: Full FT GPT-2</span><span class="badge b-blue">Önerilen</span></h3>
+        <ul>
+          <li>En düşük kelime belirsizliği (<b>154.2</b>) ve en yüksek akıcılık (<b>4.00 / 5</b>).</li>
+          <li>Uzun ve karmaşık sorularda bağlamı en iyi koruyan üretken model.</li>
+          <li>Canlı testlerde hem müşteri desteğinde hem genel bilgide en tutarlı sonuç.</li>
+        </ul>
+      </div>
+      <div class="card ok">
+        <h3><span>Verimlilik Lideri: LoRA GPT-2</span><span class="badge b-ok">Hafif</span></h3>
+        <ul>
+          <li>Sadece <b>%1.29</b> parametre eğiterek <b>%26.4 daha az bellek</b> kullanır.</li>
+          <li>4 tur boyunca ezberleme belirtisi göstermeden dengeli öğrendi.</li>
+          <li>Kısıtlı kaynaklarda farklı görevler için hafif eklenti üretmek için idealdir.</li>
+        </ul>
+      </div>
     </div>
-    <div class="cols">
-      <div class="card blue"><h3>Başlıca Katkılar</h3><ul>
-        <li>Grup-stratifiye sıfır sızıntı veri hattı &amp; şablon/İngilizce/kod temizliği.</li>
-        <li>LoRA <code>trainable_token_indices</code> EOS düzeltmesi ve <code>FrozenEOS</code> ablasyonu.</li>
-        <li>Özdeş Beam=2 decoding, BERTScore-F1, paired bootstrap, CI testleri.</li>
-      </ul></div>
-      <div class="card ok"><h3>Gelecek Adımlar</h3><ul>
-        <li>Çok turlu bağlam hafızası ve alan yönlendirmeli veri dengesi.</li>
-        <li>1B–7B Türkçe LLM'lerde QLoRA + DPO / ORPO hizalaması.</li>
-        <li>Olgusal doğruluk için vektör RAG entegrasyonu.</li>
-      </ul></div>
+    <div class="cols" style="flex:0 0 auto;">
+      <div class="mini-card slate">
+        <b>Diğer İki Modelin Yeri:</b> <b>TF-IDF</b> sabit SSS listelerinde çok hızlı bir arama aracıdır; <b>Bi-LSTM</b> ise transfer öğrenmenin sağladığı sıçramayı gösteren temel kıyas noktasıdır.
+      </div>
+      <div class="mini-card blue">
+        <b>Sonraki Adımlar:</b> Çok turlu sohbet hafızası, daha büyük Türkçe modeller ve olgusal hataları azaltmak için belge destekli arama (<b>RAG</b>) entegrasyonu.
+      </div>
     </div>
+    <div class="thanks">Dinlediğiniz için teşekkürler — Sorularınız?</div>
   </div>
-  {_slide_ftr(16, left="Teşekkürler — Sorularınız?")}
+  {_slide_ftr(15, 15, "Türkçe Chatbot Karşılaştırmalı Analizi")}
 </div>
 
 </body>
@@ -955,18 +1097,18 @@ Full FT: {qual['Model 1: Full FT GPT-2']['overall']:.2f}/5 | LoRA: {qual['Model 
 \date{{2026--2027}}
 \begin{{document}}
 \begin{{frame}}\titlepage\end{{frame}}
-\begin{{frame}}{{Deneysel Özet (Sıfır Sızıntı, {prep['total_clean_pairs']:,} Çift)}}
+\begin{{frame}}{{Deneysel Özet ({prep['total_clean_pairs']:,} Diyalog Çifti)}}
 \begin{{itemize}}
-\item TF-IDF: ROUGE-L=\%{m_tfidf['generation_metrics']['rougeL']:.2f} ({m_tfidf['latency']['mean_ms']:.2f} ms)
-\item Seq2Seq Bi-LSTM: Word-PPL={wppl_lstm:.2f} | BPC={m_lstm['nll_metrics']['bpc']:.4f}
-\item Full FT GPT-2: Word-PPL={wppl_full:.2f} | BPC={m_full['nll_metrics']['bpc']:.4f} | ROUGE-L=\%{m_full['generation_metrics']['rougeL']:.2f}
-\item LoRA GPT-2 (\%{m_lora['trainable_percentage']}): Word-PPL={wppl_lora:.2f} | Bitiş=\%{_fmt_num(m_lora['generation_metrics'].get('ends_with_punct_pct'), 1)} | Eval-Gap={lora_hist['generalization_gap']:+.4f}
+\item TF-IDF Arama: ROUGE-L=\%{m_tfidf['generation_metrics']['rougeL']:.2f} ({m_tfidf['latency']['mean_ms']:.1f} ms)
+\item Seq2Seq Bi-LSTM: Word-PPL={wppl_lstm:.1f} | ROUGE-L=\%{m_lstm['generation_metrics']['rougeL']:.2f}
+\item Full FT GPT-2: Word-PPL={wppl_full:.1f} | ROUGE-L=\%{m_full['generation_metrics']['rougeL']:.2f} | Akıcılık={qual['Model 1: Full FT GPT-2']['fluency']:.2f}/5
+\item LoRA GPT-2 (\%{m_lora['trainable_percentage']}): Word-PPL={wppl_lora:.1f} | \%{vram_save_pct:.1f} daha az bellek
 \end{{itemize}}
 \end{{frame}}
-\begin{{frame}}{{Karar Matrisi}}
+\begin{{frame}}{{Hangi Modeli Seçmeliyiz?}}
 \begin{{itemize}}
-\item Kalite ve akıcılık ({qual['Model 1: Full FT GPT-2']['fluency']:.2f}/5) için \textbf{{Full FT GPT-2}}.
-\item Kısıtlı VRAM ({m_lora['peak_vram_mb']:.0f} MB, \%{vram_save_pct:.1f} tasarruf) için \textbf{{LoRA GPT-2}}.
+\item En yüksek kalite ve akıcılık ({qual['Model 1: Full FT GPT-2']['fluency']:.2f}/5) için \textbf{{Full FT GPT-2}}.
+\item Daha az bellek ({m_lora['peak_vram_mb']:.0f} MB, \%{vram_save_pct:.1f} tasarruf) ve ezbersiz öğrenme için \textbf{{LoRA GPT-2}}.
 \end{{itemize}}
 \end{{frame}}
 \end{{document}}
